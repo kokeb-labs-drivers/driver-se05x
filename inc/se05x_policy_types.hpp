@@ -1,7 +1,7 @@
 /**
  * @file se05x_policy_types.hpp
  * @brief The data types of object and session policies: rules, profiles, `Policy`, `SessionPolicy`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen contract. A caller never assembles a policy from bytes: the only way to get a `Policy` is

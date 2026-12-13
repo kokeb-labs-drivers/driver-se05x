@@ -2,7 +2,7 @@
  * @file se05x_perso.hpp
  * @brief The PERSO applet of the SE051: read-only by default, writes and module deletion behind
  * irreversible tokens.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Written from AN13015 Rev 1.4 Appendix B (pp. 45-51): the PERSO applet (AID

@@ -1,7 +1,7 @@
 /**
  * @file se05x_t1_crc.hpp
  * @brief CRC16 of the T=1 frames.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen surface: `Crc16()`. CRC-16/X-25: initial value 0xFFFF,

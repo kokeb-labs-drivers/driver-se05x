@@ -4,7 +4,7 @@
  * against public vectors: FIPS 197 C.1 to C.3, RFC 4493 section 4, SP 800-38A F.2.1, FIPS 180-4
  * examples ("abc"), RFC 6979 A.2.5 (P-256, SHA-256), and an ECDH value cross-checked with
  * OpenSSL. Plus the key-handle rules of `ReferenceCrypto` (S-01, S-16).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <bit>

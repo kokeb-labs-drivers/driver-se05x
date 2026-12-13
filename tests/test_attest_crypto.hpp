@@ -3,7 +3,7 @@
  * @brief A crypto port for the attestation tests: SHA-224/256/384/512 (FIPS 180-4, written for
  * the tests) and an ECDSA P-256 check that compares the key, the 32-byte input and the raw
  * signature with the expectation of a vector.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The vectors (tests/vectors/attest_vectors.hpp) were signed by openssl over messages built by a

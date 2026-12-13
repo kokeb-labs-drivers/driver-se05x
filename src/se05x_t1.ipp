@@ -1,7 +1,7 @@
 /**
  * @file se05x_t1.ipp
  * @brief T=1 link implementation, included by `se05x_t1.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * detail::Block coding (UM11225 Tables 5 to 9, pp. 6-8; GPC_SPE_172 Table 4-4, p. 34): an I-block

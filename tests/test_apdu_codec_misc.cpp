@@ -3,7 +3,7 @@
  * @brief The codecs of the groups Desfire and I2cm, byte for byte against AN12543 sections 4.16
  * (P2 values of Table 29) and 4.18 (the command set of Figure 21, vector V6); and the coverage of
  * the codec set: every one of the 105 commands has a specialisation.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstdint>

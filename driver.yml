@@ -7,7 +7,7 @@ bus: [i2c]          # spi, i2c, uart, adc, pio, gpio, can, canopen, modbus, onew
 mcus: [any]         # any, or the MCU families it needs, e.g. [esp32]
 peripheral: null    # an MCU peripheral it needs with mcus, e.g. rmt
 kb_core_min: null   # the oldest kb-core release whose handler works with this version; null until kb-core exists
-authors: ["The driver-se05x authors"]  # the copyright holder, as in LICENSE
+authors: ["Kokeb Labs"]  # the copyright holder, as in LICENSE
 safety:           # what the chip path can do to the physical world, see the hardware-validation skill
   class: passive
 language:           # the C++ standard, declared once; tools/check_language.py checks every place that repeats it

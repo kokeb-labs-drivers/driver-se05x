@@ -1,7 +1,7 @@
 /**
  * @file se05x_gate.hpp
  * @brief The capability gate: deriving `Capabilities` and deciding whether a command may be sent.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The public surface below is frozen; the tables and helpers are in `se05x::gate::detail`.

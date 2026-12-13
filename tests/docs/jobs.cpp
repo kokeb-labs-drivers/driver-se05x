@@ -2,7 +2,7 @@
  * @file jobs.cpp
  * @brief Compiles every job and recipe of `jobs.hpp` for the quick start's board ports (compiled,
  * never linked; the same templates run against the chip model in `tests/test_docs_jobs.cpp`).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include "jobs.hpp"
 #include "my_port.hpp"

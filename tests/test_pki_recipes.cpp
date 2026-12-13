@@ -2,7 +2,7 @@
  * @file test_pki_recipes.cpp
  * @brief The PKI page's provisioning recipes (`tests/docs/pki_recipes.hpp`), run against the chip
  * model: the documentation shows code that works, not only code that compiles.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>

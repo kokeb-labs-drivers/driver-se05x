@@ -7,7 +7,7 @@
  * the middleware always writes when the specification makes it conditional; the differences are
  * listed in the P2 report. This is a structural check, not a byte-for-byte one: the middleware was
  * not run.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>

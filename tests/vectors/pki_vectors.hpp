@@ -2,7 +2,7 @@
  * @file pki_vectors.hpp
  * @brief Public test vectors of the PKI layer: certificates and certification requests made with
  * OpenSSL.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Public data only. The certificates were made with OpenSSL 4.1 (`openssl req -x509`,

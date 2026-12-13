@@ -2,7 +2,7 @@
  * @file t1_target.hpp
  * @brief The T=1 stage of the test model: the chip side of T=1 over I2C in both flavours, as a bus
  * port.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Written from the documents, not from the driver (hardware-lessons rule on independent models,

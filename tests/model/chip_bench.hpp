@@ -3,7 +3,7 @@
  * @brief The whole chain for the device tests: `Device` -> `t1::Link` -> `T1Target` ->
  * `ScpTarget` -> `ChipModel`, with a simulated clock, reset and log ports and the reference
  * crypto.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Test keys only: every key here is made up for the tests; none belongs to a real chip.

@@ -3,7 +3,7 @@
  * @brief A scripted transport for known-answer tests: each step names the exact command the
  * library must send and the response to give back. The bytes come from an independent derivation
  * (OpenSSL), never from the library.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_TESTS_MODEL_SCP_SCRIPT_HPP
 #define SE05X_TESTS_MODEL_SCP_SCRIPT_HPP

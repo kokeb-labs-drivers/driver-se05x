@@ -2,7 +2,7 @@
  * @file se05x_secret.hpp
  * @brief Handling of secrets: `Zeroize()`, `SecretBuffer<N>` and the constant-time compare
  * `ct::Equal()`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The public surface is frozen; the bodies below are small and complete so that every layer can use

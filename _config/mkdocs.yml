@@ -15,7 +15,7 @@ site_name: SE05X Driver
 site_description: >-
   C++20 driver and hardware root-of-trust facade for the NXP EdgeLock SE050, SE051 and SE052 secure elements over I2C (T=1, GlobalPlatform SCP03, IoT applet), with the transport, crypto and timing behind ports.
 repo_url: https://github.com/kokeb-labs-drivers/driver-se05x
-copyright: Copyright (c) 2026 The driver-se05x authors
+copyright: Copyright (c) 2026 Kokeb Labs
 docs_dir: ../docs
 # Repository knowledge pages, managed by the template: read in the repository, linked from the skills, not in the site.
 not_in_nav: |

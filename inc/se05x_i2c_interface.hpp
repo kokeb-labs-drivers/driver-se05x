@@ -1,7 +1,7 @@
 /**
  * @file se05x_i2c_interface.hpp
  * @brief What the SE05X needs from the I2C bus, as constants.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The bus port itself is `BusInterface` in `se05x_ports.hpp`: a port moves bytes and never frames,

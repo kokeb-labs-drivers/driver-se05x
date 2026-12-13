@@ -1,7 +1,7 @@
 /**
  * @file fuzz_pki_der.cpp
  * @brief Fuzz target of the strict DER reader and the primitive checks of the PKI layer.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Invariants (abort on violation): the input is walked as a tree with an explicit stack of at most
  * `der::kMaxDepth` readers (the reader itself never recurses); every accepted element lies inside

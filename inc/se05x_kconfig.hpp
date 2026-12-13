@@ -3,7 +3,7 @@
  * @brief Optional ESP-IDF layer: a `Config` built from the `CONFIG_SE05X_*` Kconfig options (the
  * irreversible-operations flag is not a `Config` value: it is the build flag
  * `SE05X_ENABLE_IRREVERSIBLE`).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Include this header only where you want menuconfig to choose the defaults; the driver never

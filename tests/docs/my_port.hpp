@@ -2,7 +2,7 @@
  * @file my_port.hpp
  * @brief The ports a board supplies, as shown in the quick start and the porting guide (compiled by
  * the host build so the pages cannot show code that does not compile).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_TESTS_DOCS_MY_PORT_HPP
 #define SE05X_TESTS_DOCS_MY_PORT_HPP

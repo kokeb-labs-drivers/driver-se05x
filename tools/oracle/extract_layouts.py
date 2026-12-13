@@ -7,7 +7,7 @@ constants) and the TLV tags the builder can send, in order, and writes tests/vec
 
 Only header constants and tag numbers are written: no code, keys or other data of the checkout.
 The checkout and its licence are named in tests/vectors/THIRD_PARTY.md.
-Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
 """
 
 import re
@@ -92,7 +92,7 @@ def main() -> int:
         " * the header bytes when they are constants, the TLV tags it can send, in order, and whether it",
         " * reads response data. Generated",
         " * by tools/oracle/extract_layouts.py from the source text; do not edit.",
-        " * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT",
+        " * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT",
         " */",
         "#ifndef SE05X_TEST_NXP_LAYOUTS_HPP",
         "#define SE05X_TEST_NXP_LAYOUTS_HPP",

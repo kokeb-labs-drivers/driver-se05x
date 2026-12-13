@@ -2,7 +2,7 @@
  * @file test_pki_verify.cpp
  * @brief PKI layer: chain verification up to a trust anchor (RFC 5280 6.1 subset) on OpenSSL
  * chains: signatures, names, time, basic constraints, key usage, path length, limits.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>

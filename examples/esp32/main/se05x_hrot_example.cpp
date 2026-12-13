@@ -3,7 +3,7 @@
  * @brief The root-of-trust facade on an ESP32: open the SE05x with platform SCP03 (keys from your
  * key store, held by the PSA crypto port), read the identity, provision the device key once,
  * attest it, sign a digest and check the firmware floor.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Wiring: examples/esp32/README.md. The platform SCP03 keys are never in this source: fill
  * `LoadPlatformKeys()` from NVS encryption or another key store. Without them the example opens

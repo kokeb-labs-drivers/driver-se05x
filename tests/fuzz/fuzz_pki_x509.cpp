@@ -1,7 +1,7 @@
 /**
  * @file fuzz_pki_x509.cpp
  * @brief Fuzz target of the X.509 parser, the chain walk and the CSR parser of the PKI layer.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Invariants (abort on violation): a refusal is a `Layer::Pki` failure whose reason is an
  * enumerator; an accepted certificate points only into the input, its TBSCertificate lies inside

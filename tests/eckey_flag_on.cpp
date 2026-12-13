@@ -3,7 +3,7 @@
  * @brief The ECKey session with `SE05X_ENABLE_ECKEY_SESSION=1`: the gate opens and the session
  * runs the handshake of `eckey::detail::Engine` against the model. Built as its own executable
  * (with test_main.cpp) so that the flag is the same in every unit of it.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstdint>

@@ -2,7 +2,7 @@
  * @file se05x_crypto.hpp
  * @brief `ReferenceCrypto`: the crypto port for tests and for bring-up on platforms without a
  * crypto library.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * `ReferenceCrypto` satisfies `CryptoPort`: AES-128,

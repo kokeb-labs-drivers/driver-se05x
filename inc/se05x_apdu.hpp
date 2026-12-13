@@ -1,7 +1,7 @@
 /**
  * @file se05x_apdu.hpp
  * @brief The APDU layer core: TLV writer and reader, response splitting and status word mapping.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The public surface below is frozen; the helpers in `se05x::apdu::detail`, which the codecs use,

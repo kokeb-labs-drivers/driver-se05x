@@ -2,7 +2,7 @@
  * @file t1_fixture.hpp
  * @brief The test bench of the T=1 link: the model, a simulated clock, reset and log ports, a
  * crypto port that does nothing, and an APDU handler with a known answer.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_TESTS_MODEL_T1_FIXTURE_HPP
 #define SE05X_TESTS_MODEL_T1_FIXTURE_HPP

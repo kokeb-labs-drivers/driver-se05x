@@ -1,7 +1,7 @@
 /**
  * @file se05x_status.hpp
  * @brief The error model of the SE05X driver: `Error`, `Detail`, `Result<T>`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen contract (see `docs/contract.md`): a change here is a breaking change and goes through the

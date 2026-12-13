@@ -3,7 +3,7 @@
  * @brief The root-of-trust jobs on your PC, against the simulated chip of the host tests: open with
  * platform SCP03, read the identity, provision a key, attest it, sign and verify, keep a sealed
  * configuration and an anti-rollback counter, and show what a bus with no chip gives.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * No hardware and no SDK. The chip is the independent model in `tests/model/` (T=1, SCP03 and the
  * IoT applet written from the documents); its keys are made up for the tests. Exit code 0 when

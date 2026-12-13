@@ -2,7 +2,7 @@
  * @file se05x_commands.hpp
  * @brief The commands of the IoT applet: one enumerator per command, its group, its name and the
  * `CommandSet` bitset.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen contract. The enumerators are contiguous from 0 (`EnumLast<Command>`), so a table indexed

@@ -2,7 +2,7 @@
  * @file pki_test_util.hpp
  * @brief Helpers of the PKI tests: a byte buffer to mutate vectors in, a known-answer verifier for
  * P-384, and a test-only certificate issuer over the reference crypto.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The issuer exists only to make variants the OpenSSL vectors do not cover (a v1 certificate, a

@@ -3,7 +3,7 @@
  * @brief The "easy root of trust" facade: identity, keys by slot, sign, verify, ECDH, attest,
  * stored data and certificates, monotonic counters, random numbers, the APDU budget and a
  * transaction scope.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The facade is a small, hard-to-misuse layer over `se05x::Device`. Each common job of a hardware

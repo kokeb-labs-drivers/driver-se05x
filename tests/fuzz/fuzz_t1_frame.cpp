@@ -3,7 +3,7 @@
  * @brief Fuzz target of the T=1 link: the bus answers with bytes from the input (raw bytes, bus
  * statuses, or well-formed frames of either flavour built around fuzzed PCB and INF), and the
  * link's safety rules are checked after every call.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Input: byte 0 configuration (flavour, retries, number of commands), byte 1 command length,
  * byte 2 response buffer size, byte 3 the extra calls; then a stream of read controls:

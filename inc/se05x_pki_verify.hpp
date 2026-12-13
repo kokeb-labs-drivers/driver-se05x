@@ -2,7 +2,7 @@
  * @file se05x_pki_verify.hpp
  * @brief Certificate chain verification up to a caller's trust anchor (an RFC 5280 section 6
  * subset), with ECDSA P-256 and P-384 through a verifier port.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * `VerifyChain()` takes the chain end entity first, without the trust

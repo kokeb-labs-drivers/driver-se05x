@@ -2,7 +2,7 @@
  * @file test_t1_link.cpp
  * @brief The T=1 link against the independent model: start-up in both flavours, commands, waiting
  * time extensions, close, deep power-down, resets and the ladder entry points.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <bit>

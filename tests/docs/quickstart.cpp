@@ -1,7 +1,7 @@
 /**
  * @file quickstart.cpp
  * @brief The quick start: build the ports, open the device, ask the chip for random bytes.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <cstdint>
 

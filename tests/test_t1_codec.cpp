@@ -1,7 +1,7 @@
 /**
  * @file test_t1_codec.cpp
  * @brief CRC16, ATR and CIP parsing, and the golden bytes of the first frame of each flavour.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Vectors: V7 (GPC_SPE_172 Table 4-2, p. 33), V8 (AN13904 pp. 4-5), the CRC-16/X-25 check value of
  * "123456789" (0x906E), and the NXP-flavour byte order of the pinned middleware oracle (least

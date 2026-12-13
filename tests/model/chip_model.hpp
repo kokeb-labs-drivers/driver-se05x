@@ -6,7 +6,7 @@
  * sign and verify, EdDSA length rules, attested reads (format 2) and the reserved credentials of
  * the lifecycle commands; for the facade also EC key import (key pair or
  * public key), AES key import (plain or RFC 3394 wrapped), ECDH, ReadSize and the unique id.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Written from the documents, not from the library (RD-07): AN12543 Rev 4.5 (constants Tables 23

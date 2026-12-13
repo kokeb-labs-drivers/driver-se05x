@@ -4,7 +4,7 @@
  * the throughput limit (SW 0x66A6), a stuck bus, and the invariants that hold through all of it:
  * no write over an unread answer (errata I2C.1), no empty write (I2C.2), no part of a failed answer
  * left in the caller's buffer (S-01).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <bit>

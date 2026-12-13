@@ -1,7 +1,7 @@
 /**
  * @file fuzz_atr_cip.cpp
  * @brief Fuzz target of the ATR (UM11225) and CIP (GPC_SPE_172) parsers.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Invariants (abort on violation): an accepted answer has a BWT and an IFSC the link can use (IFSC
  * 1 to 0xFE for the ATR, 1 to 0x0FF9 for the CIP), the IFSD of its flavour, a flavour tag that

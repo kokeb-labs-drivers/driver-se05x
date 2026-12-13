@@ -1,7 +1,7 @@
 /**
  * @file se05x_basic_example.cpp
  * @brief Open the SE05x from the menuconfig values, log what the chip is, and close it.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Wiring: examples/esp32/README.md. Without a chip, `Open()` returns `Nack` after the bounded
  * poll; the example logs the error by name either way. **Not verified on hardware.**

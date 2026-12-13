@@ -4,7 +4,7 @@
  * R-ENC), as a command to wrap, and as the session answers the library parses (CreateSession,
  * TLVs). Invariants: no out-of-range access (the hardened library traps), every error is an
  * enumerator, a forged R-MAC never passes, a response never grows, the counter never goes back.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Input layout: byte 0 picks the level (bits 0-1) and the counter rule (bit 2); byte 1 the

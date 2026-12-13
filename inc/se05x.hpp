@@ -1,7 +1,7 @@
 /**
  * @file se05x.hpp
  * @brief Umbrella header: the whole public surface of the driver.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * `se05x_kconfig.hpp` is not included: it is the optional ESP-IDF layer. `se05x_irreversible.hpp`

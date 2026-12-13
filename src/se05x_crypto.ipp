@@ -1,7 +1,7 @@
 /**
  * @file se05x_crypto.ipp
  * @brief `ReferenceCrypto` hooks, included by `se05x_crypto.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * A handle is `generation << 8 | (slot + 1)`: a released handle no longer matches its slot, so a

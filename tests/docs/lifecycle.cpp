@@ -2,7 +2,7 @@
  * @file lifecycle.cpp
  * @brief Compiles the lifecycle job (`lifecycle.hpp`) for the quick start's board ports, with
  * `SE05X_ENABLE_IRREVERSIBLE=1` set for this file by `tests/CMakeLists.txt`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include "lifecycle.hpp"
 #include "my_port.hpp"

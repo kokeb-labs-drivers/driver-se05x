@@ -2,7 +2,7 @@
  * @file test_pki_x509.cpp
  * @brief PKI layer: the X.509 v3 parser on OpenSSL certificates, and every refusal of its profile
  * (RFC 5280 4.1 and 4.2, RFC 5480, RFC 5758).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>

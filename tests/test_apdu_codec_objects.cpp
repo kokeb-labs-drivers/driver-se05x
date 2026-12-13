@@ -3,7 +3,7 @@
  * @brief The codecs of the groups ObjectWrite, ObjectRead, Curve and CryptoObject, byte for byte
  * against AN12543 sections 4.7 to 4.9, with the Edwards and Montgomery byte order of section 7
  * checked with the RFC 8032 and RFC 7748 values of vectors V1 and V2.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstdint>

@@ -2,7 +2,7 @@
  * @file se05x_scp03.ipp
  * @brief SCP03 channel, secure-messaging engine, applet session framing and UserID session,
  * included by `se05x_scp03.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Wrapped command layout (GP Amendment D 6.2.4 to 6.2.7): `CLA|04 INS P1 P2 Lc' data' C-MAC [Le]`.

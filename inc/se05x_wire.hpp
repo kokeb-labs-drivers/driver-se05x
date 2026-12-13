@@ -3,7 +3,7 @@
  * @brief Numbers read from the specifications: the two T=1 frame flavours, the S-block codes, the
  * link defaults, the buffer sizes and the byte-order helper of the Edwards and Montgomery values
  * (frozen constants).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen: private helpers go in `src/se05x_t1.ipp`, not here.

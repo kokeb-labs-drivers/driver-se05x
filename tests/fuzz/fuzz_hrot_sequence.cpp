@@ -7,7 +7,7 @@
  * and names the chip the model is; a load never reports more than the buffer; the APDU count
  * passes the ceiling only by the recovery after a 0x66A6 answer (`kRecoveryApdus`, S-17); the
  * link keeps errata I2C.1 and I2C.2.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>

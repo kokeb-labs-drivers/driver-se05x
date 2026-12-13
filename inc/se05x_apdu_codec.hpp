@@ -1,7 +1,7 @@
 /**
  * @file se05x_apdu_codec.hpp
  * @brief Every command codec (`Codec<C>`): the one include the command layer needs.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Includes the group headers so that every codec overload is visible before

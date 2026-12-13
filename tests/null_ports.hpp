@@ -2,7 +2,7 @@
  * @file null_ports.hpp
  * @brief Minimal ports that satisfy the port concepts: for the contract test, the examples and the
  * install check. They talk to nothing; every bus read says the chip is not ready.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_TESTS_NULL_PORTS_HPP
 #define SE05X_TESTS_NULL_PORTS_HPP

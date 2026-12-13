@@ -2,7 +2,7 @@
  * @file se05x_types.hpp
  * @brief Shared vocabulary of the SE05X driver: byte views, size limits, families, versions and
  * `Config`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen contract. Plain data with no platform dependency, so handlers, tests and tools can include

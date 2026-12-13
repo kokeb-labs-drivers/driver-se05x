@@ -1,7 +1,7 @@
 /**
  * @file se05x_perso.ipp
  * @brief PERSO applet implementation, included by `se05x_perso.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_PERSO_IPP
 #define SE05X_PERSO_IPP

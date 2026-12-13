@@ -2,7 +2,7 @@
  * @file se05x_psa_crypto.hpp
  * @brief An optional crypto port over the PSA Crypto API (mbedTLS 3.x, the ESP-IDF mbedtls
  * component, TF-M): the production replacement for `ReferenceCrypto` (S-15).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Header-only and outside the library: include it only in a build that links a PSA Crypto

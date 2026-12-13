@@ -3,7 +3,7 @@
  * @brief The ECKey session: the build-flag gate, the authentication data of AN12543 Figure 14,
  * the DER signature, the KDF against the model's own derivation, the handshake against
  * `ScpTarget`, the receipt check (A15) and tampering of every byte of the chip's answer.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <bit>

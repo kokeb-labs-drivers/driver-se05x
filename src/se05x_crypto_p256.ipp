@@ -3,7 +3,7 @@
  * @brief NIST P-256 of the reference crypto port: key generation, ECDH (SP 800-56A, the shared
  * secret is the x coordinate), ECDSA with deterministic nonces (FIPS 186-5, RFC 6979), included by
  * `se05x_crypto.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Field and scalar arithmetic: eight 32-bit limbs, Montgomery multiplication (CIOS), with the

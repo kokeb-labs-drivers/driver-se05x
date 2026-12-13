@@ -2,7 +2,7 @@
  * @file se05x_crypto_sha.ipp
  * @brief SHA-1, SHA-224, SHA-256, SHA-384 and SHA-512 (FIPS 180-4) and HMAC-SHA-256 (FIPS 198-1)
  * of the reference crypto port, included by `se05x_crypto.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Written from FIPS 180-4 sections 4.1, 4.2, 5.1, 5.3 and 6. The constants of section 4.2 are the

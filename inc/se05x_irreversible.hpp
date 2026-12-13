@@ -1,7 +1,7 @@
 /**
  * @file se05x_irreversible.hpp
  * @brief `Operations<P>`: the plan-and-apply surface of every irreversible operation.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Every member exists only when `kIrreversibleEnabled` is true (`SE05X_ENABLE_IRREVERSIBLE=1`,

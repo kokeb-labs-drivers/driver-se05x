@@ -2,7 +2,7 @@
  * @file se05x_device_crypto.ipp
  * @brief Device sessions (UserID, AESKey, ECKey), the verified ECKA key, the self test, raw
  * access, transactions and the crypto and management wrappers, included by `se05x_device.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_DEVICE_CRYPTO_IPP
 #define SE05X_DEVICE_CRYPTO_IPP

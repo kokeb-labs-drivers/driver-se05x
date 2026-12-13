@@ -3,7 +3,7 @@
  * @file se05x_ports.hpp
  * @brief The ports of the SE05X driver: I2C bus, clock, crypto with key handles, reset and log, and
  * the `Ports` set that binds them.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen contract. The library calls no SDK. It calls hooks on classes you derive from the CRTP bases

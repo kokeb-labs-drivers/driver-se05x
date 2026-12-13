@@ -2,7 +2,7 @@
  * @file fuzz_apdu_response.cpp
  * @brief Fuzz target of the response side of the APDU layer: the TLV reader, the status word split
  * and map, and the reply decoders of the commands that write into caller buffers.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Invariants (abort on violation): every TLV value lies inside the input and the reader consumes
  * at most the input, a refused element is not consumed, so reading again gives the same refusal;

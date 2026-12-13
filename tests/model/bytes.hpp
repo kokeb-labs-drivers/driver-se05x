@@ -1,7 +1,7 @@
 /**
  * @file bytes.hpp
  * @brief Byte copy and compare for the tests and the chip model, safe for an empty range.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * `std::memcpy` and `std::memcmp` need valid pointers even for a length of 0, and the data

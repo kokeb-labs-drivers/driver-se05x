@@ -1,7 +1,7 @@
 /**
  * @file se05x_ids.hpp
  * @brief Object identifiers, the reserved ids and the secure object classes of the applet.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen contract. An `ObjectId` is a 4-byte identifier, big endian on the wire. A caller makes one

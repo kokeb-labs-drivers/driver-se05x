@@ -3,7 +3,7 @@
  * @brief The job paths of the getting-started page and the recipes of the HRoT cookbook, as
  * templates over the port set: `tests/docs/jobs.cpp` compiles them for the board ports of the
  * quick start, and `tests/test_docs_jobs.cpp` runs every one against the chip model.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_TESTS_DOCS_JOBS_HPP
 #define SE05X_TESTS_DOCS_JOBS_HPP

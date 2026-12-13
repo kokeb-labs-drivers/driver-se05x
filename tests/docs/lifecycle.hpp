@@ -3,7 +3,7 @@
  * @brief The lifecycle job of the getting-started page: plan, confirm and apply the persistent
  * transport lock. Exists only with `SE05X_ENABLE_IRREVERSIBLE=1`; `tests/docs/lifecycle.cpp`
  * compiles it with the flag and `tests/test_irreversible.cpp` runs it against the chip model.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_TESTS_DOCS_LIFECYCLE_HPP
 #define SE05X_TESTS_DOCS_LIFECYCLE_HPP

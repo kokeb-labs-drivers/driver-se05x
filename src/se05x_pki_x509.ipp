@@ -1,7 +1,7 @@
 /**
  * @file se05x_pki_x509.ipp
  * @brief The X.509 parser, included by `se05x_pki_x509.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_PKI_X509_IPP
 #define SE05X_PKI_X509_IPP

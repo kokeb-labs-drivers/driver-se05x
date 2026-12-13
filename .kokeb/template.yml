@@ -12,7 +12,7 @@ description: "C++20 driver and hardware root-of-trust facade for the NXP EdgeLoc
 include_root: null
 org: "kokeb-labs-drivers"
 repo: "driver-se05x"
-author: "The driver-se05x authors"
+author: "Kokeb Labs"
 license: "MIT"
 datasheet: "https://www.nxp.com/docs/en/data-sheet/SE050-DATASHEET.pdf"
 platforms: [host, esp32]
