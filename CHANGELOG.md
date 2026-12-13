@@ -89,6 +89,8 @@ version bump (a minor bump before 1.0).
 
 ### Changed
 
+- **plan-driver skill: the driver stands on its own.** The plan no longer surveys kb-core or proposes
+  concepts to it; section 5 lists what the driver asks of its own port and board instead.
 - Each command codec is a struct in `se05x::codecs`, selected by an overload `codecs::CodecFor(CommandTag<C>)`;
   `Codec<C>` keeps its interface, and its only specialisation is in `se05x_codec.hpp` (MISRA C++:2023 Rule 6.2.3).
   A two- or three-argument `Decode` that does not fill its reply takes it by `const` reference.

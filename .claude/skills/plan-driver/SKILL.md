@@ -29,9 +29,9 @@ a source: take facts from the datasheet and write the driver from them (the `dat
    base64 -d`), the README's chip summary and `docs/datasheets.yml` (which datasheet and which topics it covers).
    Also search by part-number stem and vendor: `gh search code --owner kokeb-labs-drivers '<stem>'`. A private
    repository you cannot read is not a gap in the survey: say "unreadable" and put the question to the owner.
-2. **The shared layer.** `kokeb-labs/kb-core` holds the concepts (port contracts, handlers, pins) and its
-   catalogue lists which drivers exist and which buses they use. Read its `catalog/` and `docs/` to learn which
-   concept your bus uses and whether a handler for that class of device exists.
+2. **The port contract.** A driver stands on its own: it declares the hooks it needs from its platform port as
+   concepts in its own main header under `inc/` and takes the port as a template parameter. Read how two
+   drivers of the organisation on the same bus declare theirs, and reuse their hook names and signatures.
 3. **Comparable open-source drivers.** `gh search repos '<part number>' --limit 20 --json fullName,description,license,pushedAt,stargazersCount`
    and the same with the family stem. Add the vendor's own reference driver and the major embedded frameworks'
    drivers if the vendor links them. For each one note: licence (`gh api repos/<o>/<r>/license --jq .license.spdx_id`),
@@ -48,7 +48,7 @@ a source: take facts from the datasheet and write the driver from them (the `dat
 | `NEW` | No driver of the organisation covers this part, or the chip's command set, state machine or protocol differs enough that sharing code would make both worse. | Scaffolds `driver-<chip>` from the template. |
 | `EXTEND:<driver>` | The part belongs to the family of an existing driver: the same register map or protocol with variants (suffixes, option bits, a superset), and the existing public API can express the variant without a breaking change. Rule of thumb: the datasheet is the same document or a family document and at least four fifths of the register map and the start-up sequence match. | Opens work on that driver with `add-driver-feature` (a variant selector or new calls); no new repository. |
 | `DUPLICATE:<driver>` | An existing driver already supports this exact part (same part number or same datasheet), or the request is the same device under another name. | Stops; links the existing driver; no work. |
-| `BLOCKED` | The datasheet cannot be obtained without a login or a bypassed 403, the licence of a needed document is unclear, the part is end-of-life with no documentation, a safety question needs the owner, or a dependency (a missing kb-core concept) is not ready. | Stops and reports `blocked_on` to the owner. |
+| `BLOCKED` | The datasheet cannot be obtained without a login or a bypassed 403, the licence of a needed document is unclear, the part is end-of-life with no documentation, a safety question needs the owner, or a dependency (another repository the driver waits on) is not ready. | Stops and reports `blocked_on` to the owner. |
 
 Decide on evidence, in this order: the part number and datasheet (exact match is DUPLICATE), the register map and
 protocol (shared is EXTEND), the differences in start-up, timing or error model (large is NEW). When the evidence
@@ -76,20 +76,20 @@ read this):
 - **Model knobs.** The datasheet ambiguities that the host model must make switchable.
 - **Examples and platforms.** Host always; ESP32 when the chip is used there; the platforms in `docs/platforms.md`.
 
-## 5. What to share via kb-core
+## 5. What the driver asks of its port and board
 
-kb-core takes concepts and generic services, never chip code. Mark each item as `use` (exists, cite it), `propose`
-(the concept is missing: write a one-paragraph proposal for the kb-core maintainers) or `none`:
+The driver owns its port contract and takes no code from another repository. Mark each item as `use` (another
+driver of the organisation already declares it: cite it and reuse its name and signature), `new` (write the hook
+and why the chip needs it) or `none`:
 
-- the **port concept** for the bus, and any new hook that more than one driver would need;
-- a **handler** (owner task with snapshots, or the single-thread interface) for the device class, if the chip needs
-  periodic service or async completion;
+- the **bus hooks** the chip needs, and any extra hook (a chip-select hold, a repeated start, a long read);
+- **periodic service** or async completion, if the chip needs it, and what the port must call and how often;
 - **pins** and shared-line rules (reset, enable, interrupt) the chip needs from the board;
 - DMA or timing requirements the bus has (a minimum inter-frame gap, a clock-stretch allowance);
-- the catalogue metadata the configurator reads: `driver.yml` fields (`bus`, `mcus`, `peripheral`).
+- the metadata in `driver.yml` (`bus`, `mcus`, `peripheral`).
 
-Do not move chip code into kb-core to share it between two drivers; extract the common part into a third small
-library only when three drivers need it.
+Do not copy chip code between drivers to share it; extract the common part into a third small library only when
+three drivers need it.
 
 ## 6. Write placement.md
 
@@ -113,7 +113,7 @@ Part, variants, vendor, one-sentence function. Datasheet: vendor, number, revisi
 ## Survey
 | Source | Kind | Licence | Covers | Misses | Used for |
 | --- | --- | --- | --- | --- | --- |
-(organisation drivers, kb-core, open-source drivers, vendor notes; every row cited)
+(organisation drivers, open-source drivers, vendor notes; every row cited)
 
 ## Verdict
 The verdict, the rule from section 3 that applies and the evidence in three to six lines.
@@ -122,7 +122,7 @@ The verdict, the rule from section 3 that applies and the evidence in three to s
 The decisions of section 4, as a short list with reasons, and the call list by feature (v0.1.0 or later).
 
 ## Share
-`use`, `propose` or `none` for each item of section 5.
+`use`, `new` or `none` for each item of section 5.
 
 ## Open questions
 Anything the owner must answer; each as one sentence.
