@@ -1399,7 +1399,7 @@ you choose a secure channel or write a provisioning plan.</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Three zones from right to left. Inside the chip: the private keys, the policies, the counters, the RNG and the attestation key; the chip enforces every access rule. The bus between host and chip carries APDUs in clear unless a secure channel (platform SCP03, an AESKey or an ECKey session) wraps them; anyone with a probe on SDA and SCL sees and can inject plain traffic. The host MCU runs this driver, which is a courier: it holds no long-term secret except the platform SCP03 keys, and those only as handles in the crypto port. The verifier, far left, checks attestations and signatures with public keys only. Each arrow says what crosses the boundary.</p>
-<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/33cba76513f7336c6fbc28fc92eabd260def968b/inc/se05x_ports.hpp"><code>inc/se05x_ports.hpp</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/33cba76513f7336c6fbc28fc92eabd260def968b/inc/se05x_secret.hpp"><code>inc/se05x_secret.hpp</code></a>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/33cba76513f7336c6fbc28fc92eabd260def968b/docs/diagrams/figures/trust-boundaries.py"><code>docs/diagrams/figures/trust-boundaries.py</code></a>.</p>
+<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/ec7c6036d2b266f16e32cdcdd8dab7b6e51208b8/inc/se05x_ports.hpp"><code>inc/se05x_ports.hpp</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/ec7c6036d2b266f16e32cdcdd8dab7b6e51208b8/inc/se05x_secret.hpp"><code>inc/se05x_secret.hpp</code></a>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/ec7c6036d2b266f16e32cdcdd8dab7b6e51208b8/docs/diagrams/figures/trust-boundaries.py"><code>docs/diagrams/figures/trust-boundaries.py</code></a>.</p>
 </details>
 <h2 id="in-plain-words">In plain words<a class="headerlink" href="#in-plain-words" title="Permanent link">&para;</a></h2>
 <table>
@@ -1689,7 +1689,7 @@ operations, the APDU budget) is on <a href="../safety/">Safety rules</a>.</p>
     
   </nav>
   
-    <div class="md-copyright__highlight">Copyright (c) 2026 The driver-se05x authors</div>
+    <div class="md-copyright__highlight">Copyright (c) 2026 Kokeb Labs</div>
   
 </div>
       

@@ -1221,15 +1221,15 @@ optional pieces around it, and only <code>examples/&lt;platform&gt;/</code> hold
 <tbody>
 <tr>
 <td>Host (Linux, macOS, Windows)</td>
-<td>the chip model of the tests (<code>tests/model/</code>) and <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/33cba76513f7336c6fbc28fc92eabd260def968b/tests/null_ports.hpp"><code>tests/null_ports.hpp</code></a> (a bus with nothing on it)</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/33cba76513f7336c6fbc28fc92eabd260def968b/examples/host/README.md"><code>examples/host/</code></a></td>
+<td>the chip model of the tests (<code>tests/model/</code>) and <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/ec7c6036d2b266f16e32cdcdd8dab7b6e51208b8/tests/null_ports.hpp"><code>tests/null_ports.hpp</code></a> (a bus with nothing on it)</td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/ec7c6036d2b266f16e32cdcdd8dab7b6e51208b8/examples/host/README.md"><code>examples/host/</code></a></td>
 <td>Plain CMake</td>
 <td>yes</td>
 </tr>
 <tr>
 <td>ESP32 (ESP-IDF)</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/33cba76513f7336c6fbc28fc92eabd260def968b/examples/esp32/main/esp32_se05x_port.hpp"><code>examples/esp32/main/esp32_se05x_port.hpp</code></a></td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/33cba76513f7336c6fbc28fc92eabd260def968b/examples/esp32/README.md"><code>examples/esp32/</code></a> (built with ESP-IDF v5.5; not run on a board)</td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/ec7c6036d2b266f16e32cdcdd8dab7b6e51208b8/examples/esp32/main/esp32_se05x_port.hpp"><code>examples/esp32/main/esp32_se05x_port.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/ec7c6036d2b266f16e32cdcdd8dab7b6e51208b8/examples/esp32/README.md"><code>examples/esp32/</code></a> (built with ESP-IDF v5.5; not run on a board)</td>
 <td>Component</td>
 <td>yes</td>
 </tr>
@@ -1248,7 +1248,7 @@ repository as a component (a repository scaffolded without the ESP32 platform ad
 template when it needs it). Zephyr modules, Arduino library manifests and PlatformIO manifests are added only when a
 product needs them, and an example is added only together with a CI job that builds it.</p>
 <h2 id="add-a-platform">Add a platform<a class="headerlink" href="#add-a-platform" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/33cba76513f7336c6fbc28fc92eabd260def968b/.claude/skills/add-port/SKILL.md"><code>add-port</code> skill</a> has
+<p>The <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/ec7c6036d2b266f16e32cdcdd8dab7b6e51208b8/.claude/skills/add-port/SKILL.md"><code>add-port</code> skill</a> has
 the details per MCU. In short:</p>
 <ol>
 <li>Create <code>examples/&lt;platform&gt;/</code> with the port (<code>&lt;platform&gt;_se05x_port.hpp</code>), a small example program and a
@@ -1346,7 +1346,7 @@ the details per MCU. In short:</p>
     
   </nav>
   
-    <div class="md-copyright__highlight">Copyright (c) 2026 The driver-se05x authors</div>
+    <div class="md-copyright__highlight">Copyright (c) 2026 Kokeb Labs</div>
   
 </div>
       
