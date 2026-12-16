@@ -1,7 +1,7 @@
 /**
  * @file test_perso.cpp
  * @brief The PERSO applet (read-only; AN13015 Appendix B) and the card manager GET DATA calls.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <bit>

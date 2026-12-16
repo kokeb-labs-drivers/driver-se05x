@@ -4,7 +4,7 @@
  * and SE051 at applet 6.0; SE052F. Derivation from the version, AppletConfig (AN12543 Table 8,
  * AN12413 Table 40), the extended feature bits (AN12543 Table 9) and the OEF id (AN12436 Table 2,
  * AN12973 Table 4, SE052 data sheet); command refusals by generation, feature, state and hold.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstdint>

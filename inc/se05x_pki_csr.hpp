@@ -2,7 +2,7 @@
  * @file se05x_pki_csr.hpp
  * @brief PKCS#10 certification requests (RFC 2986) signed by a key that never leaves the chip or
  * the crypto port: subject name and subjectAltName builders, `BuildCsr()`, `VerifyCsr()`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The request is

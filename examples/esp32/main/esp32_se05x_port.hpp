@@ -2,7 +2,7 @@
  * @file esp32_se05x_port.hpp
  * @brief ESP-IDF ports for the SE05x driver: i2c_master for the bus, esp_timer and esp_rom for the
  * clock, GPIO for ENA (SE050, SE051) or RST_N (SE052).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Start from this file for any ESP-IDF target. The pins are in Esp32Se05xPins; the defaults match
  * the wiring table in examples/esp32/README.md (ESP32-C6 DevKitC-1, SE050 or SE051 with ENA on

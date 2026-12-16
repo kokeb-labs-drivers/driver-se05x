@@ -2,7 +2,7 @@
  * @file se05x_pki.hpp
  * @brief The optional PKI layer in one include: DER, X.509 parsing and chain verification, PKCS#10
  * requests and certificate storage on the chip.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Opt-in: `se05x.hpp` does not include it. `docs/pki.md` says what the

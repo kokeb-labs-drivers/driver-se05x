@@ -2,7 +2,7 @@
  * @file fuzz_policy_parse.cpp
  * @brief Fuzz target of the parsers of what the chip says about an object: the attribute block
  * (ReadObjectAttributes) and a policy set read back from it.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Invariants (abort on violation): an accepted attribute block carries a policy set that is
  * itself well formed and fits its buffer, never more attempts left than the limit when there is

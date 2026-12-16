@@ -3,7 +3,7 @@
  * @brief The generation-typed policy builder, the rule tables (AN12413 Table 11, AN12543 Table 15),
  * the header bits (AN12413 Table 50, AN12543 Table 63), the worked examples of AN12543 3.7.1.2 and
  * 3.7.1.3, the session policy (Table 62), and the read-back of policies and attributes.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstdint>

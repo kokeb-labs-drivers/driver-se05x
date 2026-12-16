@@ -2,7 +2,7 @@
  * @file test_pki_der.cpp
  * @brief PKI layer: the strict DER reader, the primitive checks, the writer, time and reasons
  * (X.690 clause 10 and 11, RFC 5280 4.1.2.5).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>

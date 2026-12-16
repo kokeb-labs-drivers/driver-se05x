@@ -4,7 +4,7 @@
  * the header bytes when they are constants, the TLV tags it can send, in order, and whether it
  * reads response data. Generated
  * by tools/oracle/extract_layouts.py from the source text; do not edit.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_TEST_NXP_LAYOUTS_HPP
 #define SE05X_TEST_NXP_LAYOUTS_HPP

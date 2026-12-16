@@ -8,7 +8,7 @@
  * Built only by tools/oracle/build_oracle.sh against a pinned checkout outside the repository; no
  * middleware code is copied into the repository.
  *
- * Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <stdarg.h>
 #include <stdint.h>

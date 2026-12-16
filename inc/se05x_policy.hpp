@@ -1,7 +1,7 @@
 /**
  * @file se05x_policy.hpp
  * @brief The typed policy builder.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The public surface below is frozen; the library adds the

@@ -2,7 +2,7 @@
  * @file test_apdu_tlv.cpp
  * @brief The TLV writer and reader, the response split and the command framing (ISO 7816-4
  * cases 1 to 4, short and extended; AN12543 4.1).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>

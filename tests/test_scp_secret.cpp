@@ -2,7 +2,7 @@
  * @file test_scp_secret.cpp
  * @brief `Zeroize`, `SecretBuffer`, `ct::Equal`, `AttemptLimiter` and the UserID rules (S-01,
  * S-08, S-14).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>

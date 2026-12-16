@@ -1,7 +1,7 @@
 /**
  * @file model_if.hpp
  * @brief The shared interface of the test model chain: T1Target -> ScpTarget -> ChipModel (frozen).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Each stage of the chain implements `ApduHandler` and may hold the next stage. The chip model

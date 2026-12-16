@@ -1,7 +1,7 @@
 /**
  * @file se05x_pki_x509.hpp
  * @brief A minimal, strict X.509 v3 certificate parser (an RFC 5280 subset) for the PKI layer.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * `ParseCertificate()` reads one DER certificate into a `Certificate` of

@@ -3,7 +3,7 @@
  * @brief A loopback `ApduTransport` from the library to a model `ApduHandler`, with the fault
  * knobs of the secure-channel tests: a failing call, a lost response, a tampered command or
  * response byte. Plus the deterministic entropy and port set the tests share.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_TESTS_MODEL_SCP_LOOP_HPP
 #define SE05X_TESTS_MODEL_SCP_LOOP_HPP

@@ -2,7 +2,7 @@
  * @file se05x_crypto_aes.ipp
  * @brief AES (FIPS 197), AES-CBC (SP 800-38A) and AES-CMAC (SP 800-38B, RFC 4493) of the reference
  * crypto port, included by `se05x_crypto.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Written from FIPS 197 sections 5.1 to 5.3. The S-box is computed at compile time from its

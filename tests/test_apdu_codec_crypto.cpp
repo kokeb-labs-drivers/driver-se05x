@@ -3,7 +3,7 @@
  * @brief The codecs of the groups Ec, Rsa, Cipher, Aead, Mac, Digest and Kdf, byte for byte
  * against AN12543 sections 4.10 to 4.19; the EdDSA and X25519 byte order with the RFC 8032 test 3
  * and RFC 7748 section 6.1 values (vectors V1 and V2, AN12543 Figures 22 and 23).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstdint>

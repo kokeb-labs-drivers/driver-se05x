@@ -2,7 +2,7 @@
  * @file scp_crypto.hpp
  * @brief The chip model's own crypto: AES, AES-CMAC, SHA-256 and P-256, written independently of
  * the library's reference crypto (hardware-lessons rule on independent models, RD-07).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Deliberately different from `inc/se05x_crypto.hpp`: the AES S-box is built at run time from

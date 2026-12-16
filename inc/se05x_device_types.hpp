@@ -1,7 +1,7 @@
 /**
  * @file se05x_device_types.hpp
  * @brief The argument and reply type of every applet command, keyed by `Command`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen contract. `CommandTypes<C>` names, for each `Command`, the `Args` the caller fills and the

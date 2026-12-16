@@ -2,7 +2,7 @@
  * @file se05x_device_objects.ipp
  * @brief Device execution (`Execute`, `ExecuteIrreversible`, the card manager route, the argument
  * checks) and the object and counter wrappers, included by `se05x_device.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_DEVICE_OBJECTS_IPP
 #define SE05X_DEVICE_OBJECTS_IPP

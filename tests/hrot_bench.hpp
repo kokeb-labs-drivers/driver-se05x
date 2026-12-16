@@ -2,7 +2,7 @@
  * @file hrot_bench.hpp
  * @brief The facade on the chip model: a `ChipBench` opened with platform SCP03 (test keys) and an
  * `hrot::Device` bound to it, shared by the facade tests.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_TESTS_HROT_BENCH_HPP
 #define SE05X_TESTS_HROT_BENCH_HPP

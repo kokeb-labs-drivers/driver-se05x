@@ -1,7 +1,7 @@
 /**
  * @file se05x_irreversible.ipp
  * @brief Irreversible operations, included by `se05x_irreversible.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_IRREVERSIBLE_IPP
 #define SE05X_IRREVERSIBLE_IPP

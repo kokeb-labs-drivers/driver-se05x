@@ -2,7 +2,7 @@
  * @file se05x_lifecycle.hpp
  * @brief Lifecycle preconditions as types: which authenticated session role a management command
  * needs, and what its reply does to the channel.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen contract and fully implemented (it is data). A management command that the chip accepts

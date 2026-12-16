@@ -2,7 +2,7 @@
  * @file test_apdu_sw.cpp
  * @brief The status word map in the context of a command (AN12543 Table 21 and the per-command
  * SW lists; design section 9).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <cstdint>
 

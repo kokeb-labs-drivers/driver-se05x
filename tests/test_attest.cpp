@@ -3,7 +3,7 @@
  * @brief The attestation verifiers of both formats, from the chip's answer through the codec to
  * the verdict: freshness (S-09), the hashed command of format 2 (AN12543 3.2.7.2), the timestamp
  * order, the DER signature, and every refusal.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstdint>

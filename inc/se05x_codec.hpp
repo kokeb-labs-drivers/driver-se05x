@@ -1,7 +1,7 @@
 /**
  * @file se05x_codec.hpp
  * @brief The interface between the command layer and the APDU layer: `Codec<Command>`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen contract, with one amendment (the three-argument `Decode`). For each

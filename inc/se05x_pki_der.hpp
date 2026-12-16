@@ -2,7 +2,7 @@
  * @file se05x_pki_der.hpp
  * @brief A strict, bounded DER reader and a DER writer (X.690 clause 10, the distinguished
  * encoding), for the PKI layer.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The reader accepts DER only and refuses everything else with a `Reason`:

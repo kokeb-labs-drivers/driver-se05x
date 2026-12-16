@@ -2,7 +2,7 @@
  * @file test_apdu_util.hpp
  * @brief Helpers of the APDU, policy, gate and attestation tests: hex literals, byte
  * comparison with a printed difference, and encode/decode shortcuts.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The expected bytes of every codec test are written by hand from the tables of AN12543 and

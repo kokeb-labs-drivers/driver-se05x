@@ -2,7 +2,7 @@
  * @file se05x_scp03.hpp
  * @brief GlobalPlatform SCP03 as a secure `ApduTransport` (platform SCP03 and the applet AESKey
  * session), the applet session framing, and the UserID session.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Sources: GlobalPlatform Card Specification Amendment D (SCP03) as AN12543 and

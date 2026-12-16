@@ -3,7 +3,7 @@
  * @brief The codecs of the groups Identity, Session and Management, byte for byte against the
  * tables of AN12543 (section 4.4 to 4.6, 4.20) and AN12413; answers include the published
  * samples AN13904 p. 16 (V9, V10) and AN13030 pp. 227-228, 259, 262.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstdint>

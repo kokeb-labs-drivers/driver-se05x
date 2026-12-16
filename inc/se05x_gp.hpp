@@ -1,7 +1,7 @@
 /**
  * @file se05x_gp.hpp
  * @brief The GlobalPlatform card manager: card data, key information and the platform key set.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The card manager (the issuer security domain, AID A000000151000000) is a

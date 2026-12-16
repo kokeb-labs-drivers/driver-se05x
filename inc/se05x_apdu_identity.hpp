@@ -2,7 +2,7 @@
  * @file se05x_apdu_identity.hpp
  * @brief The codecs (`Codec<C>`) of the commands of the groups Identity, Session and
  * Management.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Layouts: AN12543 Rev 4.5 sections 4.4 to 4.6 and 4.16 (applet 7.x), AN12413

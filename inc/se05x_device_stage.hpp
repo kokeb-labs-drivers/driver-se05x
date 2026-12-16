@@ -2,7 +2,7 @@
  * @file se05x_device_stage.hpp
  * @brief The transport stack under `Device`: the link stage, the applet stage that runs over
  * platform SCP03 or the plain link, and the command classification the device uses.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The stack of a `Device` is fixed at compile time and chosen at run time:

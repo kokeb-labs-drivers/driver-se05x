@@ -2,7 +2,7 @@
  * @file se05x_t1.hpp
  * @brief The T=1 link over I2C: one command in flight, bounded waits, the recovery ladder (package
  * 1).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The public surface below is frozen (the compile-only test pins every signature); only private

@@ -1,7 +1,7 @@
 /**
  * @file se05x_confirm.hpp
  * @brief The confirmation types of the irreversible operations (S-10).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen contract. Every operation that cannot be undone is a distinct type `Op` here, with a

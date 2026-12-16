@@ -1,7 +1,7 @@
 /**
  * @file se05x_hrot.ipp
  * @brief Facade implementation, included by `se05x_hrot.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Every call first runs `admit()`: the device is open, the APDU budget allows the call's cost

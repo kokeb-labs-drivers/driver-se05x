@@ -3,7 +3,7 @@
  * @brief SCP03 under attack and faults: every byte of a wrapped response flipped, short and
  * truncated responses, an R-MAC on an error, lost frames and a failure at every handshake step;
  * the channel closes and releases its keys each time (S-07, S-08). And the UserID session (S-14).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>

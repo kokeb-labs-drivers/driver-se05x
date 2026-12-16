@@ -1,7 +1,7 @@
 /**
  * @file se05x_caps.hpp
  * @brief What a chip can do: the `Capabilities` record `Device::Open()` fills from the chip.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen contract. The driver never trusts a part name: `Capabilities` is derived from the applet

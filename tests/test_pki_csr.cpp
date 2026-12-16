@@ -2,7 +2,7 @@
  * @file test_pki_csr.cpp
  * @brief PKI layer: subject and alternative-name builders, PKCS#10 requests (RFC 2986) compared
  * with OpenSSL's, signer adapters and `VerifyCsr()`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <algorithm>
 #include <array>

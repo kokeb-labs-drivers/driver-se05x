@@ -2,7 +2,7 @@
  * @file se05x_pki_device.hpp
  * @brief The chip side of the PKI layer: a CSR signer over a key in the chip, reading a public key
  * back, and storing certificates and trust anchors in binary objects with read-only policies.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Every call goes through `Device<P>`, so the capability gate, the role

@@ -1,7 +1,7 @@
 /**
  * @file se05x_atr.hpp
  * @brief The link parameters from the ATR (UM11225 flavour) and the CIP (GP flavour).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen surface: `LinkParams`, `ParseAtr()`, `ParseCip()`. The ATR

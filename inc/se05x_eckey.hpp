@@ -2,7 +2,7 @@
  * @file se05x_eckey.hpp
  * @brief The ECKey session: an applet session authenticated with an EC key, with SCP03 secure
  * messaging under keys from ECDH.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Written from AN12543 3.6.3.3 (pp. 33-34), 4.5.4.1 (Tables 85 to 88, pp. 72-73)

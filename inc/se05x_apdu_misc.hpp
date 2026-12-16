@@ -1,7 +1,7 @@
 /**
  * @file se05x_apdu_misc.hpp
  * @brief The codecs (`Codec<C>`) of the commands of the groups Desfire and I2cm.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Layouts: AN12543 Rev 4.5 sections 4.16 (MIFARE DESFire, AES-128 EV2 S-mode)

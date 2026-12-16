@@ -2,7 +2,7 @@
  * @file se05x_apdu_consts.hpp
  * @brief The numeric constants of the IoT applet APDU interface and the maps from the abstract
  * enumerations of `se05x_device_types.hpp` to their wire values.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Every number below is read from the applet specifications: AN12543 Rev 4.5

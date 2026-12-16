@@ -3,7 +3,7 @@
  * @brief SCP03: known answers derived with OpenSSL (not with the library), the handshake and
  * secure messaging against the independent `ScpTarget`, every security level, AES-128 and
  * AES-256, the errata JOS.2 counter rule, the AESKey session, the applet session framing.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The known-answer script (`kKat128`, `kKat256`) was computed step by step with OpenSSL 3.6 (AES

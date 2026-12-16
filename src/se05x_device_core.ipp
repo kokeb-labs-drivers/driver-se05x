@@ -2,7 +2,7 @@
  * @file se05x_device_core.ipp
  * @brief Device lifecycle: open, close, recovery, power, the transport stack and the exchange of
  * one command, included by `se05x_device.hpp`.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef SE05X_DEVICE_CORE_IPP
 #define SE05X_DEVICE_CORE_IPP

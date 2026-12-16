@@ -1,7 +1,7 @@
 /**
  * @file se05x_apdu_base.hpp
  * @brief Helpers shared by the codec group headers (not part of the contract).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Encoding and decoding steps that several commands share: the policy TLV, the

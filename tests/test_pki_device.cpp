@@ -3,7 +3,7 @@
  * @brief PKI layer on the chip model: the provisioning recipe (key generated in the chip, CSR
  * signed by the chip, certificate issued, stored read-only, read back, chain verified), the
  * storage rules and the signer adapter.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>

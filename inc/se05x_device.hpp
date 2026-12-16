@@ -2,7 +2,7 @@
  * @file se05x_device.hpp
  * @brief `Device<P>`: the command layer. Opens the chip, derives its capabilities, runs sessions
  * and executes applet commands through the capability gate.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * A command is a `Command` enumerator; its argument and reply types are

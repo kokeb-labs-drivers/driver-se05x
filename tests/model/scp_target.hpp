@@ -2,7 +2,7 @@
  * @file scp_target.hpp
  * @brief `ScpTarget`: the chip side of platform SCP03, the applet sessions (AESKey, ECKey,
  * UserID), the card manager's GET DATA and the PERSO applet, for the host tests.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Written from the documents, not from the library (RD-07): GP Amendment D as AN12543 3.5, 3.6

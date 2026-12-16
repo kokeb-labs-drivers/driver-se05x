@@ -2,7 +2,7 @@
  * @file se05x_apdu_crypto.hpp
  * @brief The codecs (`Codec<C>`) of the commands of the groups Ec, Rsa, Cipher, Aead, Mac,
  * Digest and Kdf.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Layouts: AN12543 Rev 4.5 sections 4.10 to 4.13, 4.16 and 4.17 (applet 7.x) and

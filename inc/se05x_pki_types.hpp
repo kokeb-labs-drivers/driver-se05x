@@ -2,7 +2,7 @@
  * @file se05x_pki_types.hpp
  * @brief The vocabulary of the optional PKI layer (`se05x::pki`): reasons, key and signature
  * types, key usage bits, calendar time, object identifiers and limits.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The PKI layer is opt-in: nothing else in the library includes its

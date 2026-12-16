@@ -4,7 +4,7 @@
  * stack with it: platform SCP03, an AESKey session and the facade's provision, attest and sign
  * against the chip model of the host tests. Built when `SE05X_BUILD_PSA_EXAMPLE` is on and CMake
  * finds MbedTLS 3 (CTest `se05x_psa_check`).
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>

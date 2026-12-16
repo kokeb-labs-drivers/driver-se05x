@@ -1,7 +1,7 @@
 /**
  * @file se05x_attest.hpp
  * @brief Attestation verification, one verifier type per format.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Frozen surface; the helpers are in `se05x::attest::detail`. The two

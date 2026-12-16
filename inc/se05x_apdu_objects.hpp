@@ -2,7 +2,7 @@
  * @file se05x_apdu_objects.hpp
  * @brief The codecs (`Codec<C>`) of the commands of the groups ObjectWrite, ObjectRead,
  * Curve and CryptoObject.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Layouts: AN12543 Rev 4.5 sections 4.7 to 4.9 (applet 7.x) and AN12413 Rev 2.12

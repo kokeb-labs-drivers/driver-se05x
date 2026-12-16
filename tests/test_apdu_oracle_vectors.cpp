@@ -10,7 +10,7 @@
  * tests/vectors/nxp_layouts.hpp, and the recorded `has_le`, which the middleware sets only for its
  * extended case 4). Every known difference is listed in `kEntries` with its class and its
  * evidence, and is applied to that one command only, so a new difference fails the test.
- * @copyright Copyright (c) 2026 The driver-se05x authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
 #include <cstddef>
