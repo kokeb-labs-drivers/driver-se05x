@@ -7,7 +7,6 @@
  * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
-#include <bit>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
@@ -16,6 +15,7 @@
 #include "model/scp_crypto.hpp"
 #include "model/scp_loop.hpp"
 #include "se05x_crypto.hpp"
+#include "test_bit_cast.hpp"
 #include "test_harness.hpp"
 
 using se05x::testmodel::SameBytes;
@@ -26,9 +26,10 @@ namespace {
 template <std::size_t N>
 std::array<uint8_t, N> Hex(const char* s) {
   std::array<uint8_t, N> out{};
-  // Character values through std::bit_cast, never arithmetic on a char (MISRA C++:2023 7.0.3).
+  // Character values through se05x_test::BitCast, never arithmetic on a char (MISRA
+  // C++:2023 7.0.3).
   auto nib = [](char ch) -> uint8_t {
-    const auto u = static_cast<unsigned>(std::bit_cast<uint8_t>(ch));
+    const auto u = static_cast<unsigned>(se05x_test::BitCast<uint8_t>(ch));
     if ((u >= 0x30U) && (u <= 0x39U)) {
       return static_cast<uint8_t>(u - 0x30U);
     }
@@ -74,13 +75,14 @@ constexpr const char* kSigTest =
 constexpr const char* kD2 = "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20";
 constexpr const char* kZ = "cf551a5f5d50b264e06ee9c4f7f541aa0318be11d12577b3857c8b5c625f935a";
 
-/// Text as bytes, through std::bit_cast (no reinterpret_cast).
+/// Text as bytes, through se05x_test::BitCast (no reinterpret_cast).
 struct Text {
   std::array<uint8_t, 256> bytes{};
   std::size_t length{0};
   explicit Text(const char* s) {
-    for (const char* p = s; (std::bit_cast<uint8_t>(*p) != 0U) && (length < bytes.size()); ++p) {
-      bytes[length] = std::bit_cast<uint8_t>(*p);
+    for (const char* p = s; (se05x_test::BitCast<uint8_t>(*p) != 0U) && (length < bytes.size());
+         ++p) {
+      bytes[length] = se05x_test::BitCast<uint8_t>(*p);
       ++length;
     }
   }
@@ -338,7 +340,7 @@ TEST_CASE("ReferenceCrypto refuses wrong lengths, wrong kinds and a full table")
   std::array<uint8_t, 32> z{};
   CHECK(port.EcdhP256(h, Hex<65>(kPub), z) == CryptoStatus::InvalidKey);
   KeyRef odd{};
-  CHECK(port.ImportKey(std::bit_cast<KeyKind>(uint8_t{9}), ByteSpan{key}, odd) ==
+  CHECK(port.ImportKey(se05x_test::BitCast<KeyKind>(uint8_t{9}), ByteSpan{key}, odd) ==
         CryptoStatus::InvalidKey);
   for (std::size_t i = port.KeysInUse(); i < ReferenceCrypto::kSlots; ++i) {
     KeyRef k{};
@@ -394,7 +396,7 @@ TEST_CASE("Hash refuses a short buffer and an unknown algorithm") {
   std::array<uint8_t, 31> small{};
   CHECK(port.Hash(HashAlg::Sha256, ByteSpan{}, MutableByteSpan{small}) == CryptoStatus::Failed);
   std::array<uint8_t, 64> d{};
-  CHECK(port.Hash(std::bit_cast<HashAlg>(uint8_t{7}), ByteSpan{}, MutableByteSpan{d}) ==
+  CHECK(port.Hash(se05x_test::BitCast<HashAlg>(uint8_t{7}), ByteSpan{}, MutableByteSpan{d}) ==
         CryptoStatus::Failed);
   CHECK(port.Hash(HashAlg::Sha512, ByteSpan{}, MutableByteSpan(d.data(), 63U)) ==
         CryptoStatus::Failed);

@@ -12,7 +12,6 @@
  * These keys are the tests' own; no platform key of any chip is in this repository.
  */
 #include <array>
-#include <bit>
 #include <cstddef>
 #include <cstdint>
 
@@ -22,6 +21,7 @@
 #include "model/scp_target.hpp"
 #include "se05x_crypto.hpp"
 #include "se05x_scp03.hpp"
+#include "test_bit_cast.hpp"
 #include "test_harness.hpp"
 
 using se05x::testmodel::CopyBytes;
@@ -315,13 +315,13 @@ TEST_CASE("Open refuses missing keys, bad values and a second open, without I/O"
   p.keys.mac = KeyRef{};
   CHECK_EQ(t.ch.Open(p).error, Error::InvalidArgument);
   p = t.params;
-  p.level = std::bit_cast<scp03::SecurityLevel>(uint8_t{7});
+  p.level = se05x_test::BitCast<scp03::SecurityLevel>(uint8_t{7});
   CHECK_EQ(t.ch.Open(p).error, Error::InvalidArgument);
   p = t.params;
-  p.length = std::bit_cast<scp03::KeyLength>(uint8_t{5});
+  p.length = se05x_test::BitCast<scp03::KeyLength>(uint8_t{5});
   CHECK_EQ(t.ch.Open(p).error, Error::InvalidArgument);
   p = t.params;
-  p.kind = std::bit_cast<scp03::ChannelKind>(uint8_t{9});
+  p.kind = se05x_test::BitCast<scp03::ChannelKind>(uint8_t{9});
   CHECK_EQ(t.ch.Open(p).error, Error::InvalidArgument);
   CHECK_EQ(t.loop.calls, 0U);
   REQUIRE(t.ch.Open(t.params).ok());
@@ -577,5 +577,5 @@ TEST_CASE("LevelByte gives the GP bytes") {
   CHECK_EQ(scp03::LevelByte(scp03::SecurityLevel::CMacCDecrypt), 0x03U);
   CHECK_EQ(scp03::LevelByte(scp03::SecurityLevel::CMacRMac), 0x11U);
   CHECK_EQ(scp03::LevelByte(scp03::SecurityLevel::Full), 0x33U);
-  CHECK_EQ(scp03::LevelByte(std::bit_cast<scp03::SecurityLevel>(uint8_t{4})), 0x00U);
+  CHECK_EQ(scp03::LevelByte(se05x_test::BitCast<scp03::SecurityLevel>(uint8_t{4})), 0x00U);
 }

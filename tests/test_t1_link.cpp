@@ -5,11 +5,11 @@
  * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
-#include <bit>
 #include <cstddef>
 #include <cstdint>
 
 #include "model/t1_fixture.hpp"
+#include "test_bit_cast.hpp"
 #include "test_harness.hpp"
 
 namespace {
@@ -437,7 +437,8 @@ TEST_CASE("Arguments: empty, oversized, a bad class or a short buffer send nothi
   const uint32_t reads = b.chip.reads;
   CHECK_EQ(Send(b, 0U).error, Error::InvalidArgument);
   CHECK_EQ(Send(b, kMaxCommandApdu + 1U).error, Error::InvalidArgument);
-  CHECK_EQ(Send(b, 5U, std::bit_cast<CommandClass>(uint8_t{4U})).error, Error::InvalidArgument);
+  CHECK_EQ(Send(b, 5U, se05x_test::BitCast<CommandClass>(uint8_t{4U})).error,
+           Error::InvalidArgument);
   std::array<uint8_t, 1> tiny{};
   CHECK_EQ(b.link.Transceive(ByteSpan{kCmd}.first(5U), tiny).error, Error::BufferTooSmall);
   CHECK_EQ(b.chip.writes, writes);
@@ -809,7 +810,7 @@ TEST_CASE("Reset through the reset port; without one Unsupported; a failing port
   CHECK(b.link.Reset(ResetKind::PowerCycle).ok());
   CHECK_EQ(b.reset.cycles, 1U);
   CHECK_EQ(b.link.State(), LinkState::NeedsReselect);
-  CHECK_EQ(b.link.Reset(std::bit_cast<ResetKind>(uint8_t{4U})).error, Error::InvalidArgument);
+  CHECK_EQ(b.link.Reset(se05x_test::BitCast<ResetKind>(uint8_t{4U})).error, Error::InvalidArgument);
   b.reset.reset_ok = false;
   CHECK_EQ(b.link.Reset(ResetKind::Reset).error, Error::Bus);
   CHECK_EQ(b.link.State(), LinkState::Dead);
@@ -839,7 +840,7 @@ TEST_CASE("Recover: each starting rung does what its name says") {
   CHECK_EQ(b.link.Recover(Rung::PowerCycle).error, Error::NeedsReselect);
   CHECK_EQ(b.reset.cycles, 1U);
   CHECK_EQ(b.link.GetCounters().last_rung, Rung::PowerCycle);
-  CHECK_EQ(b.link.Recover(std::bit_cast<Rung>(uint8_t{6U})).error, Error::InvalidArgument);
+  CHECK_EQ(b.link.Recover(se05x_test::BitCast<Rung>(uint8_t{6U})).error, Error::InvalidArgument);
 }
 
 TEST_CASE("Recover(ChipReset) in the GP flavour uses the reset port, never 0xC6") {
