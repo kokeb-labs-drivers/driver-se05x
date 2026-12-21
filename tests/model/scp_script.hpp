@@ -9,22 +9,23 @@
 #define SE05X_TESTS_MODEL_SCP_SCRIPT_HPP
 
 #include <array>
-#include <bit>
 #include <cstddef>
 #include <cstdint>
 
 #include "model/bytes.hpp"
 #include "se05x_status.hpp"
 #include "se05x_types.hpp"
+#include "test_bit_cast.hpp"
 
 namespace se05x::testmodel {
 
 /** @brief Hex text to bytes; returns the length. */
 inline std::size_t HexTo(const char* s, uint8_t* out, std::size_t cap) {
   // A table lookup: no arithmetic on character values (MISRA C++:2023 Rule 7.0.3).
-  // Character values through std::bit_cast, never arithmetic on a char (MISRA C++:2023 7.0.3).
+  // Character values through se05x_test::BitCast, never arithmetic on a char (MISRA
+  // C++:2023 7.0.3).
   auto nib = [](char ch) -> int {
-    const auto u = static_cast<unsigned>(std::bit_cast<uint8_t>(ch));
+    const auto u = static_cast<unsigned>(se05x_test::BitCast<uint8_t>(ch));
     if ((u >= 0x30U) && (u <= 0x39U)) {
       return static_cast<int>(u - 0x30U);
     }
@@ -38,7 +39,7 @@ inline std::size_t HexTo(const char* s, uint8_t* out, std::size_t cap) {
   };
   std::size_t n = 0U;
   int hi = -1;
-  for (const char* p = s; std::bit_cast<uint8_t>(*p) != 0U; ++p) {
+  for (const char* p = s; se05x_test::BitCast<uint8_t>(*p) != 0U; ++p) {
     const int v = nib(*p);
     if (v < 0) {
       continue;

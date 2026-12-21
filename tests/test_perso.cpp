@@ -4,7 +4,6 @@
  * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
-#include <bit>
 #include <cstddef>
 #include <cstdint>
 
@@ -14,6 +13,7 @@
 #include "se05x_crypto.hpp"
 #include "se05x_gp.hpp"
 #include "se05x_perso.hpp"
+#include "test_bit_cast.hpp"
 #include "test_harness.hpp"
 
 using se05x::testmodel::CopyBytes;
@@ -106,8 +106,9 @@ TEST_CASE("PERSO: reads before Select, of unknown tags or into no buffer send no
   CHECK_EQ(t.loop.calls, 0U);
   REQUIRE(t.perso.Select().ok());
   const uint32_t calls = t.loop.calls;
-  CHECK_EQ(t.perso.Read(std::bit_cast<perso::Tag>(uint16_t{0x8007U}), MutableByteSpan{out}).error,
-           Error::InvalidArgument);
+  CHECK_EQ(
+      t.perso.Read(se05x_test::BitCast<perso::Tag>(uint16_t{0x8007U}), MutableByteSpan{out}).error,
+      Error::InvalidArgument);
   CHECK_EQ(t.perso.Read(perso::Tag::I2cParams, MutableByteSpan{}).error, Error::InvalidArgument);
   CHECK_EQ(t.loop.calls, calls);
 }
@@ -188,7 +189,7 @@ TEST_CASE("PERSO writes and module deletion are never sent, even confirmed") {
                .error,
            Error::Unsupported);
   CHECK_EQ(t.perso
-               .DeleteModule(std::bit_cast<perso::Module>(uint8_t{2}),
+               .DeleteModule(se05x_test::BitCast<perso::Module>(uint8_t{2}),
                              Confirmation<DeletePersoModule>{DeletePersoModule::kPhrase})
                .error,
            Error::InvalidArgument);

@@ -13,13 +13,13 @@
 #define SE05X_TEST_APDU_UTIL_HPP
 
 #include <array>
-#include <bit>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <type_traits>
 
 #include "se05x_apdu_codec.hpp"
+#include "test_bit_cast.hpp"
 #include "test_harness.hpp"
 
 namespace tu {
@@ -28,7 +28,7 @@ namespace tu {
 /// so the analyser does not take the test's deliberate out-of-range value for a mistake).
 template <typename E>
 constexpr E NotAnEnumerator(std::underlying_type_t<E> raw) noexcept {
-  return std::bit_cast<E>(raw);
+  return se05x_test::BitCast<E>(raw);
 }
 
 using se05x::ByteSpan;
@@ -51,7 +51,8 @@ struct Bytes {
  * @return 0 to 15, or -1.
  */
 constexpr int Nibble(char c) noexcept {
-  const auto b = static_cast<int>(std::bit_cast<uint8_t>(c)); // ASCII code, no char arithmetic
+  const auto b =
+      static_cast<int>(se05x_test::BitCast<uint8_t>(c)); // ASCII code, no char arithmetic
   if ((b >= 0x30) && (b <= 0x39)) {
     return b - 0x30;
   }
@@ -72,8 +73,8 @@ constexpr int Nibble(char c) noexcept {
 constexpr Bytes Hex(const char* s) noexcept {
   Bytes out{};
   int high = -1;
-  for (std::size_t i = 0U; std::bit_cast<uint8_t>(s[i]) != 0U; ++i) {
-    const auto code = std::bit_cast<uint8_t>(s[i]);
+  for (std::size_t i = 0U; se05x_test::BitCast<uint8_t>(s[i]) != 0U; ++i) {
+    const auto code = se05x_test::BitCast<uint8_t>(s[i]);
     if ((code == 0x20U) || (code == 0x7CU)) { // ' ' and '|'
       continue;
     }

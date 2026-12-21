@@ -6,7 +6,6 @@
  * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #include <array>
-#include <bit>
 #include <cstddef>
 #include <cstdint>
 
@@ -16,6 +15,7 @@
 #include "model/scp_target.hpp"
 #include "se05x_crypto.hpp"
 #include "se05x_eckey.hpp"
+#include "test_bit_cast.hpp"
 #include "test_harness.hpp"
 
 using se05x::testmodel::CopyBytes;
@@ -279,7 +279,7 @@ TEST_CASE("Bad parameters are refused before anything is sent; then the host lim
   p.credential = ObjectId{};
   CHECK_EQ(t.engine.Open(p).error, Error::InvalidArgument);
   p = t.params;
-  p.level = std::bit_cast<scp03::SecurityLevel>(uint8_t{4});
+  p.level = se05x_test::BitCast<scp03::SecurityLevel>(uint8_t{4});
   CHECK_EQ(t.engine.Open(p).error, Error::InvalidArgument);
   CHECK_EQ(t.loop.calls, 0U);
   t.chip.knobs.receipt_wrong = true;
