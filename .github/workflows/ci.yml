@@ -60,7 +60,7 @@ jobs:
           fi
           skippable=""
           if [ "$code" = false ]; then
-            skippable="host-tests quality cross misra lint"
+            skippable="host-tests quality mutation cross misra lint"
             skippable="$skippable esp32"
           fi
           { echo "code=$code"; echo "skippable=$skippable"; } >> "$GITHUB_OUTPUT"
@@ -94,6 +94,19 @@ jobs:
     uses: ./.github/workflows/ci-host-quality.yml
     permissions:
       contents: read
+
+  # Generated one-edit mutants of inc/ and src/ (ci-mutation.yml), report-only for now. A pull request mutates the lines
+  # it changes; a push to main or a tag mutates everything.
+  mutation:
+    name: Mutation
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    uses: ./.github/workflows/ci-mutation.yml
+    permissions:
+      contents: read
+    with:
+      changed_only: ${{ github.event_name == 'pull_request' }}
+      base_ref: ${{ github.event.pull_request.base.sha || '' }}
 
   cross:
     name: Cross-compile
@@ -130,18 +143,27 @@ jobs:
       pull-requests: read
 
 
+  # The SPDX SBOM the release would carry, built and checked on every run.
+  sbom:
+    name: SBOM
+    uses: ./.github/workflows/ci-sbom.yml
+    permissions:
+      contents: read
+
   ci-gate:
     name: CI gate
     needs:
       - changes
       - host-tests
       - quality
+      - mutation
       - cross
       - esp32
       - docs
       - lint
       - misra
       - checks
+      - sbom
     if: always()
     uses: kokeb-labs/ci-tools/.github/workflows/ru-ci-gate.yml@v1
     permissions:
