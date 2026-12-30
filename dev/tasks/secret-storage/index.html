@@ -76,7 +76,7 @@
 
 
     
-  <link rel="stylesheet" href="../../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../../assets/kokeb/kb-learn.css">
 
     
       
@@ -1500,6 +1500,28 @@ WriteBinary, AN12543 p. 84; ReadObject, p. 89), and the facade sends it only ove
 <p>Participants, left to right: Firmware, hrot::Device and SE05x. The steps run from top to bottom. A note over Firmware and SE05x says: provisioning, once. Firmware sends Store(slot 1, passphrase, Secret) to hrot::Device. hrot::Device sends CheckObjectExists, WriteBinary (encrypted, MACed) to SE05x. SE05x returns 9000 (R-MAC checked) to hrot::Device. A note over Firmware and SE05x says: every boot. Firmware sends Load(slot 1, buffer, Secret) to hrot::Device. hrot::Device sends ReadSize, ReadObject (encrypted) to SE05x. SE05x returns the bytes (R-ENC, R-MAC) to hrot::Device. hrot::Device returns SecretBuffer, wiped when it goes out of scope to Firmware.</p>
 <p>Drawn from: <a href="../../model/store-load-call.seq.yml"><code>docs/model/store-load-call.seq.yml</code></a>.</p>
 </details>
+<details class="kb-figure-steps">
+<summary>Step through this figure</summary>
+<div class="kb-walk">
+<ol class="kb-stack" id="kb-seq-store-load-call-1" aria-label="Participants of the figure">
+<li data-layer="f"><span><b>Firmware</b></span></li>
+<li data-layer="h"><span><b>hrot::Device</b></span></li>
+<li data-layer="s"><span><b>SE05x</b></span></li>
+</ol>
+<div class="kb-tour" data-stack="kb-seq-store-load-call-1">
+<div class="kb-tour__step" data-layer="f s"><p><strong>Firmware</strong> and <strong>SE05x</strong>: provisioning, once</p></div>
+<div class="kb-tour__step" data-layer="f h"><p><strong>Firmware</strong> calls <strong>hrot::Device</strong>: <code>Store(slot 1, passphrase, Secret)</code></p></div>
+<div class="kb-tour__step" data-layer="h s"><p><strong>hrot::Device</strong> calls <strong>SE05x</strong>: <code>CheckObjectExists, WriteBinary (encrypted, MACed)</code></p></div>
+<div class="kb-tour__step" data-layer="s h"><p><strong>SE05x</strong> answers <strong>hrot::Device</strong> with <code>9000 (R-MAC checked)</code></p></div>
+<div class="kb-tour__step" data-layer="f s"><p><strong>Firmware</strong> and <strong>SE05x</strong>: every boot</p></div>
+<div class="kb-tour__step" data-layer="f h"><p><strong>Firmware</strong> calls <strong>hrot::Device</strong>: <code>Load(slot 1, buffer, Secret)</code></p></div>
+<div class="kb-tour__step" data-layer="h s"><p><strong>hrot::Device</strong> calls <strong>SE05x</strong>: <code>ReadSize, ReadObject (encrypted)</code></p></div>
+<div class="kb-tour__step" data-layer="s h"><p><strong>SE05x</strong> answers <strong>hrot::Device</strong> with <code>the bytes (R-ENC, R-MAC)</code></p></div>
+<div class="kb-tour__step" data-layer="h f"><p><strong>hrot::Device</strong> answers <strong>Firmware</strong> with <code>SecretBuffer, wiped when it goes out of scope</code></p></div>
+</div>
+</div>
+</details>
+
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">/// Keep the Wi-Fi passphrase (or a cloud token) in the chip, written once at provisioning: it</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1">/// crosses the bus only encrypted, and the slot refuses a second write (`ObjectExists`).</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">PortSet</span><span class="w"> </span><span class="n">P</span><span class="o">&gt;</span>
@@ -1733,7 +1755,7 @@ passphrase, power-cycle, and load it back; then open without platform SCP03 and 
   
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");

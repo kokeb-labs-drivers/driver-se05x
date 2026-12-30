@@ -72,7 +72,7 @@
 
 
     
-  <link rel="stylesheet" href="../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
 
     
       
@@ -1023,7 +1023,7 @@ driver through the shared Docker lock). It writes a log and a verdict, and PASS 
   and the log; it does not edit the driver.</li>
 <li><strong>Reviewers</strong> are read-only and independent. They are given the code, the model, the datasheet, the catalogue and
   the previous round's report, and <strong>never the builder's conclusions</strong> (the build report is read only in the
-  claims-vs-code step). They run the <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/6b0798c4527271c75e5090ea0a4ffff85a53e8fc/.claude/skills/review-round/SKILL.md">review-round</a> protocol.</li>
+  claims-vs-code step). They run the <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/4558817f098a2f5f6a8829de82582079257afe49/.claude/skills/review-round/SKILL.md">review-round</a> protocol.</li>
 <li><strong>Fixers</strong> change the driver, fix at the cause, add the test that fails without the fix, and answer each finding id.</li>
 <li><strong>The template maintainer</strong> applies promotions and keeps the catalogue current.</li>
 </ul>
@@ -1116,7 +1116,7 @@ knobs and a template mutation runner), RD-21 (host start-up test of the ESP32 po
   
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");

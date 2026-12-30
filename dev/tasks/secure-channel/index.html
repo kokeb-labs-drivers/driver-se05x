@@ -76,7 +76,7 @@
 
 
     
-  <link rel="stylesheet" href="../../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../../assets/kokeb/kb-learn.css">
 
     
       
@@ -1501,6 +1501,26 @@ crypto port holds. An AESKey session does the same per applet session (AN12543 3
 <p>Participants, left to right: Device::Open, Crypto port and SE05x card manager. The steps run from top to bottom. Device::Open sends host challenge (Random) to Crypto port. Device::Open sends INITIALIZE UPDATE (host challenge) to SE05x card manager. SE05x card manager returns card challenge, card cryptogram to Device::Open. Device::Open sends derive S-ENC, S-MAC, S-RMAC (CMAC KDF) to Crypto port. A note over Device::Open and SE05x card manager says: Device::Open: check the card cryptogram. Device::Open sends EXTERNAL AUTHENTICATE (host cryptogram, level) to SE05x card manager. A note over Device::Open and SE05x card manager says: from here every command: C-MAC (+ C-DEC); every answer: R-MAC (+ R-ENC).</p>
 <p>Drawn from: <a href="../../model/scp03-open.seq.yml"><code>docs/model/scp03-open.seq.yml</code></a>.</p>
 </details>
+<details class="kb-figure-steps">
+<summary>Step through this figure</summary>
+<div class="kb-walk">
+<ol class="kb-stack" id="kb-seq-scp03-open-1" aria-label="Participants of the figure">
+<li data-layer="d"><span><b>Device::Open</b></span></li>
+<li data-layer="c"><span><b>Crypto port</b></span></li>
+<li data-layer="s"><span><b>SE05x card manager</b></span></li>
+</ol>
+<div class="kb-tour" data-stack="kb-seq-scp03-open-1">
+<div class="kb-tour__step" data-layer="d c"><p><strong>Device::Open</strong> calls <strong>Crypto port</strong>: <code>host challenge (Random)</code></p></div>
+<div class="kb-tour__step" data-layer="d s"><p><strong>Device::Open</strong> calls <strong>SE05x card manager</strong>: <code>INITIALIZE UPDATE (host challenge)</code></p></div>
+<div class="kb-tour__step" data-layer="s d"><p><strong>SE05x card manager</strong> answers <strong>Device::Open</strong> with <code>card challenge, card cryptogram</code></p></div>
+<div class="kb-tour__step" data-layer="d c"><p><strong>Device::Open</strong> calls <strong>Crypto port</strong>: <code>derive S-ENC, S-MAC, S-RMAC (CMAC KDF)</code></p></div>
+<div class="kb-tour__step" data-layer="d s"><p><strong>Device::Open</strong> and <strong>SE05x card manager</strong>: Device::Open: check the card cryptogram</p></div>
+<div class="kb-tour__step" data-layer="d s"><p><strong>Device::Open</strong> calls <strong>SE05x card manager</strong>: <code>EXTERNAL AUTHENTICATE (host cryptogram, level)</code></p></div>
+<div class="kb-tour__step" data-layer="d s"><p><strong>Device::Open</strong> and <strong>SE05x card manager</strong>: from here every command: C-MAC (+ C-DEC); every answer: R-MAC (+ R-ENC)</p></div>
+</div>
+</div>
+</details>
+
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">/// Open the chip with platform SCP03. The keys are handles in your crypto port: never compile key</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1">/// bytes into the image, and never use a vendor default key set in a product.</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">PortSet</span><span class="w"> </span><span class="n">P</span><span class="o">&gt;</span>
@@ -1717,7 +1737,7 @@ harness and check the call fails with <code>SecureChannelError</code>.</p>
   
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");

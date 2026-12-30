@@ -76,7 +76,7 @@
 
 
     
-  <link rel="stylesheet" href="../../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../../assets/kokeb/kb-learn.css">
 
     
       
@@ -1500,6 +1500,27 @@ over the handshake digest, AN12543 p. 101). The certificate is the one from <a h
 <p>Participants, left to right: Server, TLS stack, hrot::Device and SE05x. The steps run from top to bottom. Server sends CertificateRequest to TLS stack. TLS stack sends client certificate (read from the chip's binary object) to Server. TLS stack sends TlsSign(key, handshake digest) to hrot::Device. hrot::Device sends ECDSASign (secure messaging) to SE05x. SE05x returns signature to hrot::Device. hrot::Device returns DER signature to TLS stack. TLS stack sends CertificateVerify to Server.</p>
 <p>Drawn from: <a href="../../model/tls-sign-call.seq.yml"><code>docs/model/tls-sign-call.seq.yml</code></a>.</p>
 </details>
+<details class="kb-figure-steps">
+<summary>Step through this figure</summary>
+<div class="kb-walk">
+<ol class="kb-stack" id="kb-seq-tls-sign-call-1" aria-label="Participants of the figure">
+<li data-layer="srv"><span><b>Server</b></span></li>
+<li data-layer="tls"><span><b>TLS stack</b></span></li>
+<li data-layer="h"><span><b>hrot::Device</b></span></li>
+<li data-layer="s"><span><b>SE05x</b></span></li>
+</ol>
+<div class="kb-tour" data-stack="kb-seq-tls-sign-call-1">
+<div class="kb-tour__step" data-layer="srv tls"><p><strong>Server</strong> calls <strong>TLS stack</strong>: <code>CertificateRequest</code></p></div>
+<div class="kb-tour__step" data-layer="tls srv"><p><strong>TLS stack</strong> calls <strong>Server</strong>: <code>client certificate (read from the chip's binary object)</code></p></div>
+<div class="kb-tour__step" data-layer="tls h"><p><strong>TLS stack</strong> calls <strong>hrot::Device</strong>: <code>TlsSign(key, handshake digest)</code></p></div>
+<div class="kb-tour__step" data-layer="h s"><p><strong>hrot::Device</strong> calls <strong>SE05x</strong>: <code>ECDSASign (secure messaging)</code></p></div>
+<div class="kb-tour__step" data-layer="s h"><p><strong>SE05x</strong> answers <strong>hrot::Device</strong> with <code>signature</code></p></div>
+<div class="kb-tour__step" data-layer="h tls"><p><strong>hrot::Device</strong> answers <strong>TLS stack</strong> with <code>DER signature</code></p></div>
+<div class="kb-tour__step" data-layer="tls srv"><p><strong>TLS stack</strong> calls <strong>Server</strong>: <code>CertificateVerify</code></p></div>
+</div>
+</div>
+</details>
+
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">/// At start-up, once: find the TLS client key (three APDUs), and keep the handle.</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">PortSet</span><span class="w"> </span><span class="n">P</span><span class="o">&gt;</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">Result</span><span class="o">&lt;</span><span class="n">hrot</span><span class="o">::</span><span class="n">TlsKey</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FindTlsKey</span><span class="p">(</span><span class="n">hrot</span><span class="o">::</span><span class="n">Device</span><span class="o">&lt;</span><span class="n">P</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">hrot</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
@@ -1697,7 +1718,7 @@ show the device certificate.</p>
   
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");

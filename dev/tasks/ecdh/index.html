@@ -76,7 +76,7 @@
 
 
     
-  <link rel="stylesheet" href="../../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../../assets/kokeb/kb-learn.css">
 
     
       
@@ -1500,6 +1500,27 @@
 <p>Participants, left to right: Peer, Firmware, hrot::Device and SE05x. The steps run from top to bottom. Firmware sends Provision<KeyUse::Agree>(slot 1) (once) to hrot::Device. Peer sends peer public key to Firmware. Firmware sends Agree(key, peer, SecretBuffer) to hrot::Device. hrot::Device sends ECDHGenerateSharedSecret (encrypted both ways) to SE05x. SE05x returns shared secret (R-ENC, R-MAC) to hrot::Device. hrot::Device returns SecretBuffer, wiped on failure and at scope end to Firmware. A note over Firmware and hrot::Device says: HKDF, then AES-GCM with the derived key.</p>
 <p>Drawn from: <a href="../../model/agree-call.seq.yml"><code>docs/model/agree-call.seq.yml</code></a>.</p>
 </details>
+<details class="kb-figure-steps">
+<summary>Step through this figure</summary>
+<div class="kb-walk">
+<ol class="kb-stack" id="kb-seq-agree-call-1" aria-label="Participants of the figure">
+<li data-layer="p"><span><b>Peer</b></span></li>
+<li data-layer="f"><span><b>Firmware</b></span></li>
+<li data-layer="h"><span><b>hrot::Device</b></span></li>
+<li data-layer="s"><span><b>SE05x</b></span></li>
+</ol>
+<div class="kb-tour" data-stack="kb-seq-agree-call-1">
+<div class="kb-tour__step" data-layer="f h"><p><strong>Firmware</strong> calls <strong>hrot::Device</strong>: <code>Provision&lt;KeyUse::Agree&gt;(slot 1) (once)</code></p></div>
+<div class="kb-tour__step" data-layer="p f"><p><strong>Peer</strong> calls <strong>Firmware</strong>: <code>peer public key</code></p></div>
+<div class="kb-tour__step" data-layer="f h"><p><strong>Firmware</strong> calls <strong>hrot::Device</strong>: <code>Agree(key, peer, SecretBuffer)</code></p></div>
+<div class="kb-tour__step" data-layer="h s"><p><strong>hrot::Device</strong> calls <strong>SE05x</strong>: <code>ECDHGenerateSharedSecret (encrypted both ways)</code></p></div>
+<div class="kb-tour__step" data-layer="s h"><p><strong>SE05x</strong> answers <strong>hrot::Device</strong> with <code>shared secret (R-ENC, R-MAC)</code></p></div>
+<div class="kb-tour__step" data-layer="h f"><p><strong>hrot::Device</strong> answers <strong>Firmware</strong> with <code>SecretBuffer, wiped on failure and at scope end</code></p></div>
+<div class="kb-tour__step" data-layer="f h"><p><strong>Firmware</strong> and <strong>hrot::Device</strong>: HKDF, then AES-GCM with the derived key</p></div>
+</div>
+</div>
+</details>
+
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">/// Agree a secret with a peer. The key lives in slot 1; the secret is wiped when `shared` goes.</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">PortSet</span><span class="w"> </span><span class="n">P</span><span class="o">&gt;</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">Error</span><span class="w"> </span><span class="n">AgreeWithPeer</span><span class="p">(</span><span class="n">hrot</span><span class="o">::</span><span class="n">Device</span><span class="o">&lt;</span><span class="n">P</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">hrot</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">hrot</span><span class="o">::</span><span class="n">EcPublicKey</span><span class="o">&amp;</span><span class="w"> </span><span class="n">peer</span><span class="p">,</span>
@@ -1696,7 +1717,7 @@ OpenSSL computes from the chip's public key (<code>GetPublicKey</code>) and the 
   
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");
