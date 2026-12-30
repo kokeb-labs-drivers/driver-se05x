@@ -1,29 +1,39 @@
 ---
-# Mutation testing of the driver's headers and source: one edit at a time (ci-tools ru-mutation, pinned to the commit of
-# v1.33.0), each built and tested with ctest; a mutant no test kills is a guard no test checks. The mutants are the driver's tools/mutants catalogue (*.txt), run by ru-mutation.
-# A pull request mutates only the lines it changes; a push to main or a tag mutates everything.
-# Report-only for now (enforce: false): the kill rate of this driver is not known yet, so the job reports the rate and
-# the survivors (the report artifact) and never fails the gate. Once the first full run is read, set the level
-# (standard, 80 %) and turn `enforce` on; raise it to high (100 %) when every survivor has a test or an entry in
-# docs/assurance/equivalent-mutants.yml with its reason.
+# Mutation testing (ci-tools ru-mutation, pinned to the commit of v1.33.0): one edit of the driver at a time, built and
+# tested; a mutant no test kills is a guard no test checks. The mutants are the tools/mutants catalogue (*.txt).
+# A measurement, not a check: it reports the kill rate and the survivors (the mutation-report artifact) and is not part
+# of the CI gate. It runs only when the code or the tests change: a pull request mutates the lines it changes, a push to
+# main everything (a newer push replaces a run in progress).
+# To make it a check, once the survivors have been read: set `enforce: true` with level standard (80 %), or high (100 %)
+# when every survivor has a test or an entry in an equivalents file, and call it from ci.yml for pull requests.
 name: Mutation
 
 on:
-  workflow_call:
-    inputs:
-      changed_only:
-        description: "Mutate only the code changed since base_ref (pull requests); false mutates everything"
-        type: boolean
-        required: false
-        default: false
-      base_ref:
-        description: "The pull request's base sha; the diff is base_ref...HEAD"
-        type: string
-        required: false
-        default: ""
+  push:
+    branches: [main]
+    paths:
+      - 'inc/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'tools/mutants/**'
+      - CMakeLists.txt
+      - .github/workflows/ci-mutation.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - 'inc/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'tools/mutants/**'
+      - CMakeLists.txt
+      - .github/workflows/ci-mutation.yml
 
 permissions:
   contents: read
+
+concurrency:
+  group: mutation-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   mutation:
@@ -34,13 +44,14 @@ jobs:
     with:
       level: standard
       enforce: false
-      changed_only: ${{ inputs.changed_only }}
-      base_ref: ${{ inputs.base_ref }}
-      # The leading space keeps the value from being read as an option by the mutation tool's argument parser.
+      changed_only: ${{ github.event_name == 'pull_request' }}
+      base_ref: ${{ github.event.pull_request.base.sha || '' }}
+      # The leading spaces keep the values from being read as options by the mutation tool's argument parser.
       cmake_args: " -DSE05X_BUILD_TESTS=ON"
+      # Every test runs: the catalogue covers build options (contracts, keys) that have their own test programs.
       mutate_paths: "inc src"
       mode: auto
-      shards: "3"
+      shards: "8"
       workers: "2"
       build_parallel: "2"
-      timeout_minutes: "60"
+      timeout_minutes: "300"
