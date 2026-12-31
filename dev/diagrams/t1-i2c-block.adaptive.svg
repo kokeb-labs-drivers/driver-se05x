@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1086" viewBox="0 0 640 1086" role="img" aria-labelledby="t1-i2c-block-title t1-i2c-block-desc" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" class="fk">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1086" viewBox="0 0 640 1086" role="img" aria-labelledby="t1-i2c-block-title t1-i2c-block-desc" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" class="fk">
 <title id="t1-i2c-block-title">One T=1 block each way on I2C</title>
 <desc id="t1-i2c-block-desc">Two I2C transfers of the NXP T=1 flavour: the host writes a block with NAD, PCB, LEN, the information field and a two-byte CRC, and after polling reads the chip's block of the same form.</desc>
 <style>
-.fk{--fk-blue-strong:#2563EB;--fk-blue-text:#1E429F;--fk-blue-tint:#EAF2FF;--fk-brand-text:#7A360E;--fk-canvas:#FFFFFF;--fk-frame:#E2E7EE;--fk-hair:#E2E7EE;--fk-ink:#0E1726;--fk-ink2:#2B3442;--fk-muted:#566070;--fk-slate-soft:#CBD5E1;--fk-slate-text:#334155;--fk-slate-tint:#F1F4F8;--fk-teal-strong:#0B7A72;--fk-teal-text:#0B5F59;--fk-teal-tint:#E6F6F4;}
-@media (prefers-color-scheme:dark){.fk{--fk-blue-strong:#60A5FA;--fk-blue-text:#BFDBFE;--fk-blue-tint:#13233A;--fk-brand-text:#F8D27A;--fk-canvas:#0E131A;--fk-frame:#283241;--fk-hair:#252F3C;--fk-ink:#E8EDF3;--fk-ink2:#D2DAE4;--fk-muted:#9AA6B5;--fk-slate-soft:#3A4656;--fk-slate-text:#E2E8F0;--fk-slate-tint:#1B232E;--fk-teal-strong:#2BB3A3;--fk-teal-text:#A7F3E6;--fk-teal-tint:#0F2A28;}}
-:root[data-theme="dark"] .fk,[data-md-color-scheme="slate"] .fk{--fk-blue-strong:#60A5FA;--fk-blue-text:#BFDBFE;--fk-blue-tint:#13233A;--fk-brand-text:#F8D27A;--fk-canvas:#0E131A;--fk-frame:#283241;--fk-hair:#252F3C;--fk-ink:#E8EDF3;--fk-ink2:#D2DAE4;--fk-muted:#9AA6B5;--fk-slate-soft:#3A4656;--fk-slate-text:#E2E8F0;--fk-slate-tint:#1B232E;--fk-teal-strong:#2BB3A3;--fk-teal-text:#A7F3E6;--fk-teal-tint:#0F2A28;}
-:root[data-theme="light"] .fk,[data-md-color-scheme="default"] .fk{--fk-blue-strong:#2563EB;--fk-blue-text:#1E429F;--fk-blue-tint:#EAF2FF;--fk-brand-text:#7A360E;--fk-canvas:#FFFFFF;--fk-frame:#E2E7EE;--fk-hair:#E2E7EE;--fk-ink:#0E1726;--fk-ink2:#2B3442;--fk-muted:#566070;--fk-slate-soft:#CBD5E1;--fk-slate-text:#334155;--fk-slate-tint:#F1F4F8;--fk-teal-strong:#0B7A72;--fk-teal-text:#0B5F59;--fk-teal-tint:#E6F6F4;}
+.fk{--fk-blue-strong:#1C5FD6;--fk-blue-text:#1D4A9E;--fk-blue-tint:#EAF1FD;--fk-brand-text:#5A420D;--fk-canvas:#FFFFFF;--fk-frame:#D6D5D1;--fk-hair:#D6D5D1;--fk-ink:#0B0B0C;--fk-ink2:#33332F;--fk-muted:#4D4C4A;--fk-slate-soft:#CFCEC9;--fk-slate-text:#33332F;--fk-slate-tint:#F2F1EC;--fk-teal-strong:#0F7F71;--fk-teal-text:#0B5F54;--fk-teal-tint:#E4F4F1;}
+@media (prefers-color-scheme:dark){.fk{--fk-blue-strong:#7CB4F0;--fk-blue-text:#C9DFF9;--fk-blue-tint:#14253A;--fk-brand-text:#F0CB6E;--fk-canvas:#0B0B0C;--fk-frame:#33332F;--fk-hair:#33332F;--fk-ink:#F7F6F2;--fk-ink2:#D6D5D1;--fk-muted:#B4B3AF;--fk-slate-soft:#4D4C4A;--fk-slate-text:#D6D5D1;--fk-slate-tint:#232321;--fk-teal-strong:#35B7A6;--fk-teal-text:#A5D9D0;--fk-teal-tint:#10302B;}}
+:root[data-theme="dark"] .fk,[data-md-color-scheme="slate"] .fk{--fk-blue-strong:#7CB4F0;--fk-blue-text:#C9DFF9;--fk-blue-tint:#14253A;--fk-brand-text:#F0CB6E;--fk-canvas:#0B0B0C;--fk-frame:#33332F;--fk-hair:#33332F;--fk-ink:#F7F6F2;--fk-ink2:#D6D5D1;--fk-muted:#B4B3AF;--fk-slate-soft:#4D4C4A;--fk-slate-text:#D6D5D1;--fk-slate-tint:#232321;--fk-teal-strong:#35B7A6;--fk-teal-text:#A5D9D0;--fk-teal-tint:#10302B;}
+:root[data-theme="light"] .fk,[data-md-color-scheme="default"] .fk{--fk-blue-strong:#1C5FD6;--fk-blue-text:#1D4A9E;--fk-blue-tint:#EAF1FD;--fk-brand-text:#5A420D;--fk-canvas:#FFFFFF;--fk-frame:#D6D5D1;--fk-hair:#D6D5D1;--fk-ink:#0B0B0C;--fk-ink2:#33332F;--fk-muted:#4D4C4A;--fk-slate-soft:#CFCEC9;--fk-slate-text:#33332F;--fk-slate-tint:#F2F1EC;--fk-teal-strong:#0F7F71;--fk-teal-text:#0B5F54;--fk-teal-tint:#E4F4F1;}
 .fk-f-blue-strong{fill:var(--fk-blue-strong)}.fk-s-blue-strong{stroke:var(--fk-blue-strong)}
 .fk-f-blue-text{fill:var(--fk-blue-text)}.fk-s-blue-text{stroke:var(--fk-blue-text)}
 .fk-f-blue-tint{fill:var(--fk-blue-tint)}.fk-s-blue-tint{stroke:var(--fk-blue-tint)}
@@ -73,7 +73,7 @@
 <path d="M479.2 315.4 L484.2 302.4 L535.6 302.4 L540.6 315.4 L535.6 328.4 L484.2 328.4 Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="fk-f-teal-tint fk-s-teal-strong"/>
 <path d="M540.6 315.4 L545.6 302.4 L597 302.4 L602 315.4 L597 328.4 L545.6 328.4 Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="fk-f-teal-tint fk-s-teal-strong"/>
 <rect x="32" y="903.5" width="576" height="152.1" rx="10" stroke-width="1" class="fk-f-slate-tint fk-s-slate-soft"/>
-<text x="32" y="272.8" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">Host to SE</text>
+<text x="32" y="272.8" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">Host to SE</text>
 <text x="187.5" y="272.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-blue-text">Adr + W</text>
 <text x="264.2" y="272.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-blue-text">NAD</text>
 <text x="325.6" y="272.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-blue-text">PCB</text>
@@ -81,7 +81,7 @@
 <text x="448.5" y="272.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-blue-text">INF</text>
 <text x="509.9" y="272.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-blue-text">CRC-1</text>
 <text x="571.3" y="272.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-blue-text">CRC-2</text>
-<text x="32" y="320.9" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">SE to Host</text>
+<text x="32" y="320.9" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">SE to Host</text>
 <text x="187.5" y="320.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-blue-text">Adr + R</text>
 <text x="264.2" y="320.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-teal-text">NAD</text>
 <text x="325.6" y="320.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-teal-text">PCB</text>
@@ -90,31 +90,31 @@
 <text x="509.9" y="320.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-teal-text">CRC-1</text>
 <text x="571.3" y="320.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-teal-text">CRC-2</text>
 <text x="32" y="363.9" font-size="17" font-weight="700" class="fk-f-ink">Values</text>
-<text x="32" y="400.3" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">NAD</text>
+<text x="32" y="400.3" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">NAD</text>
 <text x="608" y="400.3" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">typ 1 byte</text>
 <text x="32" y="420.5" font-size="15" class="fk-f-ink2">Node address: 0x5A host to SE, 0xA5 SE to host</text>
 <text x="32" y="440.7" font-size="14" class="fk-f-muted">Datasheet UM11225 2.1 T=1 Block Frame Format, Tables 1 and 4, p. 5</text>
-<text x="32" y="473.1" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">PCB</text>
+<text x="32" y="473.1" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">PCB</text>
 <text x="608" y="473.1" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">typ 1 byte</text>
 <text x="32" y="493.4" font-size="15" class="fk-f-ink2">Protocol control: I-, R- or S-block</text>
 <text x="32" y="513.5" font-size="14" class="fk-f-muted">Datasheet UM11225 2.1 T=1 Block Frame Format, Tables 1 and 4, p. 5</text>
-<text x="32" y="546" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">LEN</text>
+<text x="32" y="546" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">LEN</text>
 <text x="608" y="546" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">typ 1 byte</text>
 <text x="32" y="566.2" font-size="15" class="fk-f-ink2">Length of INF</text>
 <text x="32" y="586.4" font-size="14" class="fk-f-muted">Datasheet UM11225 2.1 T=1 Block Frame Format, Tables 1 and 4, p. 5</text>
-<text x="32" y="618.9" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">INF</text>
+<text x="32" y="618.9" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">INF</text>
 <text x="608" y="618.9" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">min 0 · max 254 byte</text>
 <text x="32" y="639.1" font-size="15" class="fk-f-ink2">Information field</text>
 <text x="32" y="659.2" font-size="14" class="fk-f-muted">Datasheet UM11225 2.1 T=1 Block Frame Format, Tables 1 and 4, p. 5</text>
-<text x="32" y="691.7" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">CRC16</text>
+<text x="32" y="691.7" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">CRC16</text>
 <text x="608" y="691.7" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">typ 2 byte</text>
 <text x="32" y="712" font-size="15" class="fk-f-ink2">Error detection code of the block</text>
 <text x="32" y="732.1" font-size="14" class="fk-f-muted">Datasheet UM11225 2.1 T=1 Block Frame Format, Tables 1 and 4, p. 5</text>
-<text x="32" y="764.6" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">DSEGT</text>
+<text x="32" y="764.6" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">DSEGT</text>
 <text x="608" y="764.6" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">typ 10 µs</text>
 <text x="32" y="784.8" font-size="15" class="fk-f-ink2">Default guard time between two I2C accesses</text>
 <text x="32" y="805" font-size="14" class="fk-f-muted">Datasheet UM11225 3.1.1.4 SE I2C Default Values, Table 14, p. 19</text>
-<text x="32" y="837.4" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">DMPOT</text>
+<text x="32" y="837.4" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">DMPOT</text>
 <text x="608" y="837.4" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">typ 1 ms</text>
 <text x="32" y="857.7" font-size="15" class="fk-f-ink2">Default minimum polling time</text>
 <text x="32" y="877.8" font-size="14" class="fk-f-muted">Datasheet UM11225 3.1.1.4 SE I2C Default Values, Table 14, p. 19</text>

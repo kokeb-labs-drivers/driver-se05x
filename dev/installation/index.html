@@ -22,7 +22,7 @@
         
       
       
-      <link rel="icon" href="../assets/kokeb/favicon.svg">
+      <link rel="icon" href="../assets/kokeb/favicon-2.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
     
     
@@ -77,13 +77,14 @@
 
     
   <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
+  <link rel="stylesheet" href="../assets/kokeb/brand-2.css">
 
     
       
     
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/inter-latin-wght-normal.woff2">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="../assets/kokeb/fonts.css">
-  <noscript><link rel="stylesheet" href="../assets/kokeb/fonts.css"></noscript>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/plex-sans-400.woff2">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="../assets/kokeb/fonts-2.css">
+  <noscript><link rel="stylesheet" href="../assets/kokeb/fonts-2.css"></noscript>
 
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -95,8 +96,7 @@
   
   
   
-  <meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1b2140" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b0b0c">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kokeb Labs">
   <meta property="og:title" content="Installation - SE05X Driver">
@@ -153,9 +153,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="SE05X Driver" class="md-header__button md-logo" aria-label="SE05X Driver" data-md-component="logo">
       
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false" class="kb-mark">
-    <g transform="translate(1.28 1.28) scale(0.12000)"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#F4B942"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#0E1726" stroke="#0E1726" stroke-width="24" stroke-linejoin="round"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#D9773B"/></g>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 28 476 476" aria-hidden="true" focusable="false" class="kb-mark"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#E8B84A"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#F0CB6E"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -405,9 +403,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="SE05X Driver" class="md-nav__button md-logo" aria-label="SE05X Driver" data-md-component="logo">
       
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false" class="kb-mark">
-    <g transform="translate(1.28 1.28) scale(0.12000)"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#F4B942"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#0E1726" stroke="#0E1726" stroke-width="24" stroke-linejoin="round"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#D9773B"/></g>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 28 476 476" aria-hidden="true" focusable="false" class="kb-mark"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#E8B84A"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#F0CB6E"/></svg>
 
     </a>
     SE05X Driver
@@ -1382,9 +1378,9 @@ and <code>find_package()</code> without changing its <code>target_link_libraries
 <code>include/se05x/src/se05x.ipp</code>. The host CI installs the package and builds a consumer against it on every
 pull request (<a href="../testing/">Testing and CI</a>).</p>
 <h2 id="esp-idf">ESP-IDF<a class="headerlink" href="#esp-idf" title="Permanent link">&para;</a></h2>
-<p>Under ESP-IDF the root <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/4558817f098a2f5f6a8829de82582079257afe49/CMakeLists.txt"><code>CMakeLists.txt</code></a> registers the repository itself as a component: with
+<p>Under ESP-IDF the root <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/380d1d8641da17cc6ddfeffc478169bd37e476b9/CMakeLists.txt"><code>CMakeLists.txt</code></a> registers the repository itself as a component: with
 <code>ESP_PLATFORM</code> set it calls <code>idf_component_register()</code> from the same build settings, with the menu in
-<a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/4558817f098a2f5f6a8829de82582079257afe49/_config/Kconfig"><code>_config/Kconfig</code></a>. There is no wrapper to copy. ESP-IDF names a component after its folder,
+<a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/380d1d8641da17cc6ddfeffc478169bd37e476b9/_config/Kconfig"><code>_config/Kconfig</code></a>. There is no wrapper to copy. ESP-IDF names a component after its folder,
 so the name in your <code>REQUIRES</code> is the name of the folder the repository is in. Pick one of these:</p>
 <table>
 <thead>
@@ -1437,17 +1433,17 @@ publishing is chosen, the manifest is added at the root then.</p>
 <tbody>
 <tr>
 <td>Settings</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/4558817f098a2f5f6a8829de82582079257afe49/cmake/se05x_build_settings.cmake"><code>cmake/se05x_build_settings.cmake</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/380d1d8641da17cc6ddfeffc478169bd37e476b9/cmake/se05x_build_settings.cmake"><code>cmake/se05x_build_settings.cmake</code></a></td>
 <td>Target name, include directories, sources, version: the single source of truth</td>
 </tr>
 <tr>
 <td>Library</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/4558817f098a2f5f6a8829de82582079257afe49/CMakeLists.txt"><code>CMakeLists.txt</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/380d1d8641da17cc6ddfeffc478169bd37e476b9/CMakeLists.txt"><code>CMakeLists.txt</code></a></td>
 <td>INTERFACE target, alias, install rules and the package export, or the ESP-IDF component</td>
 </tr>
 <tr>
 <td>Tool configuration</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/4558817f098a2f5f6a8829de82582079257afe49/_config/Doxyfile"><code>_config/</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/380d1d8641da17cc6ddfeffc478169bd37e476b9/_config/Doxyfile"><code>_config/</code></a></td>
 <td>Doxyfile, the docs site, Kconfig, clang-format, clang-tidy and the linters</td>
 </tr>
 </tbody>
@@ -1612,6 +1608,11 @@ your MCU.</p>
         }
         return (text ? text + ": table" : "Table") + ", scrolls sideways";
       }
+      function more(w) {
+        var rest = w.scrollWidth - w.clientWidth, left = Math.abs(w.scrollLeft);
+        w.classList.toggle("kb-more-left", rest > 1 && left > 1);
+        w.classList.toggle("kb-more-right", rest > 1 && left < rest - 1);
+      }
       function scrollable() {
         var wraps = document.querySelectorAll(".md-typeset__scrollwrap");
         for (var i = 0; i < wraps.length; i++) {
@@ -1625,6 +1626,7 @@ your MCU.</p>
             w.removeAttribute("role");
             w.removeAttribute("aria-label");
           }
+          more(w);
         }
       }
       var timer = 0;
@@ -1632,6 +1634,10 @@ your MCU.</p>
       scrollable();
       window.addEventListener("resize", later);
       window.addEventListener("load", later);
+      document.addEventListener("scroll", function (e) {
+        var w = e.target;
+        if (w.classList && w.classList.contains("md-typeset__scrollwrap")) { more(w); }
+      }, {capture: true, passive: true});
       if (window.MutationObserver) {
         new MutationObserver(later).observe(document.body, {childList: true, subtree: true});
       }
