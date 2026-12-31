@@ -29,7 +29,7 @@ theme:
   name: kokeb
 
 plugins:
-  - kokeb
+  - kokeb: {brand: 2}
   - search
   - awesome-nav
 
