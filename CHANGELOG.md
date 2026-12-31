@@ -89,6 +89,8 @@ version bump (a minor bump before 1.0).
 
 ### Changed
 
+- Documentation: a product that uses the PSA crypto port needs MbedTLS 3.6.8 or later (ESP-IDF v5.5.7 or later on the
+  v5.5 line); earlier 3.6 releases have security advisories that 3.6.8 fixes.
 - **plan-driver skill: the driver stands on its own.** The plan no longer surveys kb-core or proposes
   concepts to it; section 5 lists what the driver asks of its own port and board instead.
 - Each command codec is a struct in `se05x::codecs`, selected by an overload `codecs::CodecFor(CommandTag<C>)`;
