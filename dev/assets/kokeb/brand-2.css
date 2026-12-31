@@ -15,12 +15,12 @@
   --kb-palette-ink: #0b0b0c;
   --kb-palette-ink-light: #f7f6f2;
   --kb-palette-night: #0b0b0c;
-  --md-text-font: "IBM Plex Sans", "Plex Fallback";
-  --md-code-font: "IBM Plex Mono", "JetBrains Mono Fallback";
+  --md-text-font: "KB Sans", "KB Sans Fallback";
+  --md-code-font: "KB Mono", "JetBrains Mono Fallback";
 }
 
 @font-face {
-  font-family: "Plex Fallback";
+  font-family: "KB Sans Fallback";
   src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Helvetica");
   size-adjust: 100.2%;
   ascent-override: 102.3%;
@@ -158,10 +158,13 @@
 }
 .md-typeset .kb-hero p { color: #ecebe7; }
 .md-typeset .kb-hero .kb-kicker { color: #e8b84a; }
+/* The banner is dark in both color schemes, so its inline code is too. */
+.md-typeset .kb-hero code { color: #ecebe7; background: #2a261c; }
 
 [data-md-color-scheme="slate"] .md-typeset .kb-steps > ol > li::before { color: #0b0b0c; background: #e8b84a; }
 
 @media print {
   .md-typeset .kb-hero, [data-md-color-scheme="slate"] .md-typeset .kb-hero { background: none; }
   .md-typeset .kb-hero p, .md-typeset .kb-hero .kb-kicker { color: #000000; }
+  .md-typeset .kb-hero code { color: #000000; background: none; }
 }

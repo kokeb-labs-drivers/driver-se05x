@@ -82,7 +82,7 @@
     
       
     
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/plex-sans-400.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/kb-sans-400.woff2">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="../assets/kokeb/fonts-2.css">
   <noscript><link rel="stylesheet" href="../assets/kokeb/fonts-2.css"></noscript>
 
@@ -1395,7 +1395,7 @@ you choose a secure channel or write a provisioning plan.</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Three zones from right to left. Inside the chip: the private keys, the policies, the counters, the RNG and the attestation key; the chip enforces every access rule. The bus between host and chip carries APDUs in clear unless a secure channel (platform SCP03, an AESKey or an ECKey session) wraps them; anyone with a probe on SDA and SCL sees and can inject plain traffic. The host MCU runs this driver, which is a courier: it holds no long-term secret except the platform SCP03 keys, and those only as handles in the crypto port. The verifier, far left, checks attestations and signatures with public keys only. Each arrow says what crosses the boundary.</p>
-<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/380d1d8641da17cc6ddfeffc478169bd37e476b9/inc/se05x_ports.hpp"><code>inc/se05x_ports.hpp</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/380d1d8641da17cc6ddfeffc478169bd37e476b9/inc/se05x_secret.hpp"><code>inc/se05x_secret.hpp</code></a>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/380d1d8641da17cc6ddfeffc478169bd37e476b9/docs/diagrams/figures/trust-boundaries.py"><code>docs/diagrams/figures/trust-boundaries.py</code></a>.</p>
+<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/02b88535619933f814574033437d4e85c39aee68/inc/se05x_ports.hpp"><code>inc/se05x_ports.hpp</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/02b88535619933f814574033437d4e85c39aee68/inc/se05x_secret.hpp"><code>inc/se05x_secret.hpp</code></a>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/02b88535619933f814574033437d4e85c39aee68/docs/diagrams/figures/trust-boundaries.py"><code>docs/diagrams/figures/trust-boundaries.py</code></a>.</p>
 </details>
 <h2 id="in-plain-words">In plain words<a class="headerlink" href="#in-plain-words" title="Permanent link">&para;</a></h2>
 <table>

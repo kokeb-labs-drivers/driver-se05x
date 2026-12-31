@@ -1,6 +1,7 @@
-/* IBM Plex Sans and Mono for brand 2, served from this site (OFL-1.1, FONTS-LICENSE-2.txt). Loaded without blocking
+/* A subset of IBM Plex Sans and Mono for brand 2, named KB Sans and KB Mono because the font licence reserves the name
+ * Plex for unmodified files (OFL-1.1, FONTS-LICENSE-2.txt, tools/subset_fonts.py). From this site; loaded without blocking
  * the first paint, as fonts.css is for brand 1. */
-@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-display: swap; font-weight: 400; src: url("plex-sans-400.woff2") format("woff2"); }
-@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-display: swap; font-weight: 600; src: url("plex-sans-600.woff2") format("woff2"); }
-@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-display: swap; font-weight: 400; src: url("plex-mono-400.woff2") format("woff2"); }
-@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-display: swap; font-weight: 600; src: url("plex-mono-600.woff2") format("woff2"); }
+@font-face { font-family: "KB Sans"; font-style: normal; font-display: swap; font-weight: 400; src: url("kb-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "KB Sans"; font-style: normal; font-display: swap; font-weight: 600; src: url("kb-sans-600.woff2") format("woff2"); }
+@font-face { font-family: "KB Mono"; font-style: normal; font-display: swap; font-weight: 400; src: url("kb-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "KB Mono"; font-style: normal; font-display: swap; font-weight: 600; src: url("kb-mono-600.woff2") format("woff2"); }

@@ -82,7 +82,7 @@
     
       
     
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/plex-sans-400.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/kb-sans-400.woff2">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="../assets/kokeb/fonts-2.css">
   <noscript><link rel="stylesheet" href="../assets/kokeb/fonts-2.css"></noscript>
 
@@ -1329,6 +1329,8 @@ affected API.</p>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>Documentation: a product that uses the PSA crypto port needs MbedTLS 3.6.8 or later (ESP-IDF v5.5.7 or later on the
+  v5.5 line); earlier 3.6 releases have security advisories that 3.6.8 fixes.</li>
 <li><strong>plan-driver skill: the driver stands on its own.</strong> The plan no longer surveys kb-core or proposes
   concepts to it; section 5 lists what the driver asks of its own port and board instead.</li>
 <li>Each command codec is a struct in <code>se05x::codecs</code>, selected by an overload <code>codecs::CodecFor(CommandTag&lt;C&gt;)</code>;
