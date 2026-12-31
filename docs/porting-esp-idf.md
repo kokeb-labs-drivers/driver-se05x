@@ -62,6 +62,7 @@ switched. On the vendor development kit ENA and the reset line reach the Arduino
 Bind the crypto port to mbedTLS or PSA on the target, never to the driver's `ReferenceCrypto` in a product: the
 optional [`examples/psa/se05x_psa_crypto.hpp`](../examples/psa/se05x_psa_crypto.hpp) does it over PSA Crypto, which
 the ESP-IDF mbedtls component provides (`se05x_hrot_example` uses it; add `mbedtls` to the component's `REQUIRES`).
+Use a release with MbedTLS 3.6.8 or later: on the v5.5 line that is ESP-IDF v5.5.7 or later.
 Keep the platform SCP03 keys in NVS encryption or a key store and give the driver only `KeyRef` handles. Never
 compile keys into the image.
 

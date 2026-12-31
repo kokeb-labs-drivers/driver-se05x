@@ -30,6 +30,10 @@ cmake --build build --target se05x_psa_check && ctest --test-dir build -R se05x_
 
 CI does not build it (no MbedTLS in the CI image); it was built and run on a workstation with MbedTLS 3.6.4.
 
+**In a product use MbedTLS 3.6.8 or later.** Earlier 3.6 releases, 3.6.4 included, have published
+[security advisories](https://mbed-tls.readthedocs.io/en/latest/security-advisories/) that 3.6.8 fixes. ESP-IDF has 3.6.8
+from v5.5.7 on. The example itself was not run with 3.6.8.
+
 ## ESP32
 
 An ESP-IDF application that opens the chip on an ESP32-C6 DevKitC-1; the wiring is in the
