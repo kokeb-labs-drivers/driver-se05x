@@ -29,6 +29,9 @@ jobs:
       commit: ${{ github.event.workflow_run.head_sha }}
       prerelease: ${{ contains(github.event.workflow_run.head_branch, '-') }}
       fail_on_no_artifacts: true  # the ESP32 example firmware must be in the release
+      # The reports of the tagged commit's CI run, one zip each; a missing one fails the release.
+      evidence_artifacts: >-
+        traceability host-tests-junit host-quality-reports-complexity host-quality-reports-coverage misra-report
 
   # Signed build provenance for every file in the release's SHA256SUMS. GitHub attestations need a public
   # repository, so a private one skips this job. Check a download:

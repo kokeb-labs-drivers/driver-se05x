@@ -4,6 +4,8 @@
 # (examples/host), which also runs on its own as the quickstart shows it.
 # Both compilers run in one job, one after the other, with the same commands: the Clang step runs even when the GCC
 # step failed, and the job fails if either did.
+# Each run's results are kept as CTest JUnit files (artifact host-tests-junit: gcc.xml, clang.xml); the traceability
+# job reads them. CTest cuts a passing test's output to 1 KB by default, which would hide its test cases.
 name: Host tests
 
 on:
@@ -33,7 +35,8 @@ jobs:
           cmake --build "build-host-$COMPILER" --parallel
           echo "::endgroup::"
           echo "::group::Test ($COMPILER)"
-          ctest --test-dir "build-host-$COMPILER" --output-on-failure
+          ctest --test-dir "build-host-$COMPILER" --output-on-failure --output-junit "$PWD/junit/$COMPILER.xml" \
+            --test-output-size-passed 10000000 --test-output-size-failed 10000000
           echo "::endgroup::"
           # The quickstart's first step, exactly as a reader runs it: the host example as its own project.
           echo "::group::Host example, standalone ($COMPILER)"
@@ -48,3 +51,12 @@ jobs:
           COMPILER: clang
           CXX_COMPILER: clang++
         run: *host-tests
+
+      - name: Keep the results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: host-tests-junit
+          path: junit
+          if-no-files-found: warn
+          retention-days: 90

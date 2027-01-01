@@ -1,0 +1,22 @@
+# Generated mutants that cannot change what a caller sees, with the reason (ci-tools tools/mutation, --equivalents).
+# They are listed in the report and not run. An id is the hash of file, operator and line text: an entry whose line
+# changed or went away fails the run, so remove it or look at the new line again.
+equivalent:
+  m-01a256c61c1c: The start value of `mode` is overwritten by `DigestWire()`, or the command is refused and nothing is written.
+  m-0123bc4cfafe: No code reads the default of `curves_present`; the probe overwrites it.
+  m-02d031b4902a: A thirteenth entry of the month table is never read; the month is checked before.
+  m-01ae0f2c5016: The fifth byte of a word is overwritten by the next one, or lies past the length the encoder returns.
+  m-0280b0bd5a3d: The extra start bit is shifted out of the 32-bit header by the four bytes that follow.
+  m-01880af78013: The rounded-up quotient is 16 with and without the minus one.
+  m-0055a4c2ee36: The counter is set to 0 when the link opens, before anything reads it.
+  m-076f9d4ddf06: A `static_assert` that still holds with the smaller sum; it makes no code.
+  m-05bfcdaa5e69: The budget only picks the short or the extended form at 256 bytes; 8 or 9 bytes are both short.
+  m-07d38e4ef2ef: Only the difference of two readings of the counter is used, so its start value cancels out.
+  m-069b400e6621: One byte more of room for a session id; the decoder accepts 8 bytes and nothing else.
+  m-07561300d81b: It declares a second overload that nobody defines or calls; the callers find the definition.
+  m-060427efa5ea: The flag is cleared when the link opens, before anything reads it.
+  m-07df06a12ac9: A protocol block is only sent again after one was sent, which sets the byte.
+  m-0359dd12a527: A `static_assert` that also holds with the weaker condition; it makes no code.
+  m-035ffed33480: One more word of the message schedule, which no round reads.
+  m-075050a5e0e2: Opening clears the flag again, and a closed device refuses the session that reads it.
+  m-057f08208af5: A length of 256 or more is over the limit of 254 and refused, whatever it is shifted to.

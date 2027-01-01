@@ -21,10 +21,10 @@ apdu-v2-optional-attrs | src/se05x_attest.ipp | format 2 T3 only when attributes
 + if (true) {
 apdu-policy-rule-class | inc/se05x_policy.hpp | a rule invalid for the class is refused
 - rules |= v7 ? kV7Asymmetric : kV3Asymmetric;
-+ rules |= v7 ? kV7Symmetric : kV3Asymmetric;
-apdu-policy-v7-read-all | inc/se05x_policy.hpp | READ valid for every 7.x class (AN12543 Table 15)
++ rules |= v7 ? (kV7Asymmetric | kV7Symmetric) : kV3Asymmetric;
+apdu-policy-v7-every-class | inc/se05x_policy.hpp | only the common rules are valid for every 7.x class (AN12543 Table 15)
 - Bit(Rule::ForbidAll) | Bit(Rule::Read) | Bit(Rule::Write) |
-+ Bit(Rule::ForbidAll) | Bit(Rule::Write) |
++ Bit(Rule::ForbidAll) | Bit(Rule::Gen) | Bit(Rule::Read) | Bit(Rule::Write) |
 apdu-policy-strict-lifecycle | inc/se05x_policy.hpp | Strict profile forbids lifecycle rules explicitly
 - if (key && ((e.forbid & lifecycle) != lifecycle)) {
 + if (key && ((e.forbid & lifecycle) == 0U)) {
