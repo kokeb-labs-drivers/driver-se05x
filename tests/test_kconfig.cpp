@@ -10,23 +10,23 @@
 
 #ifdef KCONFIG_SET
 TEST_CASE("Kconfig values reach the Config") {
-  constexpr se05x::Config kC = se05x::KconfigDefaults();
-  CHECK_EQ(kC.boot_wait_ms, 50U);
-  CHECK_EQ(kC.atr_poll_budget_ms, 500U);
-  CHECK_EQ(kC.frame_retries, 5U);
-  CHECK_EQ(kC.scp_policy, se05x::ScpPolicy::Require);
-  CHECK(!kC.probe_capabilities);
-  CHECK_EQ(kC.flavour, se05x::TransportFlavour::Auto); // not a Kconfig option: default
-  CHECK_EQ(se05x::Validate(kC), se05x::Error::Ok);
+  const se05x::Config c = se05x::KconfigDefaults();
+  CHECK_EQ(c.boot_wait_ms, 50U);
+  CHECK_EQ(c.atr_poll_budget_ms, 500U);
+  CHECK_EQ(c.frame_retries, 5U);
+  CHECK_EQ(c.scp_policy, se05x::ScpPolicy::Require);
+  CHECK(!c.probe_capabilities);
+  CHECK_EQ(c.flavour, se05x::TransportFlavour::Auto); // not a Kconfig option: default
+  CHECK_EQ(se05x::Validate(c), se05x::Error::Ok);
 }
 #else
 TEST_CASE("Without Kconfig, KconfigDefaults() equals Config{}") {
-  constexpr se05x::Config kC = se05x::KconfigDefaults();
-  constexpr se05x::Config kD{};
-  CHECK_EQ(kC.boot_wait_ms, kD.boot_wait_ms);
-  CHECK_EQ(kC.atr_poll_budget_ms, kD.atr_poll_budget_ms);
-  CHECK_EQ(kC.frame_retries, kD.frame_retries);
-  CHECK_EQ(kC.scp_policy, kD.scp_policy);
-  CHECK_EQ(kC.probe_capabilities, kD.probe_capabilities);
+  const se05x::Config c = se05x::KconfigDefaults();
+  const se05x::Config d{};
+  CHECK_EQ(c.boot_wait_ms, d.boot_wait_ms);
+  CHECK_EQ(c.atr_poll_budget_ms, d.atr_poll_budget_ms);
+  CHECK_EQ(c.frame_retries, d.frame_retries);
+  CHECK_EQ(c.scp_policy, d.scp_policy);
+  CHECK_EQ(c.probe_capabilities, d.probe_capabilities);
 }
 #endif
