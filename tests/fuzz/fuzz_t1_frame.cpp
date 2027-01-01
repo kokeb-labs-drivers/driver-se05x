@@ -1,3 +1,4 @@
+// Verifies: REQ-SE05X-007
 /**
  * @file fuzz_t1_frame.cpp
  * @brief Fuzz target of the T=1 link: the bus answers with bytes from the input (raw bytes, bus
