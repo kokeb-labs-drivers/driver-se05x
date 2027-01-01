@@ -130,6 +130,7 @@ Result<void> Device<P>::BeginAesKeySession(const AesKeySessionParams& params) no
   return afterSessionOpen(aes_.Open(p), SessionKind::AesKey, params.credential, before);
 }
 
+// Implements: REQ-SE05X-012
 template <PortSet P>
 Result<void> Device<P>::BeginEcKeySession(const eckey::SessionParams& params) noexcept {
   const Error ready = sessionReady();

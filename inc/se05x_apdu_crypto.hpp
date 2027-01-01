@@ -91,10 +91,11 @@ constexpr Result<void> DecodeTagged(ByteSpan data, const TaggedAnswer& a, std::s
       return Fail<void>(Error::AuthFailed);
     }
   } else {
-    const Result<void> t = CopyOut(tag.value, a.tag_out, tag_length);
-    if (!t.ok()) {
-      return t;
+    // Both sizes first: a refused answer leaves nothing in either buffer.
+    if ((tag.value.size() > a.tag_out.size()) || (output.value.value.size() > a.out.size())) {
+      return Fail<void>(Error::BufferTooSmall);
     }
+    static_cast<void>(CopyOut(tag.value, a.tag_out, tag_length));
   }
   return CopyOut(output.value.value, a.out, out_length);
 }

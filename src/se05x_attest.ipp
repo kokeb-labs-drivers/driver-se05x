@@ -292,6 +292,7 @@ constexpr std::array<uint8_t, kP256> P256Input(ByteSpan digest) noexcept {
 
 } // namespace detail
 
+// Implements: REQ-SE05X-015
 template <PortSet P, AttestationFormat F>
 Result<Checked> Verifier<P, F>::Verify(const Sent& sent, const AttestedRead& answer, ByteSpan data,
                                        ByteSpan signature,

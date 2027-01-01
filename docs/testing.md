@@ -22,9 +22,34 @@ ctest --test-dir build --output-on-failure
 | [`tests/test_kconfig.cpp`](../tests/test_kconfig.cpp) | `KconfigDefaults()` with and without `CONFIG_` values |
 | [`tests/test_version.cpp`](../tests/test_version.cpp) | The version getters follow the generated header |
 | [`tests/compile_fail/`](../tests/compile_fail) | Code that must not compile, each for its `EXPECT:` diagnostic: a port that is not a port, an irreversible command through `Execute`, a wrong confirmation, a slot out of range |
-| [`tests/fuzz/`](../tests/fuzz) | The ten fuzz targets; CTest replays their corpora |
+| [`tests/fuzz/`](../tests/fuzz) | The thirteen fuzz targets; CTest replays their corpora |
 | [`tests/docs/`](../tests/docs) | The snippets the pages show, compiled |
 | [`tests/check_install.cmake`](../tests/check_install.cmake) | Installs into a scratch prefix and builds a consumer |
+
+## Requirements and their tests
+
+**Requirements traced to host tests; not verified on hardware; not certified.**
+
+[`docs/requirements.yml`](requirements.yml) lists what the driver promises, one testable statement per entry with its
+source. Each entry is approved or proposed; the page says how many are approved. A test names the requirements it
+verifies in one comment line above it, and the code of a safety requirement names it too:
+
+```cpp
+// Verifies: REQ-SE05X-016
+TEST_CASE("Integrity: the floor cannot be lowered by delete and re-create") {
+```
+
+[Verification](verification.md) and the promises on [Contract](contract.md) are generated from the two. After a change,
+run the generator from a [ci-tools](https://github.com/kokeb-labs/ci-tools/blob/main/docs/ru-traceability.md) checkout:
+
+```bash
+python3 ../ci-tools/tools/traceability/traceability.py write
+```
+
+When a requirement changes its meaning, raise its `version`; every tag must then name the new one, so each test is
+looked at again. Results never go into the repository: the `Traceability` job reads them from the host tests of the
+same run and keeps the matrix, per compiler, in the run's `traceability` artifact. The hardware column says "not run".
+For now the job only reports: a finding is a warning.
 
 ## The model stands alone
 
@@ -38,44 +63,64 @@ hardware becomes a fault in the model first, then a fix.
 
 Everything the driver reads comes from the chip over the bus. The fuzz targets corrupt what the chip sends and check
 the promises after every
-call: a failed call returns a defined `Error`, nothing is sent before `Open()`, a secret is never logged. Ten targets
-run: `fuzz_apdu_response`, `fuzz_atr_cip`, `fuzz_contract_stub` (the shared byte parsers), `fuzz_device_sequence`,
-`fuzz_hrot_sequence`, `fuzz_pki_der`, `fuzz_pki_x509`, `fuzz_policy_parse`, `fuzz_scp03_unwrap` and `fuzz_t1_frame`.
+call: a failed call returns a defined `Error`, nothing is sent before `Open()`, a secret is never logged. Thirteen
+targets run, in two groups:
+
+| Target | Input |
+| --- | --- |
+| `fuzz_t1_frame`, `fuzz_atr_cip` | T=1 blocks, the ATR and the CIP |
+| `fuzz_apdu_response`, `fuzz_apdu_replies`, `fuzz_contract_stub` | Status words, TLVs and the decoder of every command |
+| `fuzz_card_answers` | The card manager, personalisation and ECKey answers, and DER signatures |
+| `fuzz_handshakes` | One answer of a genuine SCP03, AESKey or UserID handshake replaced |
+| `fuzz_scp03_unwrap`, `fuzz_policy_parse` | Secured answers; policies read back from the chip |
+| `fuzz_pki_der`, `fuzz_pki_x509` | DER and certificates |
+| `fuzz_device_sequence`, `fuzz_hrot_sequence` | Calls in any order against the chip model |
+
 Each target also builds without libFuzzer as a replay and CTest runs its corpus.
 
 ## Mutation
 
-`tools/mutants/mutants.py` applies one-edit mutants to a copy of `inc/`, `src/` and `tests/`, builds the host tests
-with irreversible operations off and on, and runs them. Every mutant must be killed: by a failing test or a
-`static_assert`. The unedited tree is built and run first; if it fails, the run stops, because a failing test would
-otherwise count as a kill.
+A mutant is the driver with one edit. It is killed when a test fails or a `static_assert` fires; a mutant that
+survives shows something no test checks. Two sets are run:
+
+| Set | Mutants | Gate |
+| --- | --- | --- |
+| Guards | Written by hand in `tools/mutants/*.txt`, one file per area; `core.txt` has one per guard of a safety rule | Every one is killed |
+| Operators | Generated from every line of `inc/` and `src/`, about 8000; a push to `main` runs a fixed sample of 200 | At least 90 % killed; at least 80 % of the mutants in the lines of a pull request |
+
+The `Mutation` job builds each mutant with the real CMake project and runs every CTest. A pull request mutates only
+the lines it changes. The job configures with `-DSE05X_TEST_WERROR=OFF`: many edits leave a variable unused, and as an
+error that warning would stop the build before any test could judge the mutant.
+
+`tools/mutants/mutants.py` runs the same files without CMake, on the unit tests only:
 
 ```bash
 cmake -S . -B build -DSE05X_BUILD_TESTS=ON            # generates se05x_version.h
-SE05X_GENERATED=build/se05x_generated tools/mutants/mutants.py --jobs 8
-tools/mutants/mutants.py --list                        # the catalogue, active and pending
-tools/mutants/mutants.py --selftest                    # every pattern of every catalogue is in its file
-SE05X_GENERATED=build/se05x_generated tools/mutants/mutants.py --all   # the full lists of every area
+tools/mutants/mutants.py --selftest                    # every edit still matches the code
+SE05X_GENERATED=build/se05x_generated tools/mutants/mutants.py --jobs 4          # core.txt
+SE05X_GENERATED=build/se05x_generated tools/mutants/mutants.py --all --list      # every mutant
 ```
-
-The script holds a core set per area; the full lists are `tools/mutants/transport.txt`, `apdu.txt`, `channels.txt`,
-`device.txt`, `hrot.txt` (the facade, the irreversible plans and the verified attested read) and `pki.txt` (the optional
-PKI layer); `--catalogue FILE` runs one, `--all` every one. No entry is pending: every layer is built. Mutants build
-with the library's bounds checks, so an out-of-range access traps, and a run that hangs past ten minutes counts as a
-kill.
 
 Policy:
 
-- Every comparison, counter, constant and status-word mapping that guards a safety rule (S-01 to S-17) has a mutant:
-  the CRC polynomial and order, N(S), the chaining bit, the WTX and retry caps, the single-flight and empty-write
-  guards, the MAC, receipt, freshness and echoed-command compares, the SCP03 counter, the JOS.2 padding, the wipes,
-  the timestamp order, the policy rules, the capability gate, the role check, the throughput rung and the budget, the
-  confirmation compare and the plan check.
-- A surviving mutant is a finding: it is closed by a test, never by deleting the mutant.
-- An equivalent mutant (another guard covers the same case) is listed with its reason and not run.
-- Mutants of a layer still being built are pending entries with their owner; the release gate (`--strict`) fails
-  while any is left (none is left).
-- The run is per file and part of the first-push evidence; it is not a CI job (it builds the tests once per mutant).
+- Every comparison, counter, constant and status-word mapping that guards a safety rule (S-01 to S-17) has a mutant.
+- A survivor is closed by a test that checks the behaviour, never by deleting the mutant.
+- A mutant that cannot change what a caller sees is equivalent and is not run. The reason is in its `=` line, or in
+  [`tools/mutants/equivalent.yml`](../tools/mutants/equivalent.yml) for a generated one.
+
+Result: every guard is killed. Of the 219 sampled generated mutants that compile and are not equivalent, 211 are killed
+(96 %). That sample has guided the tests; 131 of them scored 88 % before any test was written for their survivors, and
+that is the better estimate for the mutants never run.
+
+These generated mutants survive and are accepted. They change something a caller can see, so they count against the
+score:
+
+| Mutant | Why no test |
+| --- | --- |
+| `Detail::step` numbers in `device_core`, `device_crypto`, `eckey` and `irreversible` | A hint for the log reader; the numbers are not part of the API, and a test would only repeat the source |
+| `scp03.ipp`, `validParams`: credential id 1 refused like id 0 | Id 0 is refused by a second check as well; no host uses id 1 |
+| `t1.ipp`, `flushStale`: the flavour of the second stale frame | Needs two unread answers of two protocol flavours in one chip |
+| `apdu_base.hpp`, `ValidI2cmCommands`: a WRITE item without data as the last item | AN12543 does not say whether it is allowed |
 
 ## MISRA C++:2023
 
@@ -122,6 +167,28 @@ cmake --build build-san && ctest --test-dir build-san --output-on-failure
 ```
 
 The fuzz gate runs locally as shown in [Fuzz tests](#fuzz-tests).
+
+### What the tests do not reach
+
+Measured with GCC 15: 98.3 % of lines, 94.3 % of branches, 94.5 % of MC/DC conditions. These decisions
+have an outcome that no caller and no answer of a chip can produce. They stay in the code as a second line of defence:
+
+| Decision | Why the other outcome cannot happen |
+| --- | --- |
+| The applet 3.x and 6.x branches of the facade's policies (`KeyPolicyFor`, the data and counter policies), and their `!policy.ok()` | `admit()` and `CheckPlan()` refuse every chip that is not applet 7.x before a policy is built |
+| The constant bound of a loop over data whose size an earlier check limits, such as `(i < kMaxEntries)` next to `(i < count)` | The data ends first; the constant is there so that every loop has a visible bound |
+| `SplitResponse` failing, and a status word shorter than two bytes, above the link | The T=1 link refuses an answer under two bytes |
+| The AES key schedule failing in `ReferenceCrypto` | `ImportKey` accepts only keys of 16 or 32 bytes |
+| In P-256: a nonce whose point is at infinity, `r` or `s` equal to zero, the next nonce after it | About one signature in 2^128 |
+| The SCP03 counter at its last value, inside a session | The 2^32 commands are far past the chip's limit of 1,000,000; `NextCounter` itself is tested at the limit |
+
+The other open conditions are not claimed to be unreachable. Most are single fields of a compound check on a malformed
+reply, certificate or key whose other fields are tested, and failures of the bus at one exact step of a recovery.
+
+`tests/device_fault_sweeps.cpp` is its own program: it fails each frame, command and crypto call of whole jobs in turn,
+and the reference AES then runs so often that one program with every test would overflow gcov's line counters. The test
+harness evaluates each check at run time: GCC folds a `constexpr` call with constant arguments, and the code it
+computed that way would count as never run.
 
 clang-tidy 20 ([`_config/.clang-tidy`](../_config/.clang-tidy): bugprone, CERT, clang-analyzer,
 cppcoreguidelines, modernize, performance, portability and readability, each disabled check with its reason) and
@@ -192,6 +259,7 @@ the `CI gate` job, the single required check (`CI gate / gate`).
 | Job | What it checks |
 | --- | --- |
 | Host tests | GCC, then Clang (one job), build and run every test above, then build and run `examples/host` on its own |
+| Traceability | Every requirement and the results of its tests in this run (reports only) |
 | Host quality | The gates above: complexity, coverage, sanitizers, fuzzing |
 | Cross-compile | `arm-none-eabi-g++` for Cortex-M0+, M4F and M7F with the strict flags, warnings as errors (nothing linked) |
 | C++ lint | clang-format and clang-tidy over the sources |

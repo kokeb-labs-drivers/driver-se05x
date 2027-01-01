@@ -12,6 +12,7 @@
 #include "model/chip_bench.hpp"
 #include "pki_test_util.hpp"
 #include "se05x_pki.hpp"
+#include "test_bit_cast.hpp"
 #include "test_harness.hpp"
 #include "vectors/pki_vectors.hpp"
 
@@ -143,6 +144,7 @@ TEST_CASE("PKI store: a certificate nobody may delete is the irreversible operat
   CHECK(b.chip.commands <= (before + 1U)); // at most the existence check; never the write
 }
 
+// Verifies: REQ-SE05X-025
 TEST_CASE("PKI store: an existing object is never overwritten") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());
@@ -161,6 +163,7 @@ TEST_CASE("PKI store: an existing object is never overwritten") {
   CHECK(der::SameBytes(kept.value.der, ByteSpan{testvec::kLeafP256}));
 }
 
+// Verifies: REQ-SE05X-025
 TEST_CASE("PKI store: a policy that lets anyone change the certificate is refused, nothing sent") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());
@@ -277,6 +280,15 @@ TEST_CASE("PKI store: CheckReadOnlyPolicy reads every entry") {
           .Build();
   REQUIRE(two.ok());
   CHECK_EQ(CheckReadOnlyPolicy(two.value.Bytes()), Reason::PolicyAllowsWrite); // the second entry
+  // Delete for one holder is fine, and every byte of the id says that it is not "everybody".
+  const Result<Policy> holder =
+      PolicyBuilder<AppletGeneration::V7, ObjectClass::BinaryFile, Profile::Strict>{}
+          .For(AuthObject{ObjectId{0x10000000U}})
+          .Allow<Rule::Read>()
+          .Allow<Rule::Delete>()
+          .Build();
+  REQUIRE(holder.ok());
+  CHECK_EQ(CheckReadOnlyPolicy(holder.value.Bytes()), Reason::Ok);
 }
 
 TEST_CASE("PKI read: a stored object that is not one certificate, a missing object") {
@@ -320,12 +332,13 @@ TEST_CASE("PKI device: ReadPublicKey checks the type and the buffer") {
       ReasonOf(
           ReadPublicKey(b.device, kKey, KeyType::EcP256, MutableByteSpan{buf}.first(64U)).detail),
       Reason::BufferTooSmall);
-  CHECK_EQ(
-      ReasonOf(
-          // NOLINTNEXTLINE(clang-analyzer-optin.core.EnumCastOutOfRange): a value that is no
-          // enumerator
-          ReadPublicKey(b.device, kKey, static_cast<KeyType>(9U), MutableByteSpan{buf}).detail),
-      Reason::InvalidInput);
+  CHECK_EQ(ReasonOf(
+               // NOLINTNEXTLINE(clang-analyzer-optin.core.EnumCastOutOfRange): a value that is no
+               // enumerator
+               ReadPublicKey(b.device, kKey, se05x_test::BitCast<KeyType>(uint8_t{9U}),
+                             MutableByteSpan{buf})
+                   .detail),
+           Reason::InvalidInput);
   CHECK_EQ(ReadPublicKey(b.device, kOther, KeyType::EcP256, MutableByteSpan{buf}).error,
            Error::ObjectNotFound);
 }
@@ -377,6 +390,7 @@ TEST_CASE("PKI device: an Ed25519 signer sends EdDSASign; SE052F refuses it befo
   CHECK_EQ(se052.device.ApduCount(), sent);
 }
 
+// Verifies: REQ-SE05X-025
 TEST_CASE("PKI store: the read-back comparison: other bytes, fewer bytes, a failed read") {
   const std::array<uint8_t, 4> written{1U, 2U, 3U, 4U};
   const std::array<uint8_t, 4> same{1U, 2U, 3U, 4U};

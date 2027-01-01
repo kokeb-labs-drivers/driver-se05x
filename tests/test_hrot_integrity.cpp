@@ -5,6 +5,7 @@
  *, the policies name the session in use (A20), a failed store leaves nothing behind and the
  * identity cache is per open. Each case runs against the chip model.
  */
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -63,6 +64,7 @@ static_assert(hrot::kMaxAttestedBytes == 256U);
 
 } // namespace
 
+// Verifies: REQ-SE05X-016
 TEST_CASE("Integrity: a counter policy grants no delete, a key policy no write or delete") {
   const auto counter =
       hrot::detail::DataPolicyOf<AppletGeneration::V7, ObjectClass::Counter>(true, false, 0U);
@@ -79,6 +81,51 @@ TEST_CASE("Integrity: a counter policy grants no delete, a key policy no write o
          (policy::HeaderBit(Rule::Delete) | policy::HeaderBit(Rule::Write))) == 0U);
 }
 
+// Verifies: REQ-SE05X-021
+TEST_CASE("Integrity: a facade key can do what its use names and nothing else") {
+  // Header bits of AN12543 Table 63: read and secure messaging, then the operation itself.
+  constexpr uint32_t kCommon = 0x00200000U | 0x00020000U;
+  constexpr uint32_t kSign = 0x10000000U;
+  constexpr uint32_t kVerify = 0x08000000U;
+  struct Row {
+    hrot::KeyUse use;
+    uint32_t header;
+  };
+  constexpr std::array<Row, 5> kRows{{{hrot::KeyUse::Sign, kCommon | kSign | kVerify},
+                                      {hrot::KeyUse::Attest, kCommon | 0x00008000U},
+                                      {hrot::KeyUse::Agree, kCommon | 0x04000000U},
+                                      {hrot::KeyUse::TlsClient, kCommon | kSign | kVerify},
+                                      {hrot::KeyUse::Verify, kCommon | kVerify}}};
+  constexpr uint32_t kSession = 0x7FFF0001U;
+  for (const Row& row : kRows) {
+    for (const AppletGeneration generation : {AppletGeneration::V3, AppletGeneration::V7}) {
+      const auto one = hrot::detail::KeyPolicyForUse(generation, row.use, 0U);
+      REQUIRE(one.ok());
+      CHECK_EQ(FirstHeader(one.value), row.header);
+      CHECK_EQ(one.value.Bytes().size(), 9U);
+      // In an applet session: the same rules once more, for that session's credential.
+      const auto two = hrot::detail::KeyPolicyForUse(generation, row.use, kSession);
+      REQUIRE(two.ok());
+      const ByteSpan b = two.value.Bytes();
+      REQUIRE(b.size() == 18U);
+      CHECK_EQ(FirstHeader(two.value), row.header);
+      const std::array<uint8_t, 9> second{8U,
+                                          0x7FU,
+                                          0xFFU,
+                                          0x00U,
+                                          0x01U,
+                                          static_cast<uint8_t>(row.header >> 24U),
+                                          static_cast<uint8_t>(row.header >> 16U),
+                                          static_cast<uint8_t>(row.header >> 8U),
+                                          static_cast<uint8_t>(row.header)};
+      CHECK(std::equal(second.begin(), second.end(), b.begin() + 9));
+    }
+    CHECK_EQ(hrot::detail::KeyPolicyForUse(AppletGeneration::V6, row.use, 0U).error,
+             Error::Unsupported);
+  }
+}
+
+// Verifies: REQ-SE05X-016
 TEST_CASE("Integrity: the floor cannot be lowered by delete and re-create") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -125,6 +172,7 @@ TEST_CASE("Integrity: a torn create (counter at 0) is raised by the retry") {
   CHECK_EQ(t.bench.chip.CounterValue(kFloor.Object().value), 5U);
 }
 
+// Verifies: REQ-SE05X-020
 TEST_CASE("Integrity: the budget keeps the APDUs sent before a reopen") {
   HrotBench t(testmodel::kSe052, true);
   REQUIRE(t.Open());
@@ -146,6 +194,7 @@ TEST_CASE("Integrity: the budget keeps the APDUs sent before a reopen") {
   CHECK(t.facade.Budget().Used() > window); // the window count survives a reopen as well
 }
 
+// Verifies: REQ-SE05X-014
 TEST_CASE("Integrity: platform SCP03 at C-MAC only answers nothing the facade trusts") {
   testmodel::ChipBench b(testmodel::kSe050E, testmodel::T1Knobs{}, testmodel::ScpRequired());
   REQUIRE(OpenAt(b, scp03::SecurityLevel::CMac));
@@ -161,6 +210,7 @@ TEST_CASE("Integrity: platform SCP03 at C-MAC only answers nothing the facade tr
   CHECK_EQ(b.chip.commands, before); // nothing sent
 }
 
+// Verifies: REQ-SE05X-014
 TEST_CASE("Integrity: C-MAC and R-MAC admits keys and counters, not secrets") {
   testmodel::ChipBench b(testmodel::kSe050EEcdh, testmodel::T1Knobs{}, testmodel::ScpRequired());
   REQUIRE(OpenAt(b, scp03::SecurityLevel::CMacRMac));
@@ -222,6 +272,7 @@ TEST_CASE("Integrity: a facade policy names the AESKey session it is created in 
   CHECK(!d.bench.chip.PolicyNames(kSlot.Object().value, testmodel::kAesCredential));
 }
 
+// Verifies: REQ-SE05X-018
 TEST_CASE("Integrity: a store that fails after the create leaves no partial object") {
   for (uint32_t skip = 0U; skip < 6U; ++skip) {
     HrotBench t;
@@ -254,6 +305,7 @@ TEST_CASE("Integrity: the identity read for Attest is per open, not kept across 
   CHECK_EQ(t.facade.Attest(t.VendorKey(), kSlot).error, Error::Counterfeit);
 }
 
+// Verifies: REQ-SE05X-015
 TEST_CASE("Integrity: an attested answer older than the last accepted is refused across a reopen") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -267,6 +319,7 @@ TEST_CASE("Integrity: an attested answer older than the last accepted is refused
   CHECK_EQ(t.facade.Attest(t.VendorKey(), kSlot).error, Error::AttestationInvalid);
 }
 
+// Verifies: REQ-SE05X-018
 TEST_CASE(
     "Integrity: a store whose first chunk created the object and then failed leaves nothing") {
   HrotBench t;
@@ -278,6 +331,7 @@ TEST_CASE(
   CHECK(!t.bench.chip.Has(hrot::DataSlot::At<1>().Object().value));
 }
 
+// Verifies: REQ-SE05X-017
 TEST_CASE("Integrity: Find and CreateCounter adopt only what the facade could have made") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -321,6 +375,7 @@ TEST_CASE("Integrity: Find and CreateCounter adopt only what the facade could ha
   CHECK_EQ(t.bench.chip.CounterValue(kLoose.Object().value), 0U); // not raised
 }
 
+// Verifies: REQ-SE05X-017
 TEST_CASE(
     "Integrity: the adoption check compares class, origin, policy and lifetime each on its own") {
   HrotBench t;
@@ -394,6 +449,7 @@ TEST_CASE(
   CHECK_EQ(t.bench.chip.CounterValue(kGood.Object().value), 9U);
 }
 
+// Verifies: REQ-SE05X-018
 TEST_CASE("Integrity: a store cut short before its completion marker is never read back as data") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -422,6 +478,7 @@ TEST_CASE("Integrity: a store cut short before its completion marker is never re
   CHECK_EQ(n.value, data.size());
 }
 
+// Verifies: REQ-SE05X-018
 TEST_CASE("Integrity: Load and Attest refuse an object without its completion marker") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -508,6 +565,7 @@ TEST_CASE("Integrity: the store marker is removed only from a value read whole")
   CHECK(StripMarker(2U, 2U).kept);
 }
 
+// Verifies: REQ-SE05X-018
 TEST_CASE("Integrity: a value cut short under a valid signature is refused by Attest and Load") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -543,6 +601,7 @@ TEST_CASE("Integrity: a value cut short under a valid signature is refused by At
   CHECK_EQ(loaded.value, 3U);
 }
 
+// Verifies: REQ-SE05X-017
 TEST_CASE("Integrity: a failed ReadType or a failed raise ends adoption with the error") {
   HrotBench t;
   REQUIRE(t.Open());

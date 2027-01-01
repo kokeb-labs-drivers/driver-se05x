@@ -1,3 +1,4 @@
+// Verifies: REQ-SE05X-008
 /**
  * @file fuzz_apdu_response.cpp
  * @brief Fuzz target of the response side of the APDU layer: the TLV reader, the status word split
@@ -18,14 +19,17 @@
 #include <cstring>
 
 #include "model/bytes.hpp"
-#include "se05x_apdu.hpp"
-#include "se05x_codec.hpp"
+#include "se05x_apdu_codec.hpp"
 
 using se05x::testmodel::SameBytes;
 
 namespace {
 
 using namespace se05x;
+
+// `se05x_codec.hpp` alone gives the stubs, which answer `NotImplemented` to everything.
+static_assert(Codec<Command::GetRandom>::kImplemented && Codec<Command::ReadObject>::kImplemented,
+              "the target must see the real decoders");
 
 void Require(bool ok) {
   if (!ok) {

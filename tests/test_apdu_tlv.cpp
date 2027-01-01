@@ -88,6 +88,7 @@ TEST_CASE("TlvReader reads the three length forms and refuses others") {
   }
 }
 
+// Verifies: REQ-SE05X-008
 TEST_CASE("TlvReader refuses a value that runs past the buffer and does not consume it") {
   for (const char* bad : {"41", "41 02 AA", "41 81", "41 81 02 AA", "41 82 00", "41 82 00 02 AA"}) {
     const tu::Bytes b = tu::Hex(bad);

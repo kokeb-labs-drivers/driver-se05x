@@ -90,6 +90,8 @@ else
     grep -q '^0 error(s)' "$work/hb.out"; }
   step handbook-check hbcheck
 fi
+# Every mutant of tools/mutants still matches the code: a drifted one would count as broken in the mutation job.
+step mutants-selftest python3 tools/mutants/mutants.py --selftest
 # MISRA C++:2023 defect classes the CI scan reported on earlier drivers (tools/misra_lint.py): not skippable.
 step misra-lint-selftest python3 tools/misra_lint.py --selftest
 step misra-lint python3 tools/misra_lint.py --quiet --root . --ci-tools "$CI_TOOLS"

@@ -226,6 +226,7 @@ constexpr Result<void> CheckReadBack(const Result<std::size_t>& back, ByteSpan s
  * @return `Ok`; `PolicyAllowsWrite`, `InvalidInput`, `ObjectTooLarge` or a parse reason (nothing
  * sent); `ObjectExists` (nothing written); `ReadBackMismatch`; or the device's error.
  */
+// Implements: REQ-SE05X-025
 template <PortSet P>
 Result<void> StoreCertificate(Device<P>& device, ObjectId id, ByteSpan der, const Policy& policy,
                               MutableByteSpan scratch) noexcept {

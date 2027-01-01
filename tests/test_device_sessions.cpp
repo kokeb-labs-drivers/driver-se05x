@@ -136,6 +136,24 @@ TEST_CASE("Sessions: a UserID session opens, has no secure messaging and ends cl
   CHECK(b.device.EndSession().ok()); // no session: nothing is sent (errata APP.2)
 }
 
+TEST_CASE("Sessions: a UserID session without a credential or with a wrong length sends nothing") {
+  ChipBench b;
+  CHECK_EQ(b.device.BeginUserIdSession(ChipBench::UserParams()).error, Error::NotInitialized);
+  REQUIRE(b.device.Open().ok());
+  const std::array<uint8_t, 17> value{};
+  const uint32_t writes = b.t1.writes;
+  CHECK_EQ(b.device.BeginUserIdSession({ObjectId{}, ByteSpan{testmodel::kUserValue}}).error,
+           Error::InvalidArgument);
+  CHECK_EQ(
+      b.device.BeginUserIdSession({ObjectId{testmodel::kUserCredential}, ByteSpan{value}}).error,
+      Error::InvalidArgument);
+  CHECK_EQ(b.device.BeginUserIdSession({ObjectId{testmodel::kUserCredential}, ByteSpan{}}).error,
+           Error::InvalidArgument);
+  CHECK_EQ(b.t1.writes, writes);
+  CHECK_EQ(b.device.State(), DeviceState::Ready);
+}
+
+// Verifies: REQ-SE05X-013
 TEST_CASE("Sessions: a wrong UserID value is AuthFailed, reselected, then locked on the host") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());
@@ -175,6 +193,7 @@ TEST_CASE("Sessions: an AESKey session alone and inside platform SCP03 (two laye
   CHECK(s.scp.platform_open); // platform SCP03 stays underneath
 }
 
+// Verifies: REQ-SE05X-011
 TEST_CASE("Sessions: a wrong AESKey is refused, the applet is selected again, nothing half open") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());
@@ -212,6 +231,7 @@ TEST_CASE("Sessions: EdDSA takes 940 bytes in the default session, the AESKey se
   CHECK_EQ(b.chip.commands, before);
 }
 
+// Verifies: REQ-SE05X-012
 TEST_CASE("Sessions: ECKey needs the ECKA key verified by an attested read in this open") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());
@@ -237,6 +257,7 @@ TEST_CASE("Sessions: ECKey needs the ECKA key verified by an attested read in th
   CHECK_EQ(b.device.State(), DeviceState::Ready);
 }
 
+// Verifies: REQ-SE05X-012
 TEST_CASE("Sessions: an ECKA key signed by another attestation key is AttestationInvalid") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());
@@ -251,6 +272,19 @@ TEST_CASE("Sessions: an ECKA key signed by another attestation key is Attestatio
   p.credential = ObjectId{0x00007003U};
   p.se_public_key = ByteSpan{b.scp.SePublic()};
   CHECK_EQ(b.device.BeginEcKeySession(p).error, Error::WrongState);
+}
+
+// Verifies: REQ-SE05X-012
+TEST_CASE("Sessions: an attested ECKA key that is no uncompressed point is refused") {
+  ChipBench b;
+  REQUIRE(b.device.Open().ok());
+  b.chip.SetEckaFormat(0x02U);
+  std::array<uint8_t, 65> ecka{};
+  const auto r = b.device.ReadEckaPublicKey(ObjectId{testmodel::ChipModel::kAttestKey},
+                                            std::span<const uint8_t, 65>{b.chip.AttestPublic()},
+                                            std::span<uint8_t, 65>{ecka});
+  CHECK_EQ(r.error, Error::FrameError);
+  CHECK(ecka == (std::array<uint8_t, 65>{}));
 }
 
 TEST_CASE("Sessions: an attested read draws its nonce from the host and echoes the command") {
@@ -281,6 +315,7 @@ TEST_CASE("Sessions: an attested read draws its nonce from the host and echoes t
   CHECK(differs);
 }
 
+// Verifies: REQ-SE05X-013
 TEST_CASE("Sessions: a UserID object with an infinite counter is refused before sending (S-14)") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());
@@ -315,6 +350,7 @@ TEST_CASE("Sessions: a valid UserID object is created only by the irreversible o
   CHECK(!b.chip.Has(w.id.value));
 }
 
+// Verifies: REQ-SE05X-009
 TEST_CASE("Sessions: the applet stage never sends in the clear once platform SCP03 is required") {
   ChipBench b;
   t1::Link<testmodel::BenchPorts> link(b.ports, Config{});

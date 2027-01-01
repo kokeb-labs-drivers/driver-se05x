@@ -129,6 +129,7 @@ TEST_CASE("PERSO: SW 6700 is BufferTooSmall, SW 6A81 Unsupported, long values fi
   CHECK(f.ok() && (fips[0] == 0x00U));
 }
 
+// Verifies: REQ-SE05X-008
 TEST_CASE("PERSO: malformed answers are FrameError") {
   ScpFixture f;
   Fixed fixed;
@@ -160,6 +161,7 @@ TEST_CASE("PERSO: malformed answers are FrameError") {
 }
 
 #if defined(SE05X_ENABLE_IRREVERSIBLE) && (SE05X_ENABLE_IRREVERSIBLE != 0)
+// Verifies: REQ-SE05X-022
 TEST_CASE("PERSO writes and module deletion are never sent, even confirmed") {
   PersoRig t;
   REQUIRE(t.perso.Select().ok());
@@ -248,6 +250,7 @@ TEST_CASE("Card manager: GET DATA needs the selection first; nothing is sent wit
   CHECK_EQ(t.cm.GetCplc().error, Error::WrongState);
 }
 
+// Verifies: REQ-SE05X-008
 TEST_CASE("Card manager: malformed and refused answers") {
   ScpFixture f;
   Fixed fixed;
@@ -293,6 +296,7 @@ TEST_CASE("Card manager: malformed and refused answers") {
 }
 
 #if defined(SE05X_ENABLE_IRREVERSIBLE) && (SE05X_ENABLE_IRREVERSIBLE != 0)
+// Verifies: REQ-SE05X-022
 TEST_CASE("PUT KEY is never sent: confirmed it is Unsupported, unconfirmed refused") {
   CmRig t;
   using irreversible::Confirmation;

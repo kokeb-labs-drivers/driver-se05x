@@ -159,6 +159,13 @@ public:
       o->attest = true;
     }
   }
+  /** @brief Give the ECKA public key another first byte (04 is an uncompressed point). */
+  void SetEckaFormat(uint8_t format) {
+    Object* o = find(kEcka);
+    if (o != nullptr) {
+      o->pub[0] = format;
+    }
+  }
   /** @return Whether an AES key object holds `key`. */
   [[nodiscard]] bool AesKeyIs(uint32_t id, ByteSpan key) const {
     const Object* o = find(id);

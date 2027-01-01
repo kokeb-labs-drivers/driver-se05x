@@ -52,6 +52,7 @@ enum class Fault : uint8_t {
   None,
   CorruptCrc,  ///< Last CRC byte inverted.
   BadNad,      ///< NAD 0x00, with a matching CRC.
+  GpNad,       ///< The NAD of the GP flavour, with a matching CRC.
   OverlongLen, ///< LEN field above every IFS; the bytes stay.
   ShortLen,    ///< LEN field one less than the INF (a bit error): bytes are left unread.
   Oversize,    ///< GP only: a 2000-byte INF, far beyond IFSD (a misbehaving chip).
@@ -60,6 +61,14 @@ enum class Fault : uint8_t {
   Drop,        ///< The frame is lost: reads NACK until the next write.
   AllIdle,     ///< The frame is lost: reads return idle bytes until the next write.
   StuckBus,    ///< From this frame on, SCL is held low until a power cycle.
+  Forged,      ///< `Knobs().forged` instead of the frame, with a matching CRC.
+};
+
+/** @brief A block the chip never meant to send. */
+struct ForgedBlock {
+  uint8_t pcb{0};
+  std::size_t len{0};
+  std::array<uint8_t, 3> inf{};
 };
 
 /** @brief One scheduled fault. */
@@ -71,6 +80,7 @@ struct FaultAt {
 /** @brief The knobs of the T=1 stage. */
 struct T1Knobs {
   ModelKnobs base{};              ///< Flavour, CRC order, throttle.
+  ForgedBlock forged{};           ///< The block of `Fault::Forged`.
   uint32_t process_us{300};       ///< Time from a write to the answer.
   uint32_t answer_extra_us{0};    ///< Added before the first block of each APDU answer.
   uint32_t boot_us{0};            ///< NACK time after power-on, reset and wake.
@@ -500,6 +510,10 @@ private:
       out_[0] = 0x00U;
       recrc(); // a wrong NAD under a valid CRC: only the NAD check can refuse it
       break;
+    case Fault::GpNad:
+      out_[0] = 0x12U;
+      recrc();
+      break;
     case Fault::OverlongLen:
       out_[hdr() - 1U] = 0xFFU;
       if (gp_) {
@@ -508,6 +522,16 @@ private:
       break;
     case Fault::CorruptPcb:
       out_[1] = static_cast<uint8_t>(out_[1] | pcbFlaw(out_[1]));
+      recrc();
+      break;
+    case Fault::Forged:
+      out_[1] = knobs_.forged.pcb;
+      out_[hdr() - 2U] = gp_ ? uint8_t{0U} : knobs_.forged.pcb; // GP: the high byte of LEN
+      out_[hdr() - 1U] = static_cast<uint8_t>(knobs_.forged.len);
+      for (std::size_t i = 0U; i < knobs_.forged.len; ++i) {
+        out_[hdr() + i] = knobs_.forged.inf[i];
+      }
+      out_len_ = hdr() + knobs_.forged.len + 2U;
       recrc();
       break;
     case Fault::RepeatPrev:

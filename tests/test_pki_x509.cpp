@@ -147,6 +147,7 @@ TEST_CASE("PKI X.509: GeneralizedTime from 2050, and a certificate without exten
   CHECK_EQ(ParseReason(c), Reason::BadTime);
 }
 
+// Verifies: REQ-SE05X-024
 TEST_CASE("PKI X.509: an unknown critical extension is refused, never ignored") {
   const Result<Certificate> r = ParseCertificate(ByteSpan{testvec::kUnknownCriticalP256});
   CHECK_EQ(r.error, Error::Unsupported);
@@ -187,6 +188,7 @@ TEST_CASE("PKI X.509: v1 and v2 certificates are refused (4.1.2.1)") {
   CHECK_EQ(ParseIssued(v3), Reason::Ok);
 }
 
+// Verifies: REQ-SE05X-024
 TEST_CASE("PKI X.509: trailing and missing bytes are refused") {
   Copy<testvec::kLeafP256.size()> longer(testvec::kLeafP256);
   longer.size = testvec::kLeafP256.size() + 1U;

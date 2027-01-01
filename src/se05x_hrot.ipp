@@ -213,6 +213,7 @@ constexpr uint32_t BigEndian32(ByteSpan bytes) noexcept {
 
 // --- Admission ---------------------------------------------------------------------------------
 
+// Implements: REQ-SE05X-014, REQ-SE05X-020
 template <PortSet P>
 Error Device<P>::admit(uint32_t cost, detail::Need need) noexcept {
   if (!device_->IsOpen()) {
@@ -419,6 +420,7 @@ Result<Key<U>> Device<P>::Find(Slot slot) noexcept {
   return Result<Key<U>>::Success(Key<U>{slot});
 }
 
+// Implements: REQ-SE05X-017
 template <PortSet P>
 Result<void> Device<P>::adoptable(ObjectId id, ObjectClass object_class, Origin origin,
                                   const Policy& expected) noexcept {
@@ -466,6 +468,7 @@ Result<EcPublicKey> Device<P>::GetPublicKey(const Key<U>& key) noexcept {
   return Result<EcPublicKey>::Success(out);
 }
 
+// Implements: REQ-SE05X-019
 template <PortSet P>
 Result<VerifyKey> Device<P>::ImportPublicKey(Slot slot, const EcPublicKey& trusted) noexcept {
   if (!refcrypto::P256OnCurve(std::span<const uint8_t, 65>{trusted.point})) {
@@ -559,6 +562,7 @@ Result<void> Device<P>::VerifySignature(const Key<U>& key, Digest digest,
   return Result<void>::Success();
 }
 
+// Implements: REQ-SE05X-019
 template <PortSet P>
 Result<void> Device<P>::Agree(const Key<KeyUse::Agree>& key, const EcPublicKey& peer,
                               SecretBuffer<32>& shared) noexcept {
@@ -655,6 +659,7 @@ Result<Policy> Device<P>::dataPolicy(Protection protection) const noexcept {
   return Result<Policy>::Failure(Error::Unsupported, detail::HrotDetail(detail::Step::Argument));
 }
 
+// Implements: REQ-SE05X-016
 template <PortSet P>
 Result<Policy> Device<P>::counterPolicy() const noexcept {
   const AppletGeneration g = device_->GetCapabilities().generation;
@@ -683,6 +688,7 @@ void Device<P>::dropUnfinished(ObjectId id, const Result<void>& written) noexcep
   }
 }
 
+// Implements: REQ-SE05X-018
 template <PortSet P>
 Result<void> Device<P>::storeBytes(ObjectId id, ByteSpan data, Protection protection) noexcept {
   if (data.empty() || (data.size() > kMaxStoredBytes)) {
@@ -728,6 +734,7 @@ Result<void> Device<P>::storeBytes(ObjectId id, ByteSpan data, Protection protec
   return written;
 }
 
+// Implements: REQ-SE05X-008, REQ-SE05X-018
 template <PortSet P>
 Result<std::size_t> Device<P>::loadBytes(ObjectId id, MutableByteSpan out,
                                          detail::Need need) noexcept {

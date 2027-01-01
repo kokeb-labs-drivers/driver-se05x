@@ -1,3 +1,4 @@
+// Verifies: REQ-SE05X-022
 /**
  * @file irreversible_apply_wrong_confirmation.cpp
  * @brief Must NOT compile: `Apply` takes the confirmation of the plan's own operation (S-10).

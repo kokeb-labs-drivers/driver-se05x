@@ -1,3 +1,4 @@
+// Verifies: REQ-SE05X-022
 /**
  * @file confirmation_wrong_operation.cpp
  * @brief Must NOT compile: a `Confirmation` for one operation cannot be used for another (S-10).

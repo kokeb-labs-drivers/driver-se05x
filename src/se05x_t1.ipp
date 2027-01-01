@@ -324,6 +324,7 @@ bool Link<P>::crcValid(std::size_t length) noexcept {
   return false;
 }
 
+// Implements: REQ-SE05X-007
 template <PortSet P>
 Error Link<P>::recvBlock(detail::Block& out, uint64_t deadline, uint32_t settle_us) noexcept {
   // The host waits SEGT (UM11225 Figure 11, p. 18) or RWGT (GPC_SPE_172 section 3.2.5) after a
@@ -540,6 +541,7 @@ detail::Verdict Link<P>::judgeI(detail::Want want, const detail::Block& b) const
   return (want == detail::Want::NextI) ? detail::Verdict::Resend : detail::Verdict::Nak;
 }
 
+// Implements: REQ-SE05X-007
 template <PortSet P>
 detail::Verdict Link<P>::judge(detail::Want want, const detail::Block& b) const noexcept {
   const auto pcb = static_cast<uint32_t>(b.pcb);

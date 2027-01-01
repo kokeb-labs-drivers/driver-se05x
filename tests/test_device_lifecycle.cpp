@@ -40,6 +40,7 @@ irreversible::Confirmation<Op> Confirmed() {
 
 static_assert(kIrreversibleEnabled);
 
+// Verifies: REQ-SE05X-022
 TEST_CASE("Irreversible: a wrong confirmation and a wrong role send nothing") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());

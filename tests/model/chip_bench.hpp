@@ -87,7 +87,7 @@ struct ChipBenchT {
   ScpTarget scp;
   ChipModel chip;
   T1Target t1;
-  ReferenceCrypto crypto{&CountingEntropy};
+  typename PortsT::CryptoType crypto{&CountingEntropy};
   SimReset reset;
   SimLog log;
   PortsT ports;

@@ -1,3 +1,4 @@
+// Verifies: REQ-SE05X-022
 /**
  * @file irreversible_flag_off.cpp
  * @brief Must NOT compile: without `SE05X_ENABLE_IRREVERSIBLE` the irreversible operations do not

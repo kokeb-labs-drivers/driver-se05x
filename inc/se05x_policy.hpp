@@ -237,6 +237,7 @@ constexpr Error CheckChipRules(const Entry& e, ObjectClass object_class) noexcep
  * @return `Ok`, `InvalidArgument` (a contradiction or a profile rule) or `PolicyInvalid` (the
  * chip would refuse it).
  */
+// Implements: REQ-SE05X-021
 constexpr Error CheckEntry(const Entry& e, ObjectClass object_class, uint32_t available,
                            bool strict) noexcept {
   const Error chip = CheckChipRules(e, object_class);

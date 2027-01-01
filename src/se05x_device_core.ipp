@@ -77,6 +77,7 @@ Result<void> Device<P>::Open() noexcept {
   return bringUp();
 }
 
+// Implements: REQ-SE05X-002
 template <PortSet P>
 Result<void> Device<P>::bringUp() noexcept {
   // `apdu_count_` is never reset: the throughput window of the chip spans every open (S-17).
@@ -153,6 +154,7 @@ Result<void> Device<P>::identify(AppletInfo& info, std::array<uint8_t, kExtFeatu
   return Result<void>::Success();
 }
 
+// Implements: REQ-SE05X-002
 template <PortSet P>
 Result<void> Device<P>::probeAndDerive(const AppletInfo& info, ByteSpan ext,
                                        uint16_t oef) noexcept {
@@ -342,6 +344,7 @@ Result<void> Device<P>::Recover() noexcept {
   return r;
 }
 
+// Implements: REQ-SE05X-009
 template <PortSet P>
 Result<void> Device<P>::reselect() noexcept {
   const Result<AppletInfo> sel = selectApplet();
@@ -518,6 +521,7 @@ Result<ByteSpan> Device<P>::exchange(Command command, std::size_t length) noexce
   return Result<ByteSpan>::Success(split.value.body);
 }
 
+// Implements: REQ-SE05X-009
 template <PortSet P>
 Result<ByteSpan> Device<P>::afterTransport(Command command, Result<std::size_t> failed) noexcept {
   last_detail_ = failed.detail;
@@ -540,6 +544,7 @@ Result<ByteSpan> Device<P>::afterTransport(Command command, Result<std::size_t> 
   return Result<ByteSpan>::Failure(failed.error, last_detail_);
 }
 
+// Implements: REQ-SE05X-004
 template <PortSet P>
 Result<ByteSpan> Device<P>::onThroughput(Command command) noexcept {
   // S-17: drop the sessions, reset the chip once (the ChipReset rung), select the applet again;

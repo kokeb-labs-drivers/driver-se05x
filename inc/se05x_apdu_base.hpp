@@ -57,7 +57,7 @@ constexpr bool HasPolicy(const Policy* policy) noexcept {
  * @param policy The policy, or null.
  */
 constexpr void PutPolicy(CommandWriter& w, const Policy* policy) noexcept {
-  if (HasPolicy(policy)) {
+  if ((policy != nullptr) && !policy->IsEmpty()) {
     w.Tlv(kTagPolicy, policy->Bytes());
   }
 }
@@ -286,6 +286,29 @@ struct AttestedSinks {
 };
 
 /**
+ * @brief Copy the variable parts of an attested answer. Every size is checked first, so a refused
+ * answer leaves no unverified byte in the caller's buffers.
+ * @param value The object data.
+ * @param attributes The attribute block.
+ * @param signature The signature.
+ * @param sinks The caller buffers.
+ * @param reply The reply.
+ * @return `Ok`, or `BufferTooSmall` (nothing copied to the caller).
+ */
+constexpr Result<void> CopyAttested(ByteSpan value, ByteSpan attributes, ByteSpan signature,
+                                    const AttestedSinks& sinks, AttestedRead& reply) noexcept {
+  const bool fits = (value.size() <= sinks.data.size()) &&
+                    (signature.size() <= sinks.signature.size()) &&
+                    (attributes.size() <= reply.attributes.bytes.size());
+  if (!fits) {
+    return Fail<void>(Error::BufferTooSmall);
+  }
+  static_cast<void>(CopyFixed(attributes, reply.attributes));
+  static_cast<void>(CopyOut(value, sinks.data, reply.data_length));
+  return CopyOut(signature, sinks.signature, reply.signature_length);
+}
+
+/**
  * @brief Parse a format 2 attested answer (applet 7.x: AN12543 Tables 128, 131, 313):
  * `[TAG_1 data] TAG_2 chip id [TAG_3 attributes] TAG_4 size TAG_TS timestamp TAG_ATT_SIG sig`.
  * @param data The response body.
@@ -311,15 +334,7 @@ constexpr Result<void> DecodeAttestedV2(ByteSpan data, const AttestedSinks& sink
   reply.object_size = BigEndian(size.value);
   static_cast<void>(CopyExact(uid.value, reply.unique_id));
   static_cast<void>(CopyExact(ts.value, reply.timestamp));
-  const Result<void> a = CopyFixed(attributes.value.value, reply.attributes);
-  if (!a.ok()) {
-    return a;
-  }
-  const Result<void> d = CopyOut(value.value.value, sinks.data, reply.data_length);
-  if (!d.ok()) {
-    return d;
-  }
-  return CopyOut(sig.value, sinks.signature, reply.signature_length);
+  return CopyAttested(value.value.value, attributes.value.value, sig.value, sinks, reply);
 }
 
 /**
@@ -348,15 +363,7 @@ constexpr Result<void> DecodeAttestedV1(ByteSpan data, const AttestedSinks& sink
   static_cast<void>(CopyExact(uid.value, reply.unique_id));
   static_cast<void>(CopyExact(ts.value, reply.timestamp));
   static_cast<void>(CopyExact(fresh.value, reply.freshness));
-  const Result<void> a = CopyFixed(attributes.value.value, reply.attributes);
-  if (!a.ok()) {
-    return a;
-  }
-  const Result<void> d = CopyOut(value.value.value, sinks.data, reply.data_length);
-  if (!d.ok()) {
-    return d;
-  }
-  return CopyOut(sig.value, sinks.signature, reply.signature_length);
+  return CopyAttested(value.value.value, attributes.value.value, sig.value, sinks, reply);
 }
 
 /**

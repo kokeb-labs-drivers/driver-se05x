@@ -10,6 +10,7 @@
 
 #include "hrot_bench.hpp"
 #include "model/scp_crypto.hpp"
+#include "test_bit_cast.hpp"
 #include "test_harness.hpp"
 
 using namespace se05x;
@@ -46,6 +47,7 @@ constexpr const testmodel::ChipProfile& kEcdhAllowed = testmodel::kSe050EEcdh;
 
 } // namespace
 
+// Verifies: REQ-SE05X-001
 TEST_CASE("Facade: a closed device refuses every call and sends nothing") {
   HrotBench t;
   CHECK_EQ(t.facade.Identify().error, Error::NotInitialized);
@@ -59,6 +61,7 @@ TEST_CASE("Facade: a closed device refuses every call and sends nothing") {
   CHECK_EQ(t.bench.device.ApduCount(), 0U);
 }
 
+// Verifies: REQ-SE05X-014
 TEST_CASE("Facade: without secure messaging keys and counters are refused, nothing is sent") {
   HrotBench t(testmodel::kSe050E, false);
   REQUIRE(t.Open());
@@ -81,6 +84,7 @@ TEST_CASE("Facade: without secure messaging keys and counters are refused, nothi
   CHECK(t.facade.Random(MutableByteSpan{rnd}).ok());
 }
 
+// Verifies: REQ-SE05X-014
 TEST_CASE("Facade: a UserID session alone is no secure messaging (S-14)") {
   HrotBench t(testmodel::kSe050E, false);
   REQUIRE(t.Open());
@@ -253,6 +257,7 @@ TEST_CASE("Facade: the attestation is checked over the TLVs as the chip returned
   CHECK_EQ(r.value.Get().data.length, 65U);
 }
 
+// Verifies: REQ-SE05X-015
 TEST_CASE("Facade: a replayed attested answer is refused (host nonce, strict timestamp order)") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -266,6 +271,7 @@ TEST_CASE("Facade: a replayed attested answer is refused (host nonce, strict tim
   CHECK_EQ(t.Commands(), before + 1U); // no GetRandom: the nonce comes from the crypto port
 }
 
+// Verifies: REQ-SE05X-015
 TEST_CASE("Facade: Attest refuses a wrong trusted key and another chip's identity") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -305,7 +311,8 @@ TEST_CASE("Facade: an attestation key provisioned by the facade attests data") {
   CHECK_EQ(read.value.Get().object_size, 5U);
 }
 
-TEST_CASE("Facade: CheckPlan refuses an empty plan and a slot twice, sends nothing") {
+TEST_CASE(
+    "Facade: CheckPlan refuses an empty plan, a slot twice and an unknown use, sends nothing") {
   HrotBench t;
   REQUIRE(t.Open());
   const uint32_t before = t.Commands();
@@ -317,6 +324,10 @@ TEST_CASE("Facade: CheckPlan refuses an empty plan and a slot twice, sends nothi
                                             hrot::SlotPlan{kSlot1, hrot::KeyUse::Agree}};
   CHECK_EQ(t.facade.CheckPlan(twice).error, Error::InvalidArgument);
   CHECK_EQ(t.facade.CheckPlan(std::span<const hrot::SlotPlan>{}).error, Error::InvalidArgument);
+  const std::array<hrot::SlotPlan, 2> no_such_use{
+      hrot::SlotPlan{kSlot0, se05x_test::BitCast<hrot::KeyUse>(uint8_t{9U})},
+      hrot::SlotPlan{kSlot1, hrot::KeyUse::Sign}};
+  CHECK_EQ(t.facade.CheckPlan(no_such_use).error, Error::InvalidArgument);
   CHECK_EQ(t.Commands(), before);
 }
 

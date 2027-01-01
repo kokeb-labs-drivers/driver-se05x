@@ -11,9 +11,7 @@
 #ifndef SE05X_DETAIL_HPP
 #define SE05X_DETAIL_HPP
 
-#include <concepts>
 #include <cstdint>
-#include <limits>
 #include <type_traits>
 
 namespace se05x::detail {
@@ -83,31 +81,6 @@ template <Enumeration E>
   return static_cast<uint32_t>(ToUnderlying(e)) <=
          static_cast<uint32_t>(ToUnderlying(EnumLast<E>::kValue));
 }
-
-/**
- * @brief A bit field of a register: `Width` bits from bit `Shift` of a `Reg`. Every shift is a
- * constant below the width and every operand is widened to `uint32_t` once, by construction
- * (KB-CPP20-020, -021).
- */
-template <typename Reg, uint32_t Shift, uint32_t Width>
-  requires std::unsigned_integral<Reg> && (Width > 0U) && (Width < 32U) &&
-           ((Shift + Width) <= static_cast<uint32_t>(std::numeric_limits<Reg>::digits))
-struct Field {
-  /// The largest value the field holds.
-  static constexpr uint32_t kMax = (uint32_t{1} << Width) - 1U;
-  /// The field's bits in the register.
-  static constexpr Reg kMask = static_cast<Reg>(kMax << Shift);
-
-  /// `reg` with the field set to `value` (masked to the field's width); the other bits unchanged.
-  [[nodiscard]] static constexpr Reg Insert(Reg reg, uint32_t value) noexcept {
-    return static_cast<Reg>((static_cast<uint32_t>(reg) & ~static_cast<uint32_t>(kMask)) |
-                            ((value & kMax) << Shift));
-  }
-  /// The field's value in `reg`.
-  [[nodiscard]] static constexpr uint32_t Extract(Reg reg) noexcept {
-    return (static_cast<uint32_t>(reg) >> Shift) & kMax;
-  }
-};
 
 /**
  * @brief `a + b`, or 2^32 - 1 when the sum does not fit: a count that saturates never wraps back

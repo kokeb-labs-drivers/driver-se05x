@@ -305,6 +305,7 @@ Result<std::size_t> SecureMessaging<K>::decryptData(MutableByteSpan body) noexce
   return Result<std::size_t>::Success(end - 1U);
 }
 
+// Implements: REQ-SE05X-010
 template <CryptoPort K>
 Result<std::size_t> SecureMessaging<K>::checkRmac(MutableByteSpan buffer,
                                                   std::size_t length) noexcept {
@@ -362,6 +363,7 @@ Result<std::size_t> SecureMessaging<K>::authenticBody(MutableByteSpan buffer, st
   return checkRmac(buffer, length);
 }
 
+// Implements: REQ-SE05X-010
 template <CryptoPort K>
 Result<std::size_t> SecureMessaging<K>::Unwrap(MutableByteSpan buffer, std::size_t length,
                                                MutableByteSpan out) noexcept {
@@ -635,6 +637,7 @@ Result<void> CreateSession(T& lower, ObjectId credential, Id& id) noexcept {
   return Result<void>::Success();
 }
 
+// Implements: REQ-SE05X-013
 template <PortSet P, ApduTransport T>
 Result<void> UserIdSession<P, T>::Open(ObjectId credential, ByteSpan value) noexcept {
   if (open_) {
@@ -732,6 +735,7 @@ bool Channel<P, T>::validParams(const ChannelParams& params) noexcept {
          se05x::detail::IsEnumerator(params.kind) && keys_ok && session_ok;
 }
 
+// Implements: REQ-SE05X-011
 template <PortSet P, ApduTransport T>
 Result<void> Channel<P, T>::Open(const ChannelParams& params) noexcept {
   if (open_) {

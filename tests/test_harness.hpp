@@ -21,7 +21,7 @@ struct TestCase {
 };
 
 /// Room in the registry. A test past it stops the binary at start-up, so none is dropped unseen.
-inline constexpr int kMaxTests = 512;
+inline constexpr int kMaxTests = 1024;
 
 struct Registry {
   TestCase tests[kMaxTests]{};
@@ -58,6 +58,14 @@ inline void ReportFailureValues(const char* file, int line, const char* what, lo
   static_cast<void>(std::printf("    FAIL %s:%d: %s (%lld vs %lld)\n", file, line, what, a, b));
 }
 
+/// Runs the expression of a check at run time. Not `constexpr` on purpose: a compiler evaluates
+/// `const auto v = f(constants)` itself when `f` is `constexpr`, even without optimisation, and
+/// then neither the test nor the coverage figure ever runs the code under test.
+template <typename F>
+auto AtRunTime(F expression) {
+  return expression();
+}
+
 } // namespace ut
 
 #define UT_CONCAT2(a, b) a##b
@@ -72,7 +80,8 @@ inline void ReportFailureValues(const char* file, int line, const char* what, lo
 /// Non-fatal check.
 #define CHECK(cond)                                                                                \
   do {                                                                                             \
-    const bool ut_ok = static_cast<bool>(cond); /* one name, so `a || b` is not rewritten */       \
+    const bool ut_ok = ::ut::AtRunTime(                                                            \
+        [&] { return static_cast<bool>(cond); }); /* one name, so `a || b` is not rewritten */     \
     if (!ut_ok) {                                                                                  \
       ::ut::ReportFailure(__FILE__, __LINE__, #cond);                                              \
     }                                                                                              \
@@ -81,8 +90,8 @@ inline void ReportFailureValues(const char* file, int line, const char* what, lo
 /// Non-fatal equality check of two integral or enum values.
 #define CHECK_EQ(a, b)                                                                             \
   do {                                                                                             \
-    const auto ut_a = (a);                                                                         \
-    const auto ut_b = (b);                                                                         \
+    const auto ut_a = ::ut::AtRunTime([&] { return (a); });                                        \
+    const auto ut_b = ::ut::AtRunTime([&] { return (b); });                                        \
     if (!(ut_a == ut_b)) {                                                                         \
       ::ut::ReportFailureValues(__FILE__, __LINE__, #a " == " #b, static_cast<long long>(ut_a),    \
                                 static_cast<long long>(ut_b));                                     \
@@ -92,7 +101,7 @@ inline void ReportFailureValues(const char* file, int line, const char* what, lo
 /// Fatal check: stop the current test case.
 #define REQUIRE(cond)                                                                              \
   do {                                                                                             \
-    if (!(cond)) {                                                                                 \
+    if (!::ut::AtRunTime([&] { return static_cast<bool>(cond); })) {                               \
       ::ut::ReportFailure(__FILE__, __LINE__, #cond);                                              \
       return;                                                                                      \
     }                                                                                              \

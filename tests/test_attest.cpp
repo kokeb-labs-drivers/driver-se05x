@@ -162,6 +162,7 @@ TEST_CASE("Format 2 with SHA-384: both hashes are SHA-384, the P-256 input its l
   CHECK(f.crypto.last_hash == se05x::HashAlg::Sha384);
 }
 
+// Verifies: REQ-SE05X-015
 TEST_CASE("Format 2 refuses a changed command, data, timestamp order or echoed command") {
   Fixture f;
   SetUpV2(f);
@@ -195,6 +196,7 @@ TEST_CASE("Format 2 refuses a changed command, data, timestamp order or echoed c
   CHECK_EQ(Verify<V2>(f), Error::AttestationInvalid);
 }
 
+// Verifies: REQ-SE05X-015
 TEST_CASE("Format 1: the echo must equal the nonce; the signature covers the values") {
   Fixture f;
   f.crypto.want_input = vectors::kV1Digest;
@@ -248,6 +250,13 @@ TEST_CASE("Algorithms the port cannot verify, port failures and malformed signat
   f.sent.algo = AttestationAlgo::EcSha1;
   CHECK_EQ(Verify<V2>(f), Error::CryptoFailure); // the test port has no SHA-1
   CHECK(f.crypto.last_hash == se05x::HashAlg::Sha1);
+  // Each algorithm asks the port for its own hash; here the digest then is not the signed one.
+  f.sent.algo = AttestationAlgo::EcSha224;
+  CHECK(Verify<V2>(f) != Error::Ok);
+  CHECK(f.crypto.last_hash == se05x::HashAlg::Sha224);
+  f.sent.algo = AttestationAlgo::EcSha512;
+  CHECK(Verify<V2>(f) != Error::Ok);
+  CHECK(f.crypto.last_hash == se05x::HashAlg::Sha512);
   f.sent.algo = AttestationAlgo::EcSha256;
   f.crypto.fail_hash = true;
   CHECK_EQ(Verify<V2>(f), Error::CryptoFailure);
@@ -275,6 +284,11 @@ TEST_CASE("DER signatures: strict integers of at most 32 significant bytes") {
       {"30 06 02 01 01 02 01 02 00", false}, // a trailing byte after it
       {"30 05 02 00 02 01 02", false},       // an empty integer
       {"30 06 03 01 01 02 01 02", false},    // not an INTEGER
+      {"31 06 02 01 01 02 01 02", false},    // not a SEQUENCE
+      {"30 05 02 01 01 02 01 02", false},    // a wrong length
+      {"30 06 02 04 01 01 01 01", false},    // the first integer leaves no second one
+      {"30 06 02 05 01 02 01 02", false},    // an integer longer than the rest
+      {"30 04 02 01 01 02", false},          // too short for two integers
   };
   for (const Case& c : cases) {
     const tu::Bytes b = tu::Hex(c.der);
@@ -327,8 +341,20 @@ TEST_CASE("The command without Le: ISO 7816-4 cases 1 to 4, short and extended")
       CHECK_EQ(plain.size(), static_cast<std::size_t>(c.kept));
     }
   }
+  // Both bytes of an extended Lc count: 256 and 511 bytes of data, without and with Le.
+  for (const std::size_t lc : {std::size_t{256U}, std::size_t{511U}}) {
+    std::array<uint8_t, 7U + 511U + 2U> apdu{0x80U, 0x04U, 0x00U, 0x28U};
+    apdu[5] = static_cast<uint8_t>(lc >> 8U);
+    apdu[6] = static_cast<uint8_t>(lc & 0xFFU);
+    for (const std::size_t le : {std::size_t{0U}, std::size_t{2U}}) {
+      ByteSpan plain{};
+      CHECK(WithoutLe(ByteSpan{apdu}.first(7U + lc + le), plain));
+      CHECK_EQ(plain.size(), 7U + lc);
+    }
+  }
 }
 
+// Verifies: REQ-SE05X-015
 TEST_CASE("Timestamps compare most significant byte first and allow equality") {
   using se05x::attest::TimestampNotBefore;
   se05x::Timestamp a{};

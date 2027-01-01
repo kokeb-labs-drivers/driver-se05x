@@ -49,9 +49,9 @@ hrot-counter-exists | src/se05x_hrot.ipp | CreateCounter never replaces a counte
 +   if (false) {
 +     // Only a counter the facade made
 hrot-sign-handle | src/se05x_hrot.ipp | a forged (invalid) key handle is refused before sending
-- Result<Signature> Device<P>::Sign(const SignKey& key, Digest digest) noexcept {
+- Result<Signature> Device<P>::Sign(const Key<KeyUse::Sign>& key, Digest digest) noexcept {
 -   if (!key.IsValid()) {
-+ Result<Signature> Device<P>::Sign(const SignKey& key, Digest digest) noexcept {
++ Result<Signature> Device<P>::Sign(const Key<KeyUse::Sign>& key, Digest digest) noexcept {
 +   if (false) {
 hrot-verify-closed | src/se05x_hrot.ipp | VerifySignature fails closed on an invalid signature
 -   if (!r.value) {
@@ -175,8 +175,8 @@ hrot-sync-open | src/se05x_hrot.ipp | the unique id is read again after a reopen
 -     id_known_ = false;
 +     seen_open_ = device_->OpenCount();
 hrot-store-cleanup | src/se05x_hrot.ipp | a store that fails after the create deletes the object
--       static_cast<void>(device_->DeleteObject(id));
-+       static_cast<void>(id);
+-     static_cast<void>(device_->DeleteObject(id));
++     static_cast<void>(id);
 hrot-load-short | src/se05x_hrot.ipp | a short Load chunk fails
 -     if (r.value.length != n) {
 +     if (false) {
@@ -241,10 +241,12 @@ hrot-counter-adopt | src/se05x_hrot.ipp | CreateCounter adopts only a facade cou
 +     if (false) {
 +       return adopt;
 hrot-store-first-cleanup | src/se05x_hrot.ipp | a failed first chunk is cleaned up too
--     if (!written.ok()) {
--       // A partly
-+     if (!written.ok() && !first) {
-+       // A partly
+-                                    first ? total : uint16_t{0U});
+-     dropUnfinished(id, written);
++                                    first ? total : uint16_t{0U});
++     if (!first) {
++       dropUnfinished(id, written);
++     }
 hrot-anchor-point | src/se05x_hrot.ipp | a trust anchor must be a point on P-256
 - if (!refcrypto::P256OnCurve(std::span<const uint8_t, 65>{trusted.point})) {
 + if (trusted.point[0] != 0x04U) {

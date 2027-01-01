@@ -52,6 +52,7 @@ nav:
       - Datasheet map: datasheet.md
       - Limitations: limitations.md
       - Testing and CI: testing.md
+      - Verification: verification.md
       - Figures: diagrams/index.md
       - Changelog: changelog.md
       - Repository setup: repo-setup.md

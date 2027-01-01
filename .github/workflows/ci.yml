@@ -59,8 +59,9 @@ jobs:
             [ -n "$files" ] || code=true
           fi
           skippable=""
+          [ "$EVENT" = "pull_request" ] || skippable="mutation"  # a push runs it from its own workflow
           if [ "$code" = false ]; then
-            skippable="host-tests quality cross misra lint"
+            skippable="host-tests quality mutation cross misra lint"
             skippable="$skippable esp32"
           fi
           { echo "code=$code"; echo "skippable=$skippable"; } >> "$GITHUB_OUTPUT"
@@ -71,6 +72,18 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     uses: ./.github/workflows/ci-host-tests.yml
+
+  # Every requirement of docs/requirements.yml and the tests that verify it, with the results of the host tests above
+  # (also when they failed). A documentation-only pull request runs no tests, so there it checks the links only.
+  traceability:
+    name: Traceability
+    needs: [changes, host-tests]
+    if: ${{ !cancelled() && needs.changes.result == 'success' }}
+    uses: ./.github/workflows/ci-traceability.yml
+    permissions:
+      contents: read
+    with:
+      junit_artifact: ${{ needs.host-tests.result != 'skipped' && 'host-tests-junit' || '' }}
 
   esp32:
     name: ESP32 examples
@@ -92,6 +105,16 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     uses: ./.github/workflows/ci-host-quality.yml
+    permissions:
+      contents: read
+
+  # The mutants of tools/mutants (ci-mutation.yml). A pull request runs those on the lines it changes; on main and on
+  # tags the gate does not wait for the full run, which ci-mutation.yml starts itself when code changed.
+  mutation:
+    name: Mutation
+    needs: changes
+    if: needs.changes.outputs.code == 'true' && github.event_name == 'pull_request'
+    uses: ./.github/workflows/ci-mutation.yml
     permissions:
       contents: read
 
@@ -142,7 +165,9 @@ jobs:
     needs:
       - changes
       - host-tests
+      - traceability
       - quality
+      - mutation
       - cross
       - esp32
       - docs

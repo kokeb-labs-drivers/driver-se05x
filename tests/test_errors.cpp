@@ -3,9 +3,11 @@
  * @brief The error model: every enumerator has a name, the values are stable, the stub helper
  * reports the layer.
  */
+#include <cstdint>
 #include <cstring>
 
 #include "se05x.hpp"
+#include "test_bit_cast.hpp"
 #include "test_harness.hpp"
 
 TEST_CASE("Every error has a name and the base set keeps its values") {
@@ -18,7 +20,8 @@ TEST_CASE("Every error has a name and the base set keeps its values") {
     }
     CHECK(std::strcmp(se05x::ToString(static_cast<se05x::Error>(v)), "Unknown") != 0);
   }
-  CHECK_EQ(std::strcmp(se05x::ToString(static_cast<se05x::Error>(200)), "Unknown"), 0);
+  CHECK_EQ(
+      std::strcmp(se05x::ToString(se05x_test::BitCast<se05x::Error>(uint8_t{200U})), "Unknown"), 0);
 }
 
 TEST_CASE("NotImplemented names the layer and is never ok") {

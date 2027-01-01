@@ -328,6 +328,11 @@ TEST_CASE("AEAD: GCM and CCM init, chip IV, update, final both ways (4.13.1 to 4
   const tu::Bytes n13 = tu::Hex("00 01 02 03 04 05 06 07 08 09 0A 0B 0C");
   c.iv = n13.View();
   c.mode = se05x::AeadMode::AesCcm;
+  // Lengths the caller leaves out are 0, and the tag is whole.
+  CHECK(tu::EncodesTo<Command::AeadInit>(
+      c,
+      "80 03 11 42 25 41 04 00 00 01 00 42 02 00 03 45 0D 00 01 02 03 04 05 06 07 08 09 0A 0B 0C "
+      "46 02 00 00 47 02 00 00 48 02 00 10"));
   c.aad_length = 16U;
   c.data_length = 32U;
   c.tag_length = 8U;

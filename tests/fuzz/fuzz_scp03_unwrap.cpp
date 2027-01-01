@@ -1,3 +1,4 @@
+// Verifies: REQ-SE05X-010
 /**
  * @file fuzz_scp03_unwrap.cpp
  * @brief Fuzz target of the secure channel: arbitrary bytes as an SCP03 response (R-MAC, padding,

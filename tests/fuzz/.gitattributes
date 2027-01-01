@@ -1,0 +1,2 @@
+# Fuzz inputs are bytes: no line-ending change, and no text diff (a tool that reads the diff expects UTF-8).
+corpus/** binary

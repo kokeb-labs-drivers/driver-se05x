@@ -1,0 +1,85 @@
+# The core set: one mutant per guard of a safety rule, every area. Format: see hrot.txt.
+nad-nxp-out | inc/se05x_wire.hpp | NXP flavour NAD to the chip
+- .nad_host_to_se = 0x5AU
++ .nad_host_to_se = 0x5BU
+nad-gp-out | inc/se05x_wire.hpp | GP flavour NAD to the chip
+- .nad_host_to_se = 0x21U
++ .nad_host_to_se = 0x22U
+gp-crc-vector | inc/se05x_wire.hpp | the GP CRC example value
+- kGpExampleCrc = 0xBDA4U
++ kGpExampleCrc = 0xBDA5U
+chip-reset-code | inc/se05x_wire.hpp | the NXP chip-reset S-block code
+- kUmChipReset = 0xC6U
++ kUmChipReset = 0xC7U
+retry-cap | inc/se05x_types.hpp | UM11225 ten retransmissions
+- kMaxFrameRetries = 10;
++ kMaxFrameRetries = 11;
+session-wtx | inc/se05x_types.hpp | the WTX allowance at session open
+- kSessionOpenWtxAllowance = 40;
++ kSessionOpenWtxAllowance = 41;
+budget-limit | inc/se05x_types.hpp | the APDU budget ceiling (S-17)
+- kThroughputLimitApdus = 1000000U;
++ kThroughputLimitApdus = 1000001U;
+attested-chunk | inc/se05x_types.hpp | the 500-byte attested read chunk
+- kMaxAttestedBinaryRead = 500U;
++ kMaxAttestedBinaryRead = 501U;
+poll-floor | inc/se05x_types.hpp | Validate accepts a poll interval below MPOT
+- (config.poll_interval_us >= 1000U)
++ (config.poll_interval_us >= 999U)
+apdu-payload | inc/se05x_types.hpp | the payload limit is the 1024-byte internal buffer (AN12543 p. 3)
+- kMaxApduPayload = 1024U;
++ kMaxApduPayload = 889U;
+eddsa-userid | inc/se05x_wire.hpp | EdDSA input inside a UserID session is 919 bytes (AN12543 pp. 103-104)
+- kEddsaInputMaxUserId = 919U;
++ kEddsaInputMaxUserId = 940U;
+confirm-compare | inc/se05x_confirm.hpp | any phrase confirms an irreversible operation (S-10)
+- confirmed_(phrase == Op::kPhrase)
++ confirmed_(true)
+role-transport | inc/se05x_lifecycle.hpp | SetLockState needs no Transport session
+- return AuthRole::Transport;
++ return AuthRole::None;
+slot-bound | inc/se05x_hrot.hpp | slot bound off by one
+- if (index >= kSlotCount) {
++ if (index > kSlotCount) {
+budget-compare | inc/se05x_hrot.hpp | ApduBudget refuses a call that would pass the ceiling (S-17)
+- (cost <= (limit - used))
++ (cost < (limit - used))
+plan-prepared | src/se05x_irreversible.ipp | Apply refuses a plan that was not prepared for this device (S-10)
+- if (!plan.IsPrepared() || !confirmation.IsConfirmed() ||
+-       (plan.owner_ != static_cast<const void*>(device_))) {
++ if (!confirmation.IsConfirmed()) {
+crc-init | inc/se05x_t1_crc.hpp | CRC-16/X-25 initial value 0xFFFF
+- kCrcInit = 0xFFFFU;
++ kCrcInit = 0x0000U;
+crc-poly | inc/se05x_t1_crc.hpp | CRC-16/X-25 polynomial 0x8408
+- kCrcPolyReflected = 0x8408U;
++ kCrcPolyReflected = 0x1021U;
+chain-bit | src/se05x_t1.ipp | the M bit on every block but the last
+- (more ? detail::kIMore : 0U)
++ (more ? 0U : 0U)
+wtx-cap | src/se05x_t1.ipp | the WTX count is compared with wtx_limit
+- if (wtx_count_ > config_.wtx_limit) {
++ if (wtx_count_ > (config_.wtx_limit + 1U)) {
+retry-compare | src/se05x_t1.ipp | resends stop at frame_retries, not one early
+-     if (attempt == config_.frame_retries) {
++     if ((attempt + 1U) == config_.frame_retries) {
+single-flight | src/se05x_t1.ipp | a second command while one is in flight is Busy (I2C.1)
+-   } else if (state_ == LinkState::InFlight) {
+-     early = Error::Busy;
++   } else if (false) {
++     early = Error::Busy;
+gp-chip-reset | src/se05x_t1.ipp | the GP chip-reset rung uses the reset port, never 0xC6
+- (flavour_ == TransportFlavour::Gp) ? doPortReset(ResetKind::Reset) : doChipReset()
++ doChipReset()
+echoed-command | src/se05x_attest.ipp | the format 2 echoed-command compare (S-09)
+- (in.answer.echoed_command.length == 0U) ||
++ (in.answer.echoed_command.length != 0U) ||
+apdu-limit | inc/se05x_apdu.hpp | a data field above the 1024-byte internal buffer is refused (AN12543 p. 3)
+- (body > kMaxApduPayload)
++ (body > kMaxApduPayload + 1U)
+short-rmac | src/se05x_scp03.ipp | R-MAC is checked on short responses too
+-   if (length < (2U + kMacBytes)) {
++   if (length < 2U) {
+throttle-rung | src/se05x_device_core.ipp | ThroughputLimited climbs to the chip reset once, no loop
+- link_.Recover(t1::Rung::ChipReset)
++ link_.Recover(t1::Rung::Reselect)
