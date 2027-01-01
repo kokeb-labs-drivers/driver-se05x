@@ -87,8 +87,21 @@ version bump (a minor bump before 1.0).
   tested against a value cut short under a valid signature (model knob `read_truncate`), and the store-marker check
   directly, including a signed size above the 256-byte buffer.
 
+- Requirements: `docs/requirements.yml` lists 25 proposed requirements, each traced to host tests; the `Traceability` job
+  reports them and `docs/verification.md` is generated from them.
+- Fuzz targets `fuzz_apdu_replies` (the decoder of every command), `fuzz_card_answers` (card manager, personalisation,
+  ECKey, DER signatures) and `fuzz_handshakes` (SCP03, AESKey and UserID handshakes).
+- Tests: a fault at every frame, command and crypto call of whole jobs (`se05x_fault_sweeps`); forged T=1 blocks with a
+  valid CRC; refused arguments and damaged replies of every command; damaged certificates; an entropy source stuck at
+  one value; the last accepted and first refused value of every printed limit; every row of the wire tables; the policy
+  of every facade key use. `docs/testing.md` lists what the tests do not reach, and why.
+- `SE05X_TEST_WERROR` (default on): warnings as errors in the host tests.
+
 ### Changed
 
+- Mutation testing is a gate: every guard in `tools/mutants` is killed, or marked equivalent with its reason, and at
+  least 90 % of a fixed sample of the mutants generated from the code. A pull request runs the mutants on the lines it
+  changes. The core set moved from `mutants.py` to `tools/mutants/core.txt`, so CI runs it too.
 - The ESP32 examples build with espidf-tools v1.1.0, which takes ESP-IDF v5.5.7 (Mbed TLS 3.6.8 security fixes) instead
   of the moving `release/v5.5`.
 - Documentation: a product that uses the PSA crypto port needs MbedTLS 3.6.8 or later (ESP-IDF v5.5.7 or later on the
@@ -104,6 +117,14 @@ version bump (a minor bump before 1.0).
 
 ### Fixed
 
+- A failed decode no longer leaves unchecked data with the caller: an AEAD answer whose output did not fit had already
+  copied the tag, and an attested read whose signature did not fit had already copied the object's data.
+- `fuzz_apdu_response` decoded nothing: it did not include the codecs, so every decoder was a stub.
+- The mutation job counted 45 mutants as broken: 40 stopped at an unused-variable warning, 2 did not compile for
+  another reason and 3 no longer matched the code.
+- Two tests, that personalisation writes, module deletion and PUT KEY are never sent, were in no test program: the one
+  built with `SE05X_ENABLE_IRREVERSIBLE` left their file out.
+- The test harness let the compiler evaluate `constexpr` calls with constant arguments, so they counted as never run.
 - A host test read the command count in the same call that sent a command, so its result depended on the order
   in which the compiler evaluated arguments.
 - Test code no longer passes a null pointer with a length of zero to `memcpy` or `memcmp` (`tests/model/bytes.hpp`).

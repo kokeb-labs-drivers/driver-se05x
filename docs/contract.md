@@ -9,6 +9,86 @@ the compile-only contract test (`tests/test_contract.cpp`) in the same change.
 
 ## Promises
 
+Each promise is a requirement with the tests that verify it: [Verification](verification.md). Each security claim of
+the guides has its condition and its limit on [Claims and their limits](claims.md).
+
+<!-- requirements: promises -->
+
+**Start and recovery**
+
+- Before `Open()` succeeds and after `Close()`, every call that needs the chip returns `NotInitialized` and sends
+  nothing. ([REQ-SE05X-001](verification.md#req-se05x-001))
+- `Open()` refuses an invalid configuration before any bus access, and leaves the device closed when the chip is
+  absent, has no IoT applet, or reports an applet and a card identification that do not belong together.
+  ([REQ-SE05X-002](verification.md#req-se05x-002))
+- Every wait and every retry ends: at the command's timeout, at `frame_retries`, or at `wtx_limit`, whatever the
+  chip sends. ([REQ-SE05X-003](verification.md#req-se05x-003))
+- Status word 0x66A6 (throughput limit) resets the chip once and returns `ThroughputLimited`. The command is not
+  sent again. ([REQ-SE05X-004](verification.md#req-se05x-004))
+
+**Commands and answers**
+
+- A command the chip, its applet version, its lock state or its enabled features do not allow is refused before
+  anything is sent. ([REQ-SE05X-005](verification.md#req-se05x-005))
+- Each command has the bytes the applet specification and NXP's own middleware give for the same arguments.
+  ([REQ-SE05X-006](verification.md#req-se05x-006))
+- A T=1 block that is damaged, cut short, from another address or out of sequence is never used as an answer.
+  ([REQ-SE05X-007](verification.md#req-se05x-007))
+- An answer with a missing, extra or wrongly sized field is an error, and no byte is read or written outside the
+  answer and the caller's buffer. ([REQ-SE05X-008](verification.md#req-se05x-008))
+
+**Secure channels**
+
+- Once platform SCP03 has been open, no applet command is sent in the clear until `Close()`. A lost channel needs
+  `Recover()` or `Open()`. ([REQ-SE05X-009](verification.md#req-se05x-009))
+- On a channel with R-MAC, an answer that is not the chip's own answer to that command is refused with
+  `SecureChannelError`, and the channel closes. The one exception is the plain 9000 that ends a session on
+  `DeleteAll`, accepted once. ([REQ-SE05X-010](verification.md#req-se05x-010))
+- An SCP03, AESKey or ECKey handshake with a wrong key, cryptogram or receipt leaves no session open and no session
+  key in the crypto port. ([REQ-SE05X-011](verification.md#req-se05x-011))
+- `BeginEcKeySession()` opens only with the chip's ECKA public key that an attested read has verified since
+  `Open()`. ([REQ-SE05X-012](verification.md#req-se05x-012))
+- A UserID credential without an attempt limit is refused before anything is sent, and the host stops trying a
+  credential after its own limit of failures in a row. ([REQ-SE05X-013](verification.md#req-se05x-013))
+
+**Keys, attestation and storage**
+
+- The facade uses keys and counters only when the chip's answers are authenticated, and moves data the caller marks
+  secret only when the traffic is also encrypted both ways. Otherwise it returns `PolicyDenied` and sends nothing.
+  `Attest()` is the exception: it checks the chip's own signature. ([REQ-SE05X-014](verification.md#req-se05x-014))
+- An attested read is accepted only when the signature, the host's nonce or the echoed command, the chip's identity
+  and a later timestamp all match. ([REQ-SE05X-015](verification.md#req-se05x-015))
+- A counter made by `CreateCounter()` cannot be lowered, deleted or created again with a lower value, except by a
+  factory reset. ([REQ-SE05X-016](verification.md#req-se05x-016))
+- The facade adopts an existing object only when its class, origin, lifetime and policy are exactly what the facade
+  would have created. ([REQ-SE05X-017](verification.md#req-se05x-017))
+- Data whose store was cut short is never returned as a value. ([REQ-SE05X-018](verification.md#req-se05x-018))
+- A peer key or trust anchor that is not a point on P-256 is refused before anything is sent.
+  ([REQ-SE05X-019](verification.md#req-se05x-019))
+- On a chip with a throughput limit, a facade call starts only when its worst-case number of APDUs still fits;
+  otherwise it returns `ThroughputLimited` and sends nothing. ([REQ-SE05X-020](verification.md#req-se05x-020))
+- A policy that makes a private key readable, contradicts itself, or uses a rule the applet or object class does not
+  have is refused on the host. ([REQ-SE05X-021](verification.md#req-se05x-021))
+
+**What cannot be undone**
+
+- An irreversible command is sent only in a build with `SE05X_ENABLE_IRREVERSIBLE`, with the confirmation of that
+  operation and in a session of the role it needs. ([REQ-SE05X-022](verification.md#req-se05x-022))
+- Key and secret buffers of the driver are overwritten when they are released, and no log line holds their content.
+  ([REQ-SE05X-023](verification.md#req-se05x-023))
+
+**Certificates**
+
+- `VerifyChain()` accepts a chain only when every signature, name, validity period, CA flag, path length and key
+  usage holds up to one of the caller's trust anchors, and every certificate is DER without an unknown critical
+  extension. ([REQ-SE05X-024](verification.md#req-se05x-024))
+- `pki::StoreCertificate()` never overwrites an object, refuses a policy that lets anyone else change it, and
+  succeeds only when the certificate reads back the same. ([REQ-SE05X-025](verification.md#req-se05x-025))
+
+<!-- /requirements -->
+
+## Details of the promises
+
 - `Device::Open()` is the only way to start the driver. It waits for the chip, reads the ATR or CIP, resynchronises
   the T=1 link, selects the applet, reads the version and fills `Capabilities`. On any failure the device stays
   closed and the next call starts again from the beginning.
