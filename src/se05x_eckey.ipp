@@ -191,6 +191,7 @@ Error DeriveSessionKeys(K& crypto, KeyRef master, scp03::detail::SessionKeys& ke
   return Error::Ok;
 }
 
+// Implements: REQ-SE05X-011
 template <PortSet P, ApduTransport T>
 Result<void> Engine<P, T>::Open(const SessionParams& params) noexcept {
   if (open_) {

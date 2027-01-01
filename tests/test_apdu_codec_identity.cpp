@@ -260,7 +260,13 @@ TEST_CASE("ReadState, the card manager commands and TriggerSelfTest") {
       tu::EncodeError<Command::SendCardManagerCmd>({inner.View().first(3U), MutableByteSpan{cm}}),
       Error::InvalidArgument);
   CHECK(tu::EncodesTo<Command::TriggerSelfTest>({0xF906U}, "80 04 00 58 04 41 02 F9 06 00"));
-  CHECK_EQ(tu::EncodeError<Command::TriggerSelfTest>({0x1234U}), Error::InvalidArgument);
+  for (const uint32_t mode : {0xF906U, 0xFE01U, 0xFD02U, 0xFC03U, 0xFB04U, 0xFA05U}) {
+    CHECK_EQ(tu::EncodeError<Command::TriggerSelfTest>({static_cast<uint16_t>(mode)}), Error::Ok);
+  }
+  for (const uint32_t mode : {0x0000U, 0x1234U, 0xF905U, 0xFFFFU}) {
+    CHECK_EQ(tu::EncodeError<Command::TriggerSelfTest>({static_cast<uint16_t>(mode)}),
+             Error::InvalidArgument);
+  }
   se05x::SelfTestReply st{};
   CHECK_EQ(tu::Decode<Command::TriggerSelfTest>({}, "41 01 01", st), Error::Ok);
   CHECK(st.passed);

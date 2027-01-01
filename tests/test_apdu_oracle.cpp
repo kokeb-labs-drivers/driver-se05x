@@ -453,6 +453,7 @@ Encoded EncodeFor(Inputs& in, const char* name) {
 
 } // namespace
 
+// Verifies: REQ-SE05X-006
 TEST_CASE("Every middleware builder: same header, the codec's tags in the middleware's order") {
   Inputs in;
   std::size_t matched = 0U;

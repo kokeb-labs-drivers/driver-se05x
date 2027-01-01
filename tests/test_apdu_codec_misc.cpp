@@ -133,6 +133,13 @@ TEST_CASE("DESFire dump, change key both parts and kill (Tables 289 to 298)") {
   const DfArgs p2{ObjectId{}, ObjectId{}, mac.View(), MutableByteSpan{}};
   CHECK(tu::EncodesTo<Command::DfChangeKeyPart2>(
       p2, "80 03 00 16 0A 41 08 01 02 03 04 05 06 07 08 00"));
+  const std::array<uint8_t, 17> block{};
+  CHECK_EQ(tu::EncodeError<Command::DfChangeKeyPart2>(
+               {ObjectId{}, ObjectId{}, ByteSpan{block}.first(16U), MutableByteSpan{}}),
+           Error::Ok);
+  CHECK_EQ(tu::EncodeError<Command::DfChangeKeyPart2>(
+               {ObjectId{}, ObjectId{}, ByteSpan{block}, MutableByteSpan{}}),
+           Error::InvalidArgument);
   se05x::LengthReply n{};
   CHECK_EQ(tu::Decode<Command::DfChangeKeyPart2>(p2, "41 01 01", n), Error::Ok);
   CHECK_EQ(tu::Decode<Command::DfChangeKeyPart2>(p2, "41 01 02", n), Error::AuthFailed);

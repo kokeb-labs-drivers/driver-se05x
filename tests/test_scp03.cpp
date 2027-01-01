@@ -265,6 +265,17 @@ TEST_CASE("The counter only goes up, also across commands without data, and rest
   CHECK_EQ(t.ch.Counter(), 1U);
 }
 
+TEST_CASE("The counter passes one byte: 300 commands in one session, every answer read") {
+  Platform t;
+  REQUIRE(t.ch.Open(t.params).ok());
+  bool ok = true;
+  for (std::size_t i = 0U; i < 300U; ++i) {
+    ok = ok && Echo(t.ch, 1U + (i % 8U), true);
+  }
+  CHECK(ok);
+  CHECK(t.ch.Counter() > 256U);
+}
+
 TEST_CASE("A chip that follows GP (no JOS.2) needs jos2_counter_rule off") {
   // INS 0x0E asks the echo applet for P1P2 pattern bytes: a command without data whose answer
   // has data, so the response ICV matters. Eight bytes keep the padding in the first block, the
@@ -376,6 +387,7 @@ static_assert([] {
   return scp03::detail::NextCounter(0xFFFFFFFFU, false, next) && (next == 0xFFFFFFFFU);
 }());
 
+// Verifies: REQ-SE05X-010
 TEST_CASE("A bare 9000 is accepted once after ExpectSessionEnd, never on a later answer") {
   Platform t;
   REQUIRE(t.ch.Open(t.params).ok());
@@ -570,6 +582,65 @@ TEST_CASE("The SCP03 KDF writes the GP derivation data and refuses bad sizes") {
            Error::InvalidArgument);
   CHECK_EQ(scp03::detail::Kdf(port, KeyRef{}, 4U, ByteSpan{ctx}, MutableByteSpan{senc}),
            Error::CryptoFailure);
+}
+
+// Verifies: REQ-SE05X-010
+TEST_CASE("The secure messaging engine works to its last buffer byte and refuses one less") {
+  ReferenceCrypto port;
+  scp03::detail::SessionKeys keys{};
+  const ByteSpan key{kEnc.data(), 16U};
+  REQUIRE(port.ImportKey(KeyKind::Aes128, key, keys.enc) == CryptoStatus::Ok);
+  REQUIRE(port.ImportKey(KeyKind::Aes128, key, keys.mac) == CryptoStatus::Ok);
+  REQUIRE(port.ImportKey(KeyKind::Aes128, key, keys.rmac) == CryptoStatus::Ok);
+  scp03::detail::SecureMessaging<ReferenceCrypto> sm;
+  std::array<uint8_t, 400> buffer{};
+  std::array<uint8_t, 300> plain{0x80U, 0x01U, 0x00U, 0x00U, 0x01U, 0xAAU};
+  const ByteSpan one = ByteSpan{plain}.first(6U); // one byte of data: 4 + 1 + 16 + 8 wrapped
+  const auto room = [&](std::size_t n) { return MutableByteSpan{buffer}.first(n); };
+  CHECK_EQ(sm.Wrap(one, room(45U), 16U, true).error, Error::WrongState);
+  CHECK_EQ(sm.Unwrap(room(45U), 2U, MutableByteSpan{plain}).error, Error::WrongState);
+
+  sm.Start(port, keys, scp03::LevelByte(scp03::SecurityLevel::Full),
+           scp03::detail::CounterRule::EveryCommand, std::array<uint8_t, 16>{});
+  CHECK_EQ(sm.Wrap(one, room(45U), 15U, true).error, Error::InvalidArgument); // no headroom
+  CHECK_EQ(sm.Wrap(one, room(45U), 46U, true).error, Error::InvalidArgument); // past the buffer
+  CHECK_EQ(sm.Wrap(one.first(3U), room(45U), 16U, true).error, Error::InvalidArgument);
+  CHECK_EQ(sm.Wrap(one, room(45U), 45U, true).error, Error::BufferTooSmall);
+  CHECK_EQ(sm.Wrap(one, room(44U), 16U, true).error, Error::BufferTooSmall);
+  CHECK_EQ(sm.Wrap(one, room(45U), 16U, true).value, 29U);
+  CHECK_EQ(buffer[16], 0x84U); // the secure messaging bit
+  CHECK_EQ(buffer[20], 24U);
+
+  // With Le the command is extended: two more bytes of Lc and, when it is kept, two of Le.
+  plain[6] = 0x00U;
+  const ByteSpan with_le = ByteSpan{plain}.first(7U);
+  CHECK_EQ(sm.Wrap(with_le, room(49U), 16U, true).value, 33U);
+  CHECK_EQ(sm.Wrap(with_le, room(48U), 16U, true).error, Error::BufferTooSmall);
+  CHECK_EQ(sm.Wrap(with_le, room(47U), 16U, false).value, 31U);
+
+  // The longest short command, and the first that needs an extended Lc.
+  plain[4] = 239U;
+  CHECK_EQ(sm.Wrap(ByteSpan{plain}.first(5U + 239U), MutableByteSpan{buffer}, 16U, true).value,
+           253U);
+  CHECK_EQ(buffer[20], 248U);
+  plain[4] = 240U;
+  CHECK_EQ(sm.Wrap(ByteSpan{plain}.first(5U + 240U), MutableByteSpan{buffer}, 16U, true).value,
+           271U);
+  CHECK_EQ(buffer[20], 0U);
+  CHECK_EQ(buffer[21], 1U);
+  CHECK_EQ(buffer[22], 8U);
+
+  // An answer longer than the buffer, or without a status word, is no answer.
+  CHECK_EQ(sm.Unwrap(room(45U), 30U, MutableByteSpan{plain}).error, Error::SecureChannelError);
+  CHECK_EQ(sm.Unwrap(room(45U), 1U, MutableByteSpan{plain}).error, Error::SecureChannelError);
+  buffer[16U + 27U] = 0x6AU; // a bare error status word comes back as it is
+  buffer[16U + 28U] = 0x82U;
+  CHECK_EQ(sm.Unwrap(room(45U), 29U, MutableByteSpan{plain}).error, Error::SecureChannelError);
+  buffer[16] = 0x6AU;
+  buffer[17] = 0x82U;
+  CHECK_EQ(sm.Unwrap(room(18U), 2U, MutableByteSpan{plain}).value, 2U);
+  CHECK_EQ(plain[0], 0x6AU);
+  CHECK_EQ(plain[1], 0x82U);
 }
 
 TEST_CASE("LevelByte gives the GP bytes") {

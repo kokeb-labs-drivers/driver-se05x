@@ -697,17 +697,19 @@ std::size_t CheckAll(const std::array<std::pair<const char*, const oracle::Apdu*
 
 } // namespace
 
+// Verifies: REQ-SE05X-006
 TEST_CASE("Applet 7.2: every recorded command, header and body byte for byte") {
   CHECK_EQ(CheckAll(kV7, "7.2"), kV7.size());
 }
 
+// Verifies: REQ-SE05X-006
 TEST_CASE("Applet 3.x: every recorded command, header and body byte for byte") {
   CHECK_EQ(CheckAll(kV3, "3.x"), kV3.size());
 }
 
 TEST_CASE("The oracle comparison catches a one-byte change of our output") {
-  Inputs in;
-  const Entry& e = kEntries[2]; // GetRandom: 80 04 00 49, 41 02 00 20
+  Inputs in{};
+  const Entry e = kEntries[2]; // GetRandom: 80 04 00 49, 41 02 00 20
   REQUIRE(std::strcmp(e.name, "GetRandom") == 0);
   Encoded ours = e.encode(in);
   CHECK(Same(e, oracle::v7::kGetRandom, ours));

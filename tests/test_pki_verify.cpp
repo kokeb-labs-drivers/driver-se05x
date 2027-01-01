@@ -66,6 +66,7 @@ TEST_CASE("PKI verify: an OpenSSL P-256 chain verifies up to its root") {
   CHECK_EQ(f.Verify(chain), Reason::Ok);
 }
 
+// Verifies: REQ-SE05X-024
 TEST_CASE("PKI verify: trust anchors come from CA certificates only") {
   const Result<Certificate> leaf = ParseCertificate(ByteSpan{testvec::kLeafP256});
   REQUIRE(leaf.ok());
@@ -81,6 +82,7 @@ TEST_CASE("PKI verify: trust anchors come from CA certificates only") {
   CHECK_EQ(a.value.path_length, kNoPathLength);
 }
 
+// Verifies: REQ-SE05X-024
 TEST_CASE("PKI verify: validity includes both ends; outside it is NotYetValid or Expired") {
   Fixture f;
   const std::array<ByteSpan, 2> chain{ByteSpan{testvec::kLeafP256},
@@ -105,6 +107,7 @@ TEST_CASE("PKI verify: validity includes both ends; outside it is NotYetValid or
   CHECK_EQ(r.error, Error::InvalidArgument);
 }
 
+// Verifies: REQ-SE05X-024
 TEST_CASE("PKI verify: a changed signature or a changed TBS fails the signature check") {
   Fixture f;
   Copy<testvec::kLeafP256.size()> sig(testvec::kLeafP256);
@@ -123,6 +126,7 @@ TEST_CASE("PKI verify: a changed signature or a changed TBS fails the signature 
   CHECK_EQ(f.Verify(c), Reason::SignatureInvalid);
 }
 
+// Verifies: REQ-SE05X-024
 TEST_CASE("PKI verify: names chain byte for byte; no anchor for the top issuer") {
   Fixture f;
   const std::array<ByteSpan, 1> alone{ByteSpan{testvec::kLeafP256}};
@@ -135,6 +139,7 @@ TEST_CASE("PKI verify: names chain byte for byte; no anchor for the top issuer")
   CHECK_EQ(f.Verify(wrong), Reason::NameMismatch);
 }
 
+// Verifies: REQ-SE05X-024
 TEST_CASE("PKI verify: pathLenConstraint and the anchor's path length") {
   Fixture f;
   const std::array<ByteSpan, 3> deep{ByteSpan{testvec::kTooDeepP256},
@@ -157,6 +162,7 @@ TEST_CASE("PKI verify: pathLenConstraint and the anchor's path length") {
   CHECK_EQ(f.Verify(below), Reason::Ok);
 }
 
+// Verifies: REQ-SE05X-024
 TEST_CASE("PKI verify: an issuer must be a CA with keyCertSign") {
   Fixture f;
   const std::array<ByteSpan, 2> notca{ByteSpan{testvec::kUnderNotCaP256},
@@ -173,6 +179,7 @@ TEST_CASE("PKI verify: an issuer must be a CA with keyCertSign") {
   CHECK_EQ(f.Verify(bare), Reason::NotCa); // no basicConstraints at all
 }
 
+// Verifies: REQ-SE05X-024
 TEST_CASE("PKI verify: the end entity: required key usage, CA as leaf") {
   Fixture f;
   const std::array<ByteSpan, 2> chain{ByteSpan{testvec::kLeafP256},
@@ -191,6 +198,7 @@ TEST_CASE("PKI verify: the end entity: required key usage, CA as leaf") {
   CHECK_EQ(f.Verify(ca), Reason::Ok);
 }
 
+// Verifies: REQ-SE05X-024
 TEST_CASE("PKI verify: a certificate the parser refuses stops the chain") {
   Fixture f;
   const std::array<ByteSpan, 2> chain{ByteSpan{testvec::kUnknownCriticalP256},

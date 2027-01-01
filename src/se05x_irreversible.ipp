@@ -179,6 +179,7 @@ Result<void> Operations<P>::run(const ArgsOf<C>& args, Confirmation<Op> confirma
   return r.ok() ? Result<void>::Success() : Result<void>::Failure(r.error, r.detail);
 }
 
+// Implements: REQ-SE05X-022
 template <typename P>
 template <typename Op>
 Result<void> Operations<P>::Apply(const Plan<Op>& plan, Confirmation<Op> confirmation) noexcept

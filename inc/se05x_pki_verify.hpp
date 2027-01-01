@@ -353,6 +353,7 @@ Reason Walk(std::span<const ByteSpan> chain, const TrustAnchor& anchor,
  * @return The end entity's key and subject, or the reason of the last anchor tried (see the file
  * comment); `EmptyInput`, `ChainTooLong`, `TooManyEntries`, `NoTime`, `NoTrustAnchor`.
  */
+// Implements: REQ-SE05X-024
 template <SignatureVerifier V, DigestPort H>
 Result<VerifiedChain> VerifyChain(std::span<const ByteSpan> chain,
                                   std::span<const TrustAnchor> anchors,

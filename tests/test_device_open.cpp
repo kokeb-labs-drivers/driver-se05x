@@ -18,6 +18,7 @@ namespace {
 constexpr ObjectId kKey{0x00001001U};
 } // namespace
 
+// Verifies: REQ-SE05X-001
 TEST_CASE("Device: nothing is sent before Open, and every call refuses with NotInitialized") {
   ChipBench b;
   std::array<uint8_t, 8> out{};
@@ -34,6 +35,7 @@ TEST_CASE("Device: nothing is sent before Open, and every call refuses with NotI
   CHECK_EQ(b.t1.writes, 0U);
 }
 
+// Verifies: REQ-SE05X-002
 TEST_CASE("Device: an invalid configuration is refused before any I/O") {
   Config c{};
   c.frame_retries = 0U;
@@ -73,6 +75,7 @@ TEST_CASE("Device: Open on SE050 (applet 3.x) has no extended features and sends
   CHECK(b.chip.last_p2 != 0x5BU);
 }
 
+// Verifies: REQ-SE05X-005
 TEST_CASE("Device: Open on SE052F reads a 4-byte free memory and refuses EdDSA before sending") {
   ChipBench b(testmodel::kSe052);
   REQUIRE(b.device.Open().ok());
@@ -91,6 +94,7 @@ TEST_CASE("Device: Open on SE052F reads a 4-byte free memory and refuses EdDSA b
   CHECK_EQ(b.chip.commands, before);
 }
 
+// Verifies: REQ-SE05X-005
 TEST_CASE("Device: the curve gate refuses a curve the chip lacks before sending") {
   ChipBench b(testmodel::kSe052);
   REQUIRE(b.device.Open().ok());
@@ -102,6 +106,7 @@ TEST_CASE("Device: the curve gate refuses a curve the chip lacks before sending"
   CHECK(b.device.GenerateEcKey(kKey, p, EcCurve::NistP256).ok());
 }
 
+// Verifies: REQ-SE05X-002
 TEST_CASE("Device: an OEF id of another generation is DeviceIdMismatch and the link is closed") {
   ChipBench b;
   b.scp.oef_id = 0xA201U; // an applet 3.x part answering with applet 7.2
@@ -110,6 +115,7 @@ TEST_CASE("Device: an OEF id of another generation is DeviceIdMismatch and the l
   CHECK_EQ(b.device.GetLink().State(), t1::LinkState::Closed);
 }
 
+// Verifies: REQ-SE05X-002
 TEST_CASE("Device: no IoT applet answering the select is Counterfeit") {
   ChipBench b;
   b.chip.knobs.no_applet = true;
@@ -175,6 +181,7 @@ TEST_CASE("Device: generate, sign and verify a P-256 key in the chip") {
   CHECK_EQ(pub[0], 0x04U);
 }
 
+// Verifies: REQ-SE05X-021
 TEST_CASE("Device: a policy built for applet 3.x is refused on a 7.x chip before sending") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());
@@ -199,6 +206,7 @@ TEST_CASE("Device: a chip status word maps by command context and the raw word i
   CHECK(!e.value);
 }
 
+// Verifies: REQ-SE05X-001
 TEST_CASE("Device: Close ends the link from every state and the device can open again") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());
@@ -220,6 +228,30 @@ TEST_CASE("Device: probes find the digest command and the curve list; off, they 
   ChipBench q(testmodel::kSe050E, testmodel::T1Knobs{}, c);
   REQUIRE(q.device.Open().ok());
   CHECK(q.device.ApduCount() < b.device.ApduCount());
+}
+
+TEST_CASE("Device: a chip that does not know a probed command opens, without the feature") {
+  // 6D00 outside a probe means that the applet is no longer selected; here it means "absent".
+  Config off{};
+  off.probe_capabilities = false;
+  ChipBench q(testmodel::kSe050E, testmodel::T1Knobs{}, off);
+  constexpr uint32_t kMany = 100U;
+  q.chip.knobs.inject_sw = 0x6D00U;
+  q.chip.knobs.inject_count = 1U;
+  q.chip.knobs.inject_skip = kMany;
+  REQUIRE(q.device.Open().ok());
+  const uint32_t before_probes = kMany - q.chip.knobs.inject_skip;
+
+  ChipBench b;
+  b.chip.knobs.inject_sw = 0x6D00U;
+  b.chip.knobs.inject_count = 2U; // the digest and the curve list
+  b.chip.knobs.inject_skip = before_probes;
+  REQUIRE(b.device.Open().ok());
+  CHECK_EQ(b.chip.knobs.inject_count, 0U);
+  CHECK_EQ(b.device.State(), DeviceState::Ready);
+  CHECK(!b.device.GetCapabilities().features.digest_commands);
+  std::array<uint8_t, 4> out{};
+  CHECK(b.device.GetRandom(MutableByteSpan{out}).ok());
 }
 
 TEST_CASE("Device: a plain bus without a reset port opens; PowerCycle needs the port") {

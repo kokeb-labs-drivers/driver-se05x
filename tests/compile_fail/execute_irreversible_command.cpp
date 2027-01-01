@@ -1,3 +1,4 @@
+// Verifies: REQ-SE05X-022
 /**
  * @file execute_irreversible_command.cpp
  * @brief Must NOT compile: `Execute<C>` is constrained to reversible commands, so `DeleteAll`

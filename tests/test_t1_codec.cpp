@@ -184,6 +184,7 @@ TEST_CASE("ParseAtr reads the SE052F ATR of AN13904 (V8)") {
   CHECK_EQ(r.value.ifsd, 254U);
   CHECK_EQ(r.value.max_scl_khz, 1000U);
   CHECK_EQ(r.value.min_poll_us, 1000U);
+  CHECK(!r.value.stretching); // no answer reports it
   CHECK_EQ(r.value.guard_us, 100U);
   CHECK_EQ(r.value.wakeup_us, 5000U);
   CHECK(!r.value.high_speed);
@@ -204,6 +205,7 @@ TEST_CASE("ParseAtr: the configuration bit 4 is high-speed mode, MPOT up to 65 m
   CHECK_EQ(t1::ParseAtr(a).error, Error::FrameError);
 }
 
+// Verifies: REQ-SE05X-008
 TEST_CASE("ParseAtr refuses every truncation and a trailing byte") {
   bool all = true;
   for (std::size_t n = 0U; n < kAtrV8.size(); ++n) {
@@ -275,6 +277,7 @@ TEST_CASE("ParseCip reads a CIP laid out per GPC_SPE_172") {
   static_assert(t1::ParseCip(kCip).ok(), "the parser is constexpr");
 }
 
+// Verifies: REQ-SE05X-008
 TEST_CASE("ParseCip refuses truncations, a trailing byte and bad field values") {
   bool all = true;
   for (std::size_t n = 0U; n < kCip.size(); ++n) {
@@ -304,6 +307,25 @@ TEST_CASE("ParseCip refuses truncations, a trailing byte and bad field values") 
   c[kCipIfsc] = 0U;
   c[kCipIfsc + 1U] = 0U;
   CHECK_EQ(t1::ParseCip(c).error, Error::FrameError);
+}
+
+// Verifies: REQ-SE05X-008
+TEST_CASE("A parameter block too short for its fields is refused, not skipped") {
+  // The rest of each answer is well formed when the short block is left out.
+  const std::array<uint8_t, 21> atr_link{0x01U, 0xA0U, 0x00U, 0x00U, 0x03U, 0x96U, 0x03U,
+                                         0x02U, 0x0BU, 0x01U, 0x90U, 0x08U, 0x02U, 0x00U,
+                                         0x00U, 0x00U, 0x00U, 0x0AU, 0x00U, 0x20U, 0x00U};
+  CHECK_EQ(t1::ParseAtr(atr_link).error, Error::FrameError);
+  const std::array<uint8_t, 14> atr_bus{0x01U, 0xA0U, 0x00U, 0x00U, 0x03U, 0x96U, 0x04U,
+                                        0x01U, 0x2CU, 0x00U, 0x40U, 0x02U, 0x0AU, 0x00U};
+  CHECK_EQ(t1::ParseAtr(atr_bus).error, Error::FrameError);
+  const std::array<uint8_t, 13> cip_bus{0x01U, 0x03U, 0x00U, 0x00U, 0x00U, 0x02U, 0x07U,
+                                        0x04U, 0x01U, 0x2CU, 0x00U, 0xFEU, 0x00U};
+  CHECK_EQ(t1::ParseCip(cip_bus).error, Error::FrameError);
+  const std::array<uint8_t, 17> cip_link{0x01U, 0x03U, 0x00U, 0x00U, 0x00U, 0x02U,
+                                         0x08U, 0x00U, 0x19U, 0x01U, 0x90U, 0xFFU,
+                                         0x0AU, 0x00U, 0x0AU, 0x03U, 0x00U};
+  CHECK_EQ(t1::ParseCip(cip_link).error, Error::FrameError);
 }
 
 TEST_CASE("ParseCip: IIN of 3 or 4 bytes, at most 32 historical bytes, at most 64 bytes") {

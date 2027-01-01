@@ -62,6 +62,7 @@ T1Knobs Strict(bool gp) {
   return k;
 }
 
+// Verifies: REQ-SE05X-007
 TEST_CASE("One fault on any frame of a chained exchange is mended by the retries") {
   constexpr std::array<Fault, 7> kFaults{Fault::CorruptCrc, Fault::BadNad,     Fault::OverlongLen,
                                          Fault::ShortLen,   Fault::CorruptPcb, Fault::Drop,
@@ -119,6 +120,7 @@ TEST_CASE("A GP frame far longer than IFSD is read out completely before the NAK
   CHECK(Clean(b)); // stretch_lock: a write over the unread rest would have stuck the bus
 }
 
+// Verifies: REQ-SE05X-007
 TEST_CASE("A block longer than the host's IFS is refused, as GPC_SPE_172 section 4.2.3 says") {
   T1Knobs k = Strict(true);
   k.ignore_ifsd = true; // the chip sends 200-byte blocks; the link's IFSD is 64
@@ -152,6 +154,7 @@ TEST_CASE("Idle bytes while the chip works are polled, never taken for a frame")
   CHECK_EQ(b.link.GetCounters().crc_errors, 0U);
 }
 
+// Verifies: REQ-SE05X-007
 TEST_CASE("A read that returns fewer bytes than asked is a frame error, not data") {
   Bench b(Strict(false), Patient(TransportFlavour::Um11225));
   REQUIRE(b.link.Open().ok());
@@ -162,6 +165,7 @@ TEST_CASE("A read that returns fewer bytes than asked is a frame error, not data
   CHECK(Clean(b));
 }
 
+// Verifies: REQ-SE05X-007
 TEST_CASE("A repeated chained block (a lost acknowledgement) is not taken twice") {
   for (const bool gp : {false, true}) {
     Bench b(Strict(gp), Patient(gp ? TransportFlavour::Gp : TransportFlavour::Um11225));
@@ -173,6 +177,7 @@ TEST_CASE("A repeated chained block (a lost acknowledgement) is not taken twice"
   }
 }
 
+// Verifies: REQ-SE05X-007
 TEST_CASE("A reserved PCB bit with a valid CRC is refused and the block asked for again") {
   for (const bool gp : {false, true}) {
     for (uint32_t k = 0U; k < 3U; ++k) { // the R-ack, then the two answer blocks
@@ -182,6 +187,49 @@ TEST_CASE("A reserved PCB bit with a valid CRC is refused and the block asked fo
       b.chip.SetFault(0U, b.chip.frames_out + k, Fault::CorruptPcb);
       CHECK(Intact(b, Send(b, 40U), 40U, 1U));
       CHECK_EQ(b.link.GetCounters().naks_sent, 1U);
+    }
+  }
+}
+
+// Verifies: REQ-SE05X-007
+TEST_CASE("A valid block of the wrong kind in place of any frame never becomes an answer") {
+  constexpr std::array<ForgedBlock, 20> kForged{{
+      {0x80U, 0U, {}}, // every R-block: both sequence numbers, each error code
+      {0x81U, 0U, {}},
+      {0x82U, 0U, {}},
+      {0x83U, 0U, {}},
+      {0x90U, 0U, {}},
+      {0x91U, 0U, {}},
+      {0x92U, 0U, {}},
+      {0x93U, 0U, {}},
+      {0xA0U, 0U, {}},                    // a reserved bit
+      {0x20U, 0U, {}},                    // a chained I-block with nothing in it
+      {0x60U, 0U, {}},                    //
+      {0xC1U, 0U, {}},                    // an IFS request without a size
+      {0xC1U, 1U, {0x00U}},               // of size 0
+      {0xC1U, 2U, {0x0FU, 0xFBU}},        // above every maximum
+      {0xC1U, 3U, {0x00U, 0x20U, 0x00U}}, // longer than the field
+      {0xC3U, 0U, {}},                    // a WTX request without a multiplier
+      {0xC3U, 2U, {0x01U, 0x01U}},        // and with two
+      {0xC2U, 0U, {}},                    // an abort request: the driver never asks for one
+      {0xE1U, 1U, {0x20U}},               // responses to requests the host never sent
+      {0xE3U, 1U, {0x01U}},
+  }};
+  for (const bool gp : {false, true}) {
+    for (const ForgedBlock& forged : kForged) {
+      for (uint32_t k = 0U; k < 5U; ++k) { // two R-blocks, then the three answer blocks
+        T1Knobs knobs = Strict(gp);
+        knobs.forged = forged;
+        Bench b(knobs, Patient(gp ? TransportFlavour::Gp : TransportFlavour::Um11225));
+        b.handler.answer_len = gp ? 150U : 90U;
+        REQUIRE(b.link.Open().ok());
+        b.chip.SetFault(0U, b.chip.frames_out + k, Fault::Forged);
+        const auto r = Send(b, 80U);
+        CHECK((!r.ok()) || Intact(b, r, 80U, 1U));
+        CHECK(Clean(b));
+        const uint32_t before = b.handler.commands;
+        CHECK(Intact(b, Send(b, 7U), 7U, before + 1U)); // and the link is in step again
+      }
     }
   }
 }
@@ -199,6 +247,7 @@ TEST_CASE("A host block lost on the wire is sent again when the chip asks for it
   }
 }
 
+// Verifies: REQ-SE05X-003
 TEST_CASE("No block wait runs past the command deadline") {
   T1Knobs k = Strict(false);
   k.bwt_ms = 700U;
@@ -259,6 +308,7 @@ TEST_CASE("Auto gives the NXP probe half the budget: a GP chip silent to it stil
   CHECK(s.clock.now_us < 950000U);
 }
 
+// Verifies: REQ-SE05X-007
 TEST_CASE("A block with a wrong NAD under a valid CRC is refused and asked for again") {
   for (const bool gp : {false, true}) {
     Bench b(Strict(gp), Patient(gp ? TransportFlavour::Gp : TransportFlavour::Um11225));
@@ -268,6 +318,13 @@ TEST_CASE("A block with a wrong NAD under a valid CRC is refused and asked for a
     CHECK_EQ(b.link.GetCounters().naks_sent, 1U);
     CHECK(Clean(b));
   }
+  // The NAD of the other flavour means something while the link opens; later it is as wrong as any.
+  Bench b(Strict(false), Patient(TransportFlavour::Um11225));
+  REQUIRE(b.link.Open().ok());
+  b.chip.SetFault(0U, b.chip.frames_out, Fault::GpNad);
+  CHECK(Intact(b, Send(b, 5U), 5U, 1U));
+  CHECK_EQ(b.link.GetCounters().naks_sent, 1U);
+  CHECK(Clean(b));
 }
 
 TEST_CASE("A bus that sticks during a lower rung skips straight to the power cycle") {
@@ -308,6 +365,7 @@ TEST_CASE("After a chip reset or a power cycle the bus stays quiet while the chi
   CHECK(Intact(b, Send(b, 5U), 5U, 1U));
 }
 
+// Verifies: REQ-SE05X-003
 TEST_CASE("Retry budget: frame_retries NAKs are sent, one more error climbs to RESYNC") {
   for (const uint8_t retries : {uint8_t{1U}, uint8_t{3U}, uint8_t{7U}}) {
     Config c = Patient(TransportFlavour::Um11225);
@@ -388,6 +446,7 @@ TEST_CASE("A stuck bus goes straight to the power cycle; without a reset port it
   CHECK_EQ(Send(p, 5U).error, Error::TransportDead);
 }
 
+// Verifies: REQ-SE05X-004
 TEST_CASE(
     "Throughput limit, NXP flavour: SW 0x66A6 passes through, the chip reset rung clears it") {
   T1Knobs k = Strict(false);
@@ -490,6 +549,7 @@ TEST_CASE("A RESYNC that fails before the next command: the command is not sent"
   CHECK_EQ(b.link.State(), LinkState::NeedsReselect);
 }
 
+// Verifies: REQ-SE05X-023
 TEST_CASE("Transient bus errors are retried; the log gets records without payload") {
   Bench b(Strict(false), Patient(TransportFlavour::Um11225));
   REQUIRE(b.link.Open().ok());
@@ -509,6 +569,7 @@ TEST_CASE("Transient bus errors are retried; the log gets records without payloa
   CHECK(Send(b, 5U).ok());
 }
 
+// Verifies: REQ-SE05X-007
 TEST_CASE("Random faults over many commands keep every invariant") {
   uint32_t seed = 12345U;
   const auto next = [&seed]() {

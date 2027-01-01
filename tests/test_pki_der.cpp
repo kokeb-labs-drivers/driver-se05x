@@ -408,6 +408,7 @@ TEST_CASE("PKI DER: writer errors latch: buffer, depth, open elements, bad input
 
 TEST_CASE("PKI time: Unix seconds, leap years and ordering") {
   CHECK_EQ(ToUnixSeconds(Time{1970U, 1U, 1U, 0U, 0U, 0U}), 0U);
+  CHECK_EQ(ToUnixSeconds(Time{1970U, 1U, 2U, 0U, 0U, 1U}), 86401U); // the first year counts
   CHECK_EQ(ToUnixSeconds(Time{2000U, 1U, 1U, 0U, 0U, 0U}), 946684800U);
   CHECK_EQ(ToUnixSeconds(Time{2024U, 2U, 29U, 0U, 0U, 0U}), 1709164800U);
   CHECK_EQ(ToUnixSeconds(Time{2038U, 1U, 19U, 3U, 14U, 8U}), 2147483648U);

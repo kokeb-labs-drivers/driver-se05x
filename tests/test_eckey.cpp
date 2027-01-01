@@ -222,6 +222,7 @@ TEST_CASE("Each handshake uses a fresh ephemeral key") {
   CHECK(!SameBytes(first.data(), t.loop.last_cmd.data(), first_len));
 }
 
+// Verifies: REQ-SE05X-011
 TEST_CASE("A wrong receipt is SecureChannelError, counted; skipping the check opens (A15 knob)") {
   Rig t;
   t.chip.knobs.receipt_wrong = true;
@@ -290,6 +291,7 @@ TEST_CASE("Bad parameters are refused before anything is sent; then the host lim
   CHECK_EQ(t.loop.calls, calls);
 }
 
+// Verifies: REQ-SE05X-011
 TEST_CASE("Every flipped byte of the chip's authentication answer fails the handshake") {
   bool all = true;
   std::size_t checked = 0U;
@@ -305,6 +307,7 @@ TEST_CASE("Every flipped byte of the chip's authentication answer fails the hand
   CHECK_EQ(checked, 38U);
 }
 
+// Verifies: REQ-SE05X-011
 TEST_CASE("A lost answer at each handshake step leaves no session and no key") {
   for (uint32_t call = 1U; call <= 2U; ++call) {
     Rig t;
@@ -315,6 +318,7 @@ TEST_CASE("A lost answer at each handshake step leaves no session and no key") {
   }
 }
 
+// Verifies: REQ-SE05X-010
 TEST_CASE("Under the session a tampered response closes it; a lost close is reported") {
   Rig t;
   REQUIRE(t.engine.Open(t.params).ok());

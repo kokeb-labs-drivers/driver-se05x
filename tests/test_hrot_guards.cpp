@@ -64,6 +64,7 @@ bool OpenCMacOnly(testmodel::ChipBench& b) noexcept {
 
 } // namespace
 
+// Verifies: REQ-SE05X-014
 TEST_CASE("Guards: Sign and RaiseCounterTo need authenticated answers; nothing is sent") {
   HrotBench full;
   REQUIRE(full.Open());
@@ -92,6 +93,7 @@ TEST_CASE("Guards: a stored size of zero is FrameError, nothing is read") {
   CHECK_EQ(t.Commands(), before + 1U); // the size read only
 }
 
+// Verifies: REQ-SE05X-008
 TEST_CASE("Guards: a short Load chunk fails and the output is wiped") {
   for (uint32_t skip = 2U; skip <= 3U; ++skip) { // after ReadSize and the marker: chunk 1, then 2
     HrotBench t;
@@ -156,6 +158,7 @@ TEST_CASE("Guards: a short ECDH secret fails and the secret is wiped") {
   CHECK_EQ(shared.Span().size(), 32U);
 }
 
+// Verifies: REQ-SE05X-019
 TEST_CASE("Guards: a peer point that is not uncompressed is refused before sending") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -193,6 +196,7 @@ TEST_CASE("Guards: a unique id one byte short is FrameError, and not cached") {
   CHECK(!AllZero(ByteSpan{id.value.unique_id}));
 }
 
+// Verifies: REQ-SE05X-008
 TEST_CASE("Guards: a counter that is not 4 bytes wide is FrameError, never a floor") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -233,6 +237,7 @@ TEST_CASE("Guards: Find is budgeted as its three APDUs, refused whole when they 
   CHECK(t.facade.Find<hrot::KeyUse::Sign>(kSlot0).ok());
 }
 
+// Verifies: REQ-SE05X-019
 TEST_CASE("Guards: a peer or trust anchor that is not on P-256 is refused before sending") {
   HrotBench t(testmodel::kSe050EEcdh);
   REQUIRE(t.Open());
@@ -279,6 +284,7 @@ void AtTheEdge(uint32_t cost, uint32_t sent, Error expected, Prepare prepare, Ca
 
 } // namespace
 
+// Verifies: REQ-SE05X-020
 TEST_CASE("Guards: every facade path stays within its admitted cost at the budget's edge") {
   const std::array<uint8_t, 4> data{1U, 2U, 3U, 4U}; // one chunk
   const auto none = [](HrotBench&) { return true; };
@@ -326,6 +332,7 @@ TEST_CASE("Guards: every facade path stays within its admitted cost at the budge
       });
 }
 
+// Verifies: REQ-SE05X-020
 TEST_CASE("Guards: the key, erase and counter calls are refused one APDU short of their cost") {
   const hrot::Digest digest{testmodel::kDigestAbc};
   const auto none = [](HrotBench&) { return true; };
@@ -457,6 +464,7 @@ constexpr std::array<uint8_t, 65> kYIsPPlusOne{
 
 } // namespace
 
+// Verifies: REQ-SE05X-019
 TEST_CASE(
     "Guards: a coordinate at or above p is refused although it satisfies the equation mod p") {
   CHECK(refcrypto::P256OnCurve(std::span<const uint8_t, 65>{kYIsOne}));

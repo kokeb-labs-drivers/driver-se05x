@@ -103,6 +103,7 @@ TEST_CASE("Storage: certificates are stored and read as bytes, without secure me
   CHECK(!t.bench.chip.Has(kCert.Object().value));
 }
 
+// Verifies: REQ-SE05X-016
 TEST_CASE("Counters: create, increment, raise in one APDU, never lower") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -123,6 +124,7 @@ TEST_CASE("Counters: create, increment, raise in one APDU, never lower") {
   CHECK_EQ(t.facade.CounterValue(hrot::CounterSlot::At<1>()).value, 0U);
 }
 
+// Verifies: REQ-SE05X-016
 TEST_CASE("Counters: a version at or above the floor passes, one below it fails closed") {
   HrotBench t;
   REQUIRE(t.Open());
@@ -152,6 +154,7 @@ TEST_CASE("Random: chunks of 512 bytes, and the size limits") {
   CHECK_EQ(t.Commands(), before + 2U);
 }
 
+// Verifies: REQ-SE05X-020
 TEST_CASE("Budget: counts every APDU; the limit applies on the SE052F only") {
   HrotBench a;
   REQUIRE(a.Open());
@@ -167,6 +170,7 @@ TEST_CASE("Budget: counts every APDU; the limit applies on the SE052F only") {
   CHECK_EQ(b.window_days, kThroughputWindowDays);
 }
 
+// Verifies: REQ-SE05X-020
 TEST_CASE("Budget: a call past the window's ceiling is refused before anything is sent") {
   HrotBench t(testmodel::kSe052);
   REQUIRE(t.Open());
@@ -184,6 +188,7 @@ TEST_CASE("Budget: a call past the window's ceiling is refused before anything i
   CHECK_EQ(t.bench.device.State(), DeviceState::Ready); // no reset: nothing reached the chip
 }
 
+// Verifies: REQ-SE05X-020
 TEST_CASE("Budget: a multi-APDU call is refused whole, not cut short") {
   HrotBench t(testmodel::kSe052);
   REQUIRE(t.Open());

@@ -69,6 +69,7 @@ bool Allows(const Capabilities& caps, Command c) {
 
 } // namespace
 
+// Verifies: REQ-SE05X-002
 TEST_CASE("Derive refuses an unknown applet, a wrong ext length and a contradicting OEF id") {
   const auto ext = ExtAll();
   const ProbeResult none{};
@@ -117,6 +118,46 @@ TEST_CASE("OEF ids name the families of AN12436 Table 2, AN12973 Table 4 and the
   }
 }
 
+TEST_CASE("What a family has by its data sheet, whatever the applet reports") {
+  struct Row {
+    uint16_t oef;
+    uint8_t major;
+    bool se051;
+    bool se052;
+    bool fips;
+  };
+  // One OEF id of each family; AppletConfig says "FIPS mode disabled", so the family alone decides.
+  constexpr std::array<Row, 11> kRows{{{0xA204U, 3U, false, false, false},
+                                       {0xA202U, 3U, false, false, false},
+                                       {0xA200U, 3U, false, false, false},
+                                       {0xA43BU, 3U, false, false, false},
+                                       {0xA921U, 7U, false, false, false},
+                                       {0xA92AU, 3U, false, false, true},
+                                       {0xA920U, 7U, true, false, false},
+                                       {0xA8FAU, 7U, true, false, false},
+                                       {0xA739U, 7U, true, false, false},
+                                       {0xB36AU, 7U, true, false, false},
+                                       {0xB501U, 7U, false, true, true}}};
+  const auto ext = ExtAll();
+  for (const Row& r : kRows) {
+    const ByteSpan e = (r.major == 3U) ? ByteSpan{} : ByteSpan{ext};
+    const se05x::Features f = Caps(r.major, 2U, kCfgC, e, r.oef).features;
+    CHECK_EQ(f.applet_update, r.se051 || r.se052); // SEMS Lite
+    CHECK_EQ(f.throughput_limit, r.se051 || r.se052);
+    CHECK_EQ(f.perso_applet, r.se051);
+    CHECK_EQ(f.enable_pin, !r.se052);
+    CHECK_EQ(f.dpd_by_sblock, r.se052);
+    CHECK_EQ(f.free_memory_4byte, r.se052);
+    CHECK_EQ(f.fips, r.fips);
+    CHECK_EQ(f.selftest, r.major == 7U);
+    CHECK_EQ(f.ec_point_multiply, r.major == 7U);
+    CHECK_EQ(f.versioned_writes, r.major == 7U);
+    CHECK_EQ(f.attestation_v2, r.major == 7U);
+    CHECK_EQ(f.eckey_session_ecka, r.major == 3U);
+  }
+}
+
+// Verifies: REQ-SE05X-005
 TEST_CASE("SE050A (3.x ECC): EdDSA, ECDAA, X25519, the ECKA key; no RSA, AEAD or DESFire") {
   const Capabilities c = Caps(3U, 6U, kCfgA, ByteSpan{}, 0xA204U);
   CHECK(c.features.eddsa && c.features.ecdaa && c.features.mont25519 && !c.features.mont448);
@@ -179,6 +220,7 @@ TEST_CASE("SE050E and SE051 (7.2): AEAD, self test, X448, point multiplication; 
   CHECK(!Caps(7U, 2U, kCfg7All, ByteSpan{ext}, 0xB36AU).features.pake);
 }
 
+// Verifies: REQ-SE05X-005
 TEST_CASE("SE052F: no EdDSA, Montgomery, DES, ECDAA or DESFire whatever AppletConfig says") {
   const auto ext = ExtAll();
   for (const uint16_t cfg : {kCfg052, uint16_t{0x3FFFU}}) {
@@ -213,6 +255,7 @@ TEST_CASE("SE051 at applet 6.0 gets only the commands both specifications print"
   CHECK(!c.features.attestation_v2);
 }
 
+// Verifies: REQ-SE05X-005
 TEST_CASE("Applet 7.x needs the extended feature bit as well as AppletConfig") {
   auto ext = ExtAll();
   ext[1] = 0x02U; // EXTCFG_CRYPTO_EC_FORBID_ECDH
@@ -238,6 +281,7 @@ TEST_CASE("Applet 7.x needs the extended feature bit as well as AppletConfig") {
   CHECK(Caps(7U, 2U, kCfg7All, ByteSpan{ExtAll()}, 0U, worked).features.digest_commands);
 }
 
+// Verifies: REQ-SE05X-005
 TEST_CASE("Check: held commands, a locked applet, a required platform SCP, non-commands") {
   const auto ext = ExtAll();
   Capabilities c = Caps(7U, 2U, kCfg7All, ByteSpan{ext}, 0U);
@@ -270,6 +314,35 @@ TEST_CASE("Check: held commands, a locked applet, a required platform SCP, non-c
   CHECK_EQ(Check(a, Config{}, Command::RsaSign), Error::Unsupported); // feature before state
 }
 
+// Verifies: REQ-SE05X-005
+TEST_CASE("One algorithm in AppletConfig opens its own commands and no other") {
+  constexpr uint32_t kEcdsa = 0x0002U;
+  constexpr uint32_t kEddsa = 0x0004U;
+  constexpr uint32_t kMont = 0x0008U;
+  constexpr uint32_t kHmac = 0x0010U;
+  constexpr uint32_t kAes = 0x0080U;
+  constexpr uint32_t kDes = 0x0100U;
+  struct Row {
+    Command command;
+    uint32_t enough; // each of these bits alone is enough
+  };
+  constexpr std::array<Row, 8> kRows{{{Command::GenerateEcKey, kEcdsa | kEddsa | kMont},
+                                      {Command::EcdsaSign, kEcdsa},
+                                      {Command::EddsaSign, kEddsa},
+                                      {Command::EcdhGenerateSharedSecret, kEcdsa | kMont},
+                                      {Command::WriteSymmKey, kAes | kDes | kHmac},
+                                      {Command::CipherOneShot, kAes | kDes},
+                                      {Command::MacOneShot, kAes | kDes | kHmac},
+                                      {Command::Hkdf, kHmac}}};
+  for (uint32_t bit = 0x0001U; bit <= 0x2000U; bit <<= 1U) {
+    const Capabilities caps = Caps(3U, 6U, static_cast<uint16_t>(bit), ByteSpan{}, 0U);
+    for (const Row& row : kRows) {
+      CHECK_EQ(Allows(caps, row.command), (bit & row.enough) != 0U);
+    }
+  }
+}
+
+// Verifies: REQ-SE05X-005
 TEST_CASE("CurveAllowed and SymmKeyAllowed follow the features") {
   const Capabilities a = Caps(3U, 6U, kCfgA, ByteSpan{}, 0U);
   using se05x::EcCurve;

@@ -8,6 +8,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <span>
 
 #include "pki_test_util.hpp"
 #include "se05x_crypto.hpp"
@@ -232,6 +233,34 @@ TEST_CASE("PKI CSR: a P-256 request through a port key matches OpenSSL's and ver
   const Result<std::size_t> r2 = BuildCsr(request, signer, k.crypto, MutableByteSpan{again});
   REQUIRE(r2.ok());
   CHECK(der::SameBytes(ByteSpan{csr}.first(r.value), ByteSpan{again}.first(r2.value)));
+}
+
+// Verifies: REQ-SE05X-024
+TEST_CASE("PKI verifier: a valid signature with another key type or one length off is refused") {
+  Rfc6979 k;
+  REQUIRE(k.ok);
+  std::array<uint8_t, 66> pub{};
+  static_cast<void>(std::copy(k.pub.begin(), k.pub.end(), pub.begin()));
+  const std::array<uint8_t, 33> digest{0x5AU};
+  std::array<uint8_t, 65> raw{};
+  REQUIRE(k.crypto.EcdsaP256Sign(k.key, std::span{digest}.first<32>(),
+                                 std::span{raw}.first<64>()) == CryptoStatus::Ok);
+  PortVerifier<ReferenceCrypto> verifier(k.crypto);
+  const auto verify = [&](KeyType type, std::size_t p, std::size_t d, std::size_t r) {
+    return verifier.VerifySignature(type, ByteSpan{pub}.first(p), ByteSpan{digest}.first(d),
+                                    ByteSpan{raw}.first(r));
+  };
+  CHECK(verify(KeyType::EcP256, 65U, 32U, 64U) == CryptoStatus::Ok);
+  CHECK(verify(KeyType::EcP384, 65U, 32U, 64U) == CryptoStatus::Failed);
+  for (const std::size_t n : {std::size_t{64U}, std::size_t{66U}}) {
+    CHECK(verify(KeyType::EcP256, n, 32U, 64U) == CryptoStatus::Failed);
+  }
+  for (const std::size_t n : {std::size_t{31U}, std::size_t{33U}}) {
+    CHECK(verify(KeyType::EcP256, 65U, n, 64U) == CryptoStatus::Failed);
+  }
+  for (const std::size_t n : {std::size_t{63U}, std::size_t{65U}}) {
+    CHECK(verify(KeyType::EcP256, 65U, 32U, n) == CryptoStatus::Failed);
+  }
 }
 
 TEST_CASE("PKI CSR: OpenSSL's request verifies; changes to it do not") {

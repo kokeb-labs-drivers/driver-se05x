@@ -62,6 +62,22 @@ static_assert(ResetPort<NullReset>);
 static_assert(LogPort<NullLog>);
 static_assert(!BusPort<NullClock>);
 static_assert(!CryptoPort<NullBus>);
+// A port derives from its interface and has every hook; one without the other is no port.
+struct BareBus : BusInterface<BareBus> {};
+struct BareClock : ClockInterface<BareClock> {};
+struct BareCrypto : CryptoInterface<BareCrypto> {};
+struct BareReset : ResetInterface<BareReset> {};
+struct BareLog : LogInterface<BareLog> {};
+static_assert(!BusPort<BareBus> && !ClockPort<BareClock> && !CryptoPort<BareCrypto>);
+static_assert(!ResetPort<BareReset> && !LogPort<BareLog>);
+struct LooseLog {
+  void Log(const LogRecord& record) noexcept;
+};
+struct LooseClock {
+  uint64_t NowUs() noexcept;
+  void DelayUs(uint32_t us) noexcept;
+};
+static_assert(!LogPort<LooseLog> && !ClockPort<LooseClock>);
 static_assert(PortSet<Plain>);
 static_assert(PortSet<Full>);
 static_assert(!Plain::kHasReset);
@@ -232,6 +248,7 @@ struct Fixture {
 
 } // namespace
 
+// Verifies: REQ-SE05X-002
 TEST_CASE("With nobody on the bus the Device stays closed and refuses commands") {
   Fixture f;
   const Full ports(f.bus, f.clock, f.crypto, f.reset, f.log);
@@ -334,6 +351,7 @@ TEST_CASE("ReverseBytes gives the wire form of an Edwards or Montgomery value") 
   wire::ReverseBytes(MutableByteSpan{});
 }
 
+// Verifies: REQ-SE05X-022
 TEST_CASE("Confirmation binds to one operation and its phrase") {
   using irreversible::Confirmation;
   using irreversible::DeleteAllObjects;
@@ -344,6 +362,7 @@ TEST_CASE("Confirmation binds to one operation and its phrase") {
 }
 
 #ifdef CONTRACT_IRREVERSIBLE_ON
+// Verifies: REQ-SE05X-022
 TEST_CASE("With the flag on, an irreversible call without a valid confirmation is refused") {
   Fixture f;
   const Plain ports(f.bus, f.clock, f.crypto);

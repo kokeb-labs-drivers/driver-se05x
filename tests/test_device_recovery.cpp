@@ -40,6 +40,7 @@ Error Random(ChipBench& b) {
 
 } // namespace
 
+// Verifies: REQ-SE05X-004
 TEST_CASE("Recovery: SW 0x66A6 resets the chip once, reselects, drops the session, no repeat") {
   ChipBench b(testmodel::kSe052, Throttle(9U));
   REQUIRE(b.device.Open().ok());
@@ -59,6 +60,7 @@ TEST_CASE("Recovery: SW 0x66A6 resets the chip once, reselects, drops the sessio
   CHECK(Random(b) == Error::Ok); // the budget starts again after the reset
 }
 
+// Verifies: REQ-SE05X-004
 TEST_CASE("Recovery: in the GP flavour the 0x66A6 reset goes through the reset port") {
   testmodel::T1Knobs k = Throttle(8U);
   k.base.gp_flavour = true;
@@ -74,6 +76,7 @@ TEST_CASE("Recovery: in the GP flavour the 0x66A6 reset goes through the reset p
   CHECK_EQ(b.device.State(), DeviceState::Ready);
 }
 
+// Verifies: REQ-SE05X-004
 TEST_CASE("Recovery: 0x66A6 to the select after the reset leaves NeedsReopen, no second reset") {
   ChipBench b(testmodel::kSe052, Throttle(8U));
   REQUIRE(b.device.Open().ok());
@@ -90,6 +93,7 @@ TEST_CASE("Recovery: 0x66A6 to the select after the reset leaves NeedsReopen, no
   CHECK_EQ(b.t1.writes, writes);
 }
 
+// Verifies: REQ-SE05X-009
 TEST_CASE("Recovery: under platform SCP03 the 0x66A6 ladder opens platform SCP03 again") {
   ChipBench b(testmodel::kSe052, Throttle(12U), RequireScp());
   REQUIRE(b.GivePlatformKeys());
@@ -131,6 +135,7 @@ TEST_CASE("Recovery: a lost answer in a session ends the stack; Recover selects 
   CHECK(Random(b) == Error::Ok);
 }
 
+// Verifies: REQ-SE05X-009
 TEST_CASE("Recovery: platform SCP03 lost is never replaced by the plain link") {
   ChipBench b(testmodel::kSe050E, testmodel::T1Knobs{}, RequireScp());
   REQUIRE(b.GivePlatformKeys());
@@ -152,6 +157,8 @@ TEST_CASE("Recovery: an applet that answers another version after the reset is D
   b.t1.PowerCycleChip(); // another applet build behind the device's back
   const auto r = b.device.Recover();
   CHECK_EQ(r.error, Error::DeviceIdMismatch);
+  CHECK_EQ(r.detail.layer, Layer::Device);
+  CHECK_EQ(r.detail.command, static_cast<uint8_t>(Command::SelectApplet));
   CHECK_EQ(b.device.State(), DeviceState::NeedsReopen);
   CHECK_EQ(Random(b), Error::NeedsReselect);
   REQUIRE(b.device.Close().ok());
@@ -263,6 +270,38 @@ TEST_CASE("Recovery: ReadRaw is lab only and never sends a select or an irrevers
   CHECK_EQ(sw.value, 2U);
 }
 
+TEST_CASE("Recovery: ReadRaw refuses what it cannot send or return, and needs an open device") {
+  Config c{};
+  c.allow_lab_override = true;
+  ChipBench b(testmodel::kSe050E, testmodel::T1Knobs{}, c);
+  std::array<uint8_t, 64> rsp{};
+  const std::array<uint8_t, 9> random{0x80U, 0x04U, 0x00U, 0x49U, 0x04U,
+                                      0x41U, 0x02U, 0x00U, 0x08U};
+  const ByteSpan command{random};
+  CHECK_EQ(b.device.ReadRaw(command, MutableByteSpan{rsp}).error, Error::NotInitialized);
+  REQUIRE(b.device.Open().ok());
+  static const std::array<uint8_t, kMaxCommandApdu + 64U> kHuge{0x80U, 0x04U};
+  const std::array<uint8_t, 5> process{0x80U, 0x05U, 0x00U, 0x00U, 0x00U};
+  const uint32_t writes = b.t1.writes;
+  CHECK_EQ(b.device.ReadRaw(ByteSpan{}, MutableByteSpan{rsp}).error, Error::InvalidArgument);
+  CHECK_EQ(b.device.ReadRaw(ByteSpan{kHuge}, MutableByteSpan{rsp}).error, Error::InvalidArgument);
+  CHECK_EQ(b.device.ReadRaw(command, MutableByteSpan{rsp}.first(1U)).error, Error::InvalidArgument);
+  CHECK_EQ(b.device.ReadRaw(ByteSpan{process}, MutableByteSpan{rsp}).error, Error::Unsupported);
+  CHECK_EQ(b.t1.writes, writes);
+  // The answer does not fit: nothing of it is handed out.
+  CHECK_EQ(b.device.ReadRaw(command, MutableByteSpan{rsp}.first(4U)).error, Error::BufferTooSmall);
+  CHECK_EQ(rsp[0], 0U);
+  b.t1.SetFault(0U, b.t1.frames_out, testmodel::Fault::StuckBus);
+  CHECK(!b.device.ReadRaw(command, MutableByteSpan{rsp}).ok());
+}
+
+TEST_CASE("Recovery: a power cycle the reset port cannot do is Bus, and the device stays closed") {
+  ChipBench b(testmodel::kSe050E);
+  b.reset.reset_ok = false;
+  CHECK_EQ(b.device.PowerCycle().error, Error::Bus);
+  CHECK_EQ(b.device.State(), DeviceState::Closed);
+}
+
 TEST_CASE("Recovery: the transaction mark is single and End is never refused") {
   ChipBench b(testmodel::kSe050E);
   REQUIRE(b.device.Open().ok());
@@ -273,6 +312,7 @@ TEST_CASE("Recovery: the transaction mark is single and End is never refused") {
   CHECK(b.device.BeginTransaction().ok());
 }
 
+// Verifies: REQ-SE05X-005
 TEST_CASE("Recovery: the lifecycle state read at Open gates commands while locked") {
   ChipBench b(testmodel::kSe050E);
   b.chip.knobs.persistent_lock = true;

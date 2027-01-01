@@ -36,6 +36,7 @@ namespace se05x {
  * @brief Overwrite bytes with zero in a way the optimiser may not remove (S-01).
  * @param bytes The buffer to wipe.
  */
+// Implements: REQ-SE05X-023
 inline void Zeroize(MutableByteSpan bytes) noexcept {
   volatile uint8_t* const target = bytes.data();
   for (std::size_t i = 0U; i < bytes.size(); ++i) {
@@ -212,6 +213,7 @@ inline constexpr bool kCarriesSecureMessaging = false;
  * @return `Ok`; `InvalidArgument` for a length outside the generation's range; `PolicyInvalid`
  * for an infinite attempt counter, which never locks out a brute force (S-14).
  */
+// Implements: REQ-SE05X-013
 constexpr Error CheckCredential(AppletGeneration generation, std::size_t length,
                                 uint8_t max_attempts) noexcept {
   const std::size_t min = (generation == AppletGeneration::V3) ? kMinLengthV3 : kMinLengthV7;

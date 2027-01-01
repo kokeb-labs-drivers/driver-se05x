@@ -1,3 +1,4 @@
+// Verifies: REQ-SE05X-021
 /**
  * @file policy_rule_invalid_for_class.cpp
  * @brief Must NOT compile: a policy rule the chip does not define for the object class, here

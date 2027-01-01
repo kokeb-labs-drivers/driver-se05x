@@ -12,6 +12,7 @@
 
 #include "docs/lifecycle.hpp"
 #include "model/chip_bench.hpp"
+#include "test_bit_cast.hpp"
 #include "test_harness.hpp"
 
 using namespace se05x;
@@ -32,6 +33,7 @@ concept HasPlans = requires(O& o) {
 
 static_assert(!HasPlans<irreversible::Operations<testmodel::BenchPorts>>);
 
+// Verifies: REQ-SE05X-022
 TEST_CASE("Irreversible, flag off: no plan exists, the chip is never touched") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());
@@ -111,6 +113,7 @@ TEST_CASE("Irreversible: a plan sends nothing and says what changes") {
   CHECK_EQ(b.chip.delete_all, 0U);
 }
 
+// Verifies: REQ-SE05X-022
 TEST_CASE("Irreversible: Apply refuses an unprepared plan, a wrong phrase and a foreign plan") {
   ChipBench b;
   REQUIRE(b.device.Open().ok());
@@ -139,6 +142,7 @@ TEST_CASE("Irreversible: Apply refuses an unprepared plan, a wrong phrase and a 
   CHECK_EQ(b.chip.delete_all, 1U);
 }
 
+// Verifies: REQ-SE05X-022
 TEST_CASE("Irreversible: a plan needs the role of its command and an open device") {
   ChipBench closed;
   Operations<testmodel::BenchPorts> none(closed.device);
@@ -200,7 +204,7 @@ TEST_CASE("Irreversible: object creation is restricted, applet features changed,
   REQUIRE(b.device.Open().ok());
   REQUIRE(OpenAs(b, ChipModel::kRestrict));
   Operations<testmodel::BenchPorts> ops(b.device);
-  CHECK_EQ(ops.PlanDisableObjectCreation(static_cast<RestrictMode>(7U)).error,
+  CHECK_EQ(ops.PlanDisableObjectCreation(se05x_test::BitCast<RestrictMode>(uint8_t{7U})).error,
            Error::InvalidArgument);
   const auto plan = ops.PlanDisableObjectCreation(RestrictMode::RestrictAll);
   REQUIRE(plan.ok());

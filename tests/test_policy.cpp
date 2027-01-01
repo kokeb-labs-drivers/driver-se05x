@@ -98,6 +98,7 @@ std::array<uint32_t, sizeof...(I)> AllHeaders(std::index_sequence<I...> /*unused
 
 } // namespace
 
+// Verifies: REQ-SE05X-021
 TEST_CASE("Applet 3.x rule table per class (AN12413 Table 11)") {
   CHECK(RuleAllowedFor(kV3, ObjectClass::EcKeyPair, Rule::Read));
   CHECK(RuleAllowedFor(kV3, ObjectClass::EcKeyPair, Rule::Attestation));
@@ -122,6 +123,7 @@ TEST_CASE("Applet 3.x rule table per class (AN12413 Table 11)") {
   CHECK(!RuleAllowedFor(kV3, ObjectClass::AesKey, tu::NotAnEnumerator<Rule>(29U)));
 }
 
+// Verifies: REQ-SE05X-021
 TEST_CASE("Applet 7.x rule table per class (AN12543 Table 15)") {
   for (const ObjectClass c : {ObjectClass::EcKeyPair, ObjectClass::RsaPrivKey, ObjectClass::AesKey,
                               ObjectClass::BinaryFile, ObjectClass::UserId, ObjectClass::Pcr}) {
@@ -172,6 +174,7 @@ TEST_CASE("Every applet 3.x rule has the header bit of AN12413 Table 50") {
   }
 }
 
+// Verifies: REQ-SE05X-021
 TEST_CASE("Strict needs explicit write, delete and generate refusals, and secure messaging") {
   const auto ok = PolicyBuilder<kV7, ObjectClass::EcKeyPair>{}
                       .For(AuthObject{ObjectId{0x7FFF0001U}})
@@ -230,6 +233,7 @@ TEST_CASE("Strict needs explicit write, delete and generate refusals, and secure
   CHECK((PolicyBuilder<kV7, ObjectClass::EcKeyPair>{}.ForAllOthers().Build().ok()));
 }
 
+// Verifies: REQ-SE05X-021
 TEST_CASE("Open needs a reason; contradictions and private reads are refused in any profile") {
   const auto no_reason = PolicyBuilder<kV7, ObjectClass::AesKey, Profile::Open>{}
                              .ForAllOthers()
@@ -314,6 +318,21 @@ TEST_CASE("Policy sets: the examples of AN12543 3.7.1.2 and 3.7.1.3 byte for byt
   CHECK_EQ(bare_pcr.error, Error::PolicyInvalid);
 }
 
+// Verifies: REQ-SE05X-021
+TEST_CASE("A policy over the chip's 255 bytes is refused, not cut short") {
+  const std::array<uint8_t, 32> pcr{};
+  PolicyBuilder<kV7, ObjectClass::BinaryFile> b{};
+  for (std::size_t i = 1U; i <= 6U; ++i) { // a policy with a PCR value is 45 bytes long
+    static_cast<void>(b.For(AuthObject{ObjectId{static_cast<uint32_t>(0x10U + i)}})
+                          .Allow<Rule::Read>()
+                          .RequirePcr(ObjectId{0x4FFFF000U}, ByteSpan{pcr}));
+    const auto built = b.Build();
+    CHECK_EQ(built.error, (i <= 5U) ? Error::Ok : Error::PolicyInvalid);
+    CHECK((!built.ok()) || (built.value.Bytes().size() == (45U * i)));
+  }
+}
+
+// Verifies: REQ-SE05X-021
 TEST_CASE("Chip rules: unique authentication objects, at most 8 policies, no extension rules") {
   const auto dup = PolicyBuilder<kV7, ObjectClass::BinaryFile>{}
                        .For(AuthObject{ObjectId{0x10U}})
@@ -399,6 +418,8 @@ TEST_CASE("ParseObjectAttributes: applet 7.x and 3.x layouts, attempts, malforme
   REQUIRE(b.ok());
   CHECK(b.value.object_class == ObjectClass::UserId);
   CHECK(b.value.origin == se05x::Origin::External);
+  const tu::Bytes nxp = tu::Hex("00 00 02 00 0C 02 00 01 7F FF 02 01 00 05 03");
+  CHECK(ParseObjectAttributes(nxp.View()).value.origin == se05x::Origin::Provisioned);
   CHECK_EQ(b.value.max_attempts, 5U);
   CHECK_EQ(b.value.attempts_left, 4U);
   CHECK_EQ(b.value.authentication.value, 0x7FFF0201U);

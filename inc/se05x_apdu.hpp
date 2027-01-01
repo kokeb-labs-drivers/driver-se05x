@@ -214,6 +214,7 @@ private:
 };
 
 /** @brief Reads TLV elements from a buffer; every length is checked against the buffer (S-04). */
+// Implements: REQ-SE05X-008
 class TlvReader {
 public:
   /**

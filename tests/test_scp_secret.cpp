@@ -21,6 +21,7 @@ static_assert(!std::is_copy_assignable_v<SecretBuffer<16>>);
 static_assert(ct::Equal(ByteSpan{}, ByteSpan{}));
 static_assert(!userid::kCarriesSecureMessaging);
 
+// Verifies: REQ-SE05X-023
 TEST_CASE("Zeroize clears every byte, and an empty span is fine") {
   std::array<uint8_t, 33> buf{};
   buf.fill(0xA5U);
@@ -33,6 +34,7 @@ TEST_CASE("Zeroize clears every byte, and an empty span is fine") {
   Zeroize(MutableByteSpan{});
 }
 
+// Verifies: REQ-SE05X-023
 TEST_CASE("SecretBuffer wipes on Reserve, on Wipe and on destruction") {
   std::optional<SecretBuffer<16>> holder;
   holder.emplace();
@@ -91,6 +93,7 @@ TEST_CASE("ct::Equal finds a difference in every byte position and refuses other
   CHECK(!ct::Equal(ByteSpan{a}, ByteSpan{}));
 }
 
+// Verifies: REQ-SE05X-013
 TEST_CASE("AttemptLimiter counts failures in a row and a success starts again") {
   AttemptLimiter limiter{3U};
   CHECK(!limiter.Exhausted());
@@ -120,6 +123,7 @@ TEST_CASE("AttemptLimiter: a zero limit still allows one attempt, the default is
   CHECK_EQ(def.Limit(), 3U);
 }
 
+// Verifies: REQ-SE05X-013
 TEST_CASE("UserID: an infinite attempt counter is refused in every generation (S-14)") {
   CHECK_EQ(userid::CheckCredential(AppletGeneration::V7, 8U, 0U), Error::PolicyInvalid);
   CHECK_EQ(userid::CheckCredential(AppletGeneration::V3, 8U, 0U), Error::PolicyInvalid);

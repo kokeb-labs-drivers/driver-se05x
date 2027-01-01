@@ -280,6 +280,11 @@ TEST_CASE("WriteUserId: INS_AUTH_OBJECT, the attempt limit before the id (Table 
   a.max_attempts = 1U;
   a.user_secret = secret.View().first(3U);
   CHECK_EQ(tu::EncodeError<Command::WriteUserId>(a), Error::InvalidArgument);
+  const std::array<uint8_t, 17> longest{};
+  a.user_secret = ByteSpan{longest}.first(16U);
+  CHECK_EQ(tu::EncodeError<Command::WriteUserId>(a), Error::Ok);
+  a.user_secret = ByteSpan{longest};
+  CHECK_EQ(tu::EncodeError<Command::WriteUserId>(a), Error::InvalidArgument);
 }
 
 TEST_CASE("WriteCounter: TAG_2 only without a value; IncrementCounter (Table 121)") {
@@ -555,6 +560,8 @@ TEST_CASE("Crypto objects: the 2-byte type of context and subtype (4.9, 4.3.39)"
                                                    "80 01 10 00 0A 41 02 00 03 42 01 03 43 01 31"));
   CHECK(tu::EncodesTo<Command::CreateCryptoObject>({{0x0004U}, T::Aead, 0U},
                                                    "80 01 10 00 0A 41 02 00 04 42 01 04 43 01 B0"));
+  CHECK(tu::EncodesTo<Command::CreateCryptoObject>({{0x0004U}, T::Aead, 1U},
+                                                   "80 01 10 00 0A 41 02 00 04 42 01 04 43 01 F4"));
   CHECK_EQ(tu::EncodeError<Command::CreateCryptoObject>({{0x0002U}, T::Cipher, 3U}),
            Error::Unsupported);
   CHECK_EQ(tu::EncodeError<Command::CreateCryptoObject>({{0x0002U}, T::Cipher, 14U}),

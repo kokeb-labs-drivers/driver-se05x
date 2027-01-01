@@ -18,7 +18,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # -pedantic-errors and the C++20 deprecations as errors (KB-CPP20-001, -003). -Wswitch-enum: a switch over
 # an enumeration ends with `default: break;` (MISRA C++:2023 Rule 9.4.2), and a new enumerator still warns.
 set(SE05X_TEST_FLAGS -fno-exceptions -fno-rtti -Wall -Wextra -Wpedantic -pedantic-errors -Wshadow
-    -Wconversion -Wsign-conversion -Wdeprecated -Wimplicit-fallthrough -Wswitch-enum -Werror)
+    -Wconversion -Wsign-conversion -Wdeprecated -Wimplicit-fallthrough -Wswitch-enum)
+# Off only for mutation testing: an edit that leaves a variable unused must reach the tests, not stop at a warning.
+option(SE05X_TEST_WERROR "Warnings are errors in the host tests" ON)
+if(SE05X_TEST_WERROR)
+  list(APPEND SE05X_TEST_FLAGS -Werror)
+endif()
 # The two C++20 deprecation warnings below exist from GCC 11 and Clang 10; the GCC 10 floor does not know them (it
 # rejects the option), so each is added where the compiler has it. -Wdeprecated stays on everywhere.
 include(CheckCXXCompilerFlag)
@@ -163,9 +168,15 @@ se05x_test_target(se05x_eckey_on)
 target_compile_definitions(se05x_eckey_on PRIVATE SE05X_ENABLE_ECKEY_SESSION=1)
 add_test(NAME se05x_eckey_on COMMAND se05x_eckey_on)
 
-# --- Device lifecycle commands with SE05X_ENABLE_IRREVERSIBLE=1 (default off): its own executable.
+# --- One fault at every step of a whole job. Its own executable: the constant-time reference AES runs so often
+# here that one binary with everything would pass the line counter limit of the coverage tool (2^32).
+add_executable(se05x_fault_sweeps test_main.cpp device_fault_sweeps.cpp)
+se05x_test_target(se05x_fault_sweeps)
+add_test(NAME se05x_fault_sweeps COMMAND se05x_fault_sweeps)
+
+# --- Every test that needs SE05X_ENABLE_IRREVERSIBLE=1 (default off): its own executable.
 add_executable(se05x_device_irreversible_on test_main.cpp test_device_lifecycle.cpp
-  test_irreversible.cpp)
+  test_irreversible.cpp test_perso.cpp)
 se05x_test_target(se05x_device_irreversible_on)
 target_compile_definitions(se05x_device_irreversible_on PRIVATE SE05X_ENABLE_IRREVERSIBLE=1)
 add_test(NAME se05x_device_irreversible_on COMMAND se05x_device_irreversible_on)
@@ -242,6 +253,7 @@ foreach(src ${SE05X_COMPILE_FAIL})
   endif()
   add_executable(se05x_compile_fail_${stem} EXCLUDE_FROM_ALL ${src})
   se05x_test_target(se05x_compile_fail_${stem})
+  target_compile_options(se05x_compile_fail_${stem} PRIVATE -Werror) # an ignored result is refused as a warning
   if(flag_on)
     target_compile_definitions(se05x_compile_fail_${stem} PRIVATE SE05X_ENABLE_IRREVERSIBLE=1)
   endif()

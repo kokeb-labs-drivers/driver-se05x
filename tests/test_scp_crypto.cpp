@@ -371,6 +371,17 @@ TEST_CASE("ReferenceCrypto signs with a handle and verifies with the RFC 6979 re
   CHECK((z == std::array<uint8_t, 32>{})); // a failed ECDH leaves no partial secret
 }
 
+namespace {
+/// An entropy source whose output never changes, but reports success.
+template <uint8_t V>
+bool StuckAt(MutableByteSpan out) noexcept {
+  for (uint8_t& b : out) {
+    b = V;
+  }
+  return true;
+}
+} // namespace
+
 TEST_CASE("Random and key generation need an entropy source") {
   ReferenceCrypto none;
   std::array<uint8_t, 8> out{1, 2, 3, 4, 5, 6, 7, 8};
@@ -382,6 +393,13 @@ TEST_CASE("Random and key generation need an entropy source") {
   CHECK(!h.IsValid());
   ReferenceCrypto failing{&testmodel::NoEntropy};
   CHECK(failing.Random(MutableByteSpan{out}) == CryptoStatus::Failed);
+  // A source stuck at 0x00 or 0xFF gives no number in 1 to n - 1: refused after a bounded number of
+  // tries.
+  ReferenceCrypto zeros{&StuckAt<0x00U>};
+  CHECK(zeros.GenerateP256(h, pub) == CryptoStatus::Failed);
+  ReferenceCrypto ones{&StuckAt<0xFFU>};
+  CHECK(ones.GenerateP256(h, pub) == CryptoStatus::Failed);
+  CHECK(!h.IsValid());
   ReferenceCrypto good{&testmodel::TestEntropy};
   REQUIRE(good.GenerateP256(h, pub) == CryptoStatus::Ok);
   CHECK(h.IsValid());
@@ -422,6 +440,7 @@ TEST_CASE("HMAC-SHA-256 matches RFC 4231 test case 2") {
   CHECK((out != std::array<uint8_t, 32>{}));
 }
 
+// Verifies: REQ-SE05X-023
 TEST_CASE("ReleaseKey and the destructor leave no key byte in the port's memory (S-01)") {
   std::optional<ReferenceCrypto> holder;
   holder.emplace();

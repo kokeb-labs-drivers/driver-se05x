@@ -63,6 +63,7 @@ constexpr std::array<uint8_t, 26> kCmd{0x80, 0x20, 0x00, 0x00, 20, 1,  2,  3,   
 
 } // namespace
 
+// Verifies: REQ-SE05X-010
 TEST_CASE("Every flipped byte of a Full response is SecureChannelError and closes the channel") {
   Rig probe;
   REQUIRE(probe.ch.Open(probe.params).ok());
@@ -86,6 +87,7 @@ TEST_CASE("Every flipped byte of a Full response is SecureChannelError and close
   CHECK(all);
 }
 
+// Verifies: REQ-SE05X-010
 TEST_CASE("Every flipped byte of a C-MAC + R-MAC response is caught, short answers included") {
   bool all = true;
   for (std::size_t byte = 0U; byte < 10U; ++byte) { // 8 MAC + 2 SW of a data-less answer
@@ -112,6 +114,7 @@ TEST_CASE("Without R-MAC a response is not authenticated: a flipped byte passes 
   CHECK_EQ(rsp[0], 0x00U); // 0x01 flipped to 0x00: levels without R-MAC protect commands only
 }
 
+// Verifies: REQ-SE05X-010
 TEST_CASE("Short, empty and truncated responses are refused") {
   for (const std::size_t keep : {0U, 1U, 2U, 9U, 17U}) {
     Rig t;
@@ -125,6 +128,7 @@ TEST_CASE("Short, empty and truncated responses are refused") {
   }
 }
 
+// Verifies: REQ-SE05X-010
 TEST_CASE("An error status word with bytes in front of it is refused (no R-MAC on errors)") {
   Rig t;
   t.chip.knobs.rmac_on_errors = true;
@@ -160,6 +164,7 @@ TEST_CASE("A lost response closes the channel and releases the keys") {
   CHECK(t.ch.Transceive(ByteSpan{kCmd}, MutableByteSpan{rsp}).ok());
 }
 
+// Verifies: REQ-SE05X-011
 TEST_CASE("A failure at each handshake step leaves no channel and no session key") {
   for (uint32_t call = 1U; call <= 2U; ++call) {
     for (int mode = 0; mode < 3; ++mode) {
@@ -180,6 +185,7 @@ TEST_CASE("A failure at each handshake step leaves no channel and no session key
   }
 }
 
+// Verifies: REQ-SE05X-011
 TEST_CASE("A bad card cryptogram is SecureChannelError; the host stops after the limit") {
   Rig t;
   t.chip.knobs.bad_card_cryptogram = true;
@@ -196,6 +202,7 @@ TEST_CASE("A bad card cryptogram is SecureChannelError; the host stops after the
   CHECK_EQ(r3.detail.attempts_left, 0U);
 }
 
+// Verifies: REQ-SE05X-011
 TEST_CASE("A wrong static key fails EXTERNAL AUTHENTICATE or the card cryptogram, counted") {
   Rig t;
   const std::array<uint8_t, 16> wrong{};
@@ -232,7 +239,10 @@ TEST_CASE("A command that is not an APDU or too long is refused before anything 
   const uint32_t calls = t.loop.calls;
   std::array<uint8_t, 64> rsp{};
   const std::array<uint8_t, 3> bad{0x80, 0x20, 0x00};
-  CHECK_EQ(t.ch.Transceive(ByteSpan{bad}, MutableByteSpan{rsp}).error, Error::InvalidArgument);
+  const auto refused = t.ch.Transceive(ByteSpan{bad}, MutableByteSpan{rsp});
+  CHECK_EQ(refused.error, Error::InvalidArgument);
+  CHECK(refused.detail.layer == Layer::Scp03);
+  CHECK_EQ(refused.detail.sw, 0U); // the chip gave none
   std::array<uint8_t, 1100> big{};
   big[0] = 0x80U;
   big[4] = 0x00U;
@@ -292,6 +302,7 @@ TEST_CASE("UserID session: open, commands framed in the clear, close") {
   CHECK_EQ(t.s.Transceive(ByteSpan{cmd}, MutableByteSpan{rsp}).error, Error::NotInitialized);
 }
 
+// Verifies: REQ-SE05X-013
 TEST_CASE("UserID session: wrong values are counted and the host stops at its limit") {
   UserRig t;
   t.s.SetAuthAttemptLimit(2U);

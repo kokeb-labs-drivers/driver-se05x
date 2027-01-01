@@ -281,6 +281,7 @@ TEST_CASE("The GP flavour accepts the CRC most significant byte first only") {
   CHECK_EQ(b.link.State(), LinkState::Closed);
 }
 
+// Verifies: REQ-SE05X-002
 TEST_CASE("Open with a bad configuration or a failing bus port sends nothing") {
   Config c{};
   c.frame_retries = 0U;
@@ -299,6 +300,7 @@ TEST_CASE("Open with a bad configuration or a failing bus port sends nothing") {
   CHECK_EQ(p.link.State(), LinkState::Closed);
 }
 
+// Verifies: REQ-SE05X-003
 TEST_CASE("No chip at the address: Nack within the budget; a frozen clock still ends") {
   Config c{};
   c.i2c_address = 0x49U;
@@ -329,6 +331,7 @@ TEST_CASE("A chip that NACKs while it boots is polled until it answers") {
   CHECK(b.clock.now_us >= 300000U);
 }
 
+// Verifies: REQ-SE05X-003
 TEST_CASE("A chip that never answers the handshake: Timeout, closed, bounded") {
   T1Knobs k = Knobs(false);
   k.silent_soft_reset = true;
@@ -449,6 +452,7 @@ TEST_CASE("Arguments: empty, oversized, a bad class or a short buffer send nothi
   CHECK(b.link.Transceive(ByteSpan{kCmd}.first(5U), two).ok());
 }
 
+// Verifies: REQ-SE05X-001
 TEST_CASE("Before Open and after Close every command call returns NotInitialized, silently") {
   Bench b(Knobs());
   CHECK_EQ(Send(b, 5U).error, Error::NotInitialized);
@@ -465,6 +469,7 @@ TEST_CASE("Before Open and after Close every command call returns NotInitialized
   CHECK_EQ(b.chip.writes, writes);
 }
 
+// Verifies: REQ-SE05X-008
 TEST_CASE("An answer bigger than the buffer: BufferTooSmall, zeroed, and the link stays in step") {
   Bench b(Knobs());
   b.handler.answer_len = 600U;
@@ -545,6 +550,7 @@ TEST_CASE("After a WTX the link waits the multiplier times BWT, and at least 4 s
   CHECK_EQ(b6.link.GetCounters().naks_sent, 0U);
 }
 
+// Verifies: REQ-SE05X-003
 TEST_CASE("WTX budget: over wtx_limit is Timeout, and the next command resynchronises first") {
   T1Knobs k = Knobs(false);
   k.wtx_before_answer = 3U;
@@ -592,6 +598,7 @@ TEST_CASE("After a WTX past the class deadline every block of a chained answer i
   CHECK_EQ(b.chip.wtx_answered, 3U);
 }
 
+// Verifies: REQ-SE05X-003
 TEST_CASE("One WTX grants at most 30 s, and the WTX of one command at most 180 s in all") {
   T1Knobs k = Knobs(false);
   k.wtx_before_answer = 1U;
@@ -632,6 +639,7 @@ static_assert(t1::detail::kMaxWtxTotalMs ==
                20000U));
 static_assert(t1::detail::kMaxWtxWaitMs == 30000U);
 
+// Verifies: REQ-SE05X-003
 TEST_CASE("The WTX limit bounds a WTX storm") {
   T1Knobs k = Knobs(false);
   k.wtx_before_answer = 250U;

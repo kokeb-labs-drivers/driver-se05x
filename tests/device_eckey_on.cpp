@@ -9,6 +9,7 @@
 #include <cstdint>
 
 #include "model/chip_bench.hpp"
+#include "model/faulty_crypto.hpp"
 #include "test_harness.hpp"
 
 using namespace se05x;
@@ -21,12 +22,13 @@ constexpr std::array<uint8_t, 32> kHostPrivate{
     0x31, 0x42, 0x53, 0x64, 0x75, 0x06, 0x17, 0x28, 0x39, 0x4A, 0x5B, 0x6C, 0x7D, 0x0E, 0x1F, 0x20,
     0x21, 0x32, 0x43, 0x54, 0x65, 0x76, 0x07, 0x18, 0x29, 0x3A, 0x4B, 0x5C, 0x6D, 0x7E, 0x0F, 0x11};
 
-struct EcRig {
-  ChipBench b;
+template <typename Bench = ChipBench>
+struct EcRigT {
+  Bench b;
   std::array<uint8_t, 65> ecka{};
   eckey::SessionParams params{};
 
-  explicit EcRig(const Config& config = Config{})
+  explicit EcRigT(const Config& config = Config{})
       : b(testmodel::kSe050E, testmodel::T1Knobs{}, config) {
     std::array<uint8_t, 65> host_public{};
     static_cast<void>(testmodel::mc::PublicKey(kHostPrivate.data(), host_public.data()));
@@ -44,6 +46,8 @@ struct EcRig {
                .ok();
   }
 };
+
+using EcRig = EcRigT<>;
 
 } // namespace
 
@@ -89,4 +93,50 @@ TEST_CASE("Device ECKey: without receipt checks in Config and params, the wrong 
   r.params.se_public_key = ByteSpan{r.ecka};
   r.params.verify_receipt = false;
   CHECK(r.b.device.BeginEcKeySession(r.params).ok()); // the knob is the caller's (A15)
+}
+
+// Verifies: REQ-SE05X-011
+TEST_CASE("Device ECKey: whichever crypto call fails, no session opens and no key is left") {
+  uint32_t n = 1U;
+  for (; n < 200U; ++n) {
+    EcRigT<testmodel::FaultyBench> r;
+    REQUIRE(r.OpenAndVerify());
+    r.params.se_public_key = ByteSpan{r.ecka};
+    const std::size_t held = r.b.crypto.KeysInUse();
+    r.b.crypto.FailAt(n);
+    const Error e = r.b.device.BeginEcKeySession(r.params).error;
+    if (!r.b.crypto.hit) {
+      CHECK_EQ(e, Error::Ok);
+      break;
+    }
+    CHECK_EQ(e, Error::CryptoFailure);
+    CHECK_EQ(r.b.device.Session(), SessionKind::None);
+    CHECK_EQ(r.b.device.State(), DeviceState::Ready);
+    CHECK_EQ(r.b.crypto.KeysInUse(), held);
+  }
+  CHECK(n > 10U);
+  CHECK(n < 200U);
+}
+
+// Verifies: REQ-SE05X-011
+TEST_CASE("Device ECKey: whichever frame of the handshake is lost for good, no session opens") {
+  uint32_t n = 0U;
+  for (; n < 50U; ++n) {
+    EcRigT<testmodel::ChipPlainBench> r;
+    REQUIRE(r.OpenAndVerify());
+    r.params.se_public_key = ByteSpan{r.ecka};
+    const std::size_t held = r.b.crypto.KeysInUse();
+    r.b.t1.SetFault(0U, r.b.t1.frames_out + n, testmodel::Fault::StuckBus);
+    const uint32_t before = r.b.t1.frames_out;
+    const Error e = r.b.device.BeginEcKeySession(r.params).error;
+    if (r.b.t1.frames_out <= (before + n)) {
+      CHECK_EQ(e, Error::Ok);
+      break;
+    }
+    CHECK(e != Error::Ok);
+    CHECK_EQ(r.b.device.Session(), SessionKind::None);
+    CHECK_EQ(r.b.crypto.KeysInUse(), held);
+  }
+  CHECK(n > 1U);
+  CHECK(n < 50U);
 }

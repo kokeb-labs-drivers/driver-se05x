@@ -184,6 +184,7 @@ Result<ReplyOf<C>> Device<P>::runCardManager(const ArgsOf<C>& args) noexcept {
   return out;
 }
 
+// Implements: REQ-SE05X-022
 template <PortSet P>
 template <Command C, typename Op>
   requires(kIrreversibleEnabled && IsIrreversible(C) && (Op::kCommand == C))
