@@ -89,6 +89,8 @@ version bump (a minor bump before 1.0).
 
 ### Changed
 
+- The ESP32 examples build with espidf-tools v1.1.0, which takes ESP-IDF v5.5.7 (Mbed TLS 3.6.8 security fixes) instead
+  of the moving `release/v5.5`.
 - Documentation: a product that uses the PSA crypto port needs MbedTLS 3.6.8 or later (ESP-IDF v5.5.7 or later on the
   v5.5 line); earlier 3.6 releases have security advisories that 3.6.8 fixes.
 - **plan-driver skill: the driver stands on its own.** The plan no longer surveys kb-core or proposes
