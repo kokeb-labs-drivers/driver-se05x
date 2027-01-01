@@ -1,7 +1,7 @@
 var searchData=
 [
   ['raisecounterto_0',['RaiseCounterTo',['../classse05x_1_1hrot_1_1Device.html#a57dfb183edddeb2b8978ca1f97795006',1,'se05x::hrot::Device']]],
-  ['random_1',['random',['../classse05x_1_1hrot_1_1Device.html#af7144454f2a49e9c62dd706c357d1e71',1,'se05x::hrot::Device::Random()'],['../structse05x_1_1TlsPrfArgs.html#ae3e4351e9644d4c0a11f6a6e1185d0e3',1,'se05x::TlsPrfArgs::random'],['../structse05x_1_1EcdaaSignArgs.html#ad4fedafcef69a27f39aae3dbfe5a5e6c',1,'se05x::EcdaaSignArgs::random']]],
+  ['random_1',['random',['../structse05x_1_1TlsPrfArgs.html#ae3e4351e9644d4c0a11f6a6e1185d0e3',1,'se05x::TlsPrfArgs::random'],['../structse05x_1_1EcdaaSignArgs.html#ad4fedafcef69a27f39aae3dbfe5a5e6c',1,'se05x::EcdaaSignArgs::random'],['../classse05x_1_1hrot_1_1Device.html#af7144454f2a49e9c62dd706c357d1e71',1,'se05x::hrot::Device::Random()']]],
   ['raw_2',['raw',['../classse05x_1_1pki_1_1der_1_1Writer.html#ace552dd20971be3e3ddfda726d2721ba',1,'se05x::pki::der::Writer::Raw()'],['../structse05x_1_1CardId.html#abaa5d1a7d985799253ffbc212be580cc',1,'se05x::CardId::raw'],['../structse05x_1_1I2cParams.html#a247d5178442131900bcce8cba9fd30ac',1,'se05x::I2cParams::raw']]],
   ['read_3',['read',['../group__se05x__policy__types.html#ggae8b3f4cb8a8e5c2a49ffbedfeb169696a7a1a5f3e79fdc91edf2f5ead9d66abb4',1,'se05x::Read'],['../classse05x_1_1perso_1_1Perso.html#aa6a44756b798ddae952d1bb5af255865',1,'se05x::perso::Perso::Read()']]],
   ['readattested_4',['ReadAttested',['../classse05x_1_1Device.html#a4845a414514754eaa65bbc523e42a853',1,'se05x::Device']]],
@@ -89,7 +89,7 @@ var searchData=
   ['resynced_86',['Resynced',['../group__se05x__status.html#gga1d33736be8d9df4a5352f0585335cdddacacd678e012c656c1af4c60b90ffb8df',1,'se05x']]],
   ['resyncs_87',['resyncs',['../structse05x_1_1t1_1_1Counters.html#a7201d25ec157980b8dc19792422b3cfc',1,'se05x::t1::Counters']]],
   ['reversebytes_88',['ReverseBytes',['../se05x__wire_8hpp.html#a4f41b2f7e8ae7552cc1cac81b35a4bb2',1,'se05x::wire']]],
-  ['role_89',['role',['../classse05x_1_1Device.html#a0c85a8816a4a001b0709d00a5257d8ea',1,'se05x::Device::Role()'],['../structse05x_1_1TlsPrfArgs.html#a46f18c5d3618c7eed43ba558c5ea0e73',1,'se05x::TlsPrfArgs::role']]],
+  ['role_89',['role',['../structse05x_1_1TlsPrfArgs.html#a46f18c5d3618c7eed43ba558c5ea0e73',1,'se05x::TlsPrfArgs::role'],['../classse05x_1_1Device.html#a0c85a8816a4a001b0709d00a5257d8ea',1,'se05x::Device::Role()']]],
   ['roleof_90',['RoleOf',['../group__se05x__lifecycle.html#ga2fe8aec1d42d3706970f5a39716ce954',1,'se05x']]],
   ['root_20of_20trust_20facade_91',['Root-of-trust facade',['../group__se05x__hrot.html',1,'']]],
   ['rootoftrustcert_92',['RootOfTrustCert',['../group__se05x__ids.html#ggaa367fd9892e75a036c226e955f3ca23faacfeecbff26c9a0502133e999d978690',1,'se05x']]],

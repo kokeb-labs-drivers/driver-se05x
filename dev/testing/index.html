@@ -16,7 +16,7 @@
         <link rel="prev" href="../limitations/">
       
       
-        <link rel="next" href="../diagrams/">
+        <link rel="next" href="../verification/">
       
       
         
@@ -772,6 +772,8 @@
         
       
         
+      
+        
           
         
       
@@ -1026,6 +1028,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requirements-and-their-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements and their tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-model-stands-alone" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1082,6 +1095,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#what-the-tests-do-not-reach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the tests do not reach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#the-misra-scan-rehearsed-locally" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1134,6 +1158,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1242,6 +1294,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requirements-and-their-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements and their tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-model-stands-alone" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1296,6 +1359,17 @@
   
     <nav class="md-nav" aria-label="Quality gates">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-tests-do-not-reach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the tests do not reach
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#the-misra-scan-rehearsed-locally" class="md-nav__link">
@@ -1391,41 +1465,57 @@ and Clang.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/tests/test_contract.cpp"><code>tests/test_contract.cpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/tests/test_contract.cpp"><code>tests/test_contract.cpp</code></a></td>
 <td>The frozen contract: every header is included, every public type and constant is asserted; with the irreversible flag off and on</td>
 </tr>
 <tr>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/tests/test_errors.cpp"><code>tests/test_errors.cpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/tests/test_errors.cpp"><code>tests/test_errors.cpp</code></a></td>
 <td>The base <code>Error</code> values are 0 to 9; every chip-specific value has a name</td>
 </tr>
 <tr>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/tests/test_kconfig.cpp"><code>tests/test_kconfig.cpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/tests/test_kconfig.cpp"><code>tests/test_kconfig.cpp</code></a></td>
 <td><code>KconfigDefaults()</code> with and without <code>CONFIG_</code> values</td>
 </tr>
 <tr>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/tests/test_version.cpp"><code>tests/test_version.cpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/tests/test_version.cpp"><code>tests/test_version.cpp</code></a></td>
 <td>The version getters follow the generated header</td>
 </tr>
 <tr>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/tree/754cf861bce78b399c9e9f478beca11da1cbbf5f/tests/compile_fail"><code>tests/compile_fail/</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/tree/1389de0c7573ff45a0fee3d0274e23e29bc473ef/tests/compile_fail"><code>tests/compile_fail/</code></a></td>
 <td>Code that must not compile, each for its <code>EXPECT:</code> diagnostic: a port that is not a port, an irreversible command through <code>Execute</code>, a wrong confirmation, a slot out of range</td>
 </tr>
 <tr>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/tree/754cf861bce78b399c9e9f478beca11da1cbbf5f/tests/fuzz"><code>tests/fuzz/</code></a></td>
-<td>The ten fuzz targets; CTest replays their corpora</td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/tree/1389de0c7573ff45a0fee3d0274e23e29bc473ef/tests/fuzz"><code>tests/fuzz/</code></a></td>
+<td>The thirteen fuzz targets; CTest replays their corpora</td>
 </tr>
 <tr>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/tree/754cf861bce78b399c9e9f478beca11da1cbbf5f/tests/docs"><code>tests/docs/</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/tree/1389de0c7573ff45a0fee3d0274e23e29bc473ef/tests/docs"><code>tests/docs/</code></a></td>
 <td>The snippets the pages show, compiled</td>
 </tr>
 <tr>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/tests/check_install.cmake"><code>tests/check_install.cmake</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/tests/check_install.cmake"><code>tests/check_install.cmake</code></a></td>
 <td>Installs into a scratch prefix and builds a consumer</td>
 </tr>
 </tbody>
 </table>
+<h2 id="requirements-and-their-tests">Requirements and their tests<a class="headerlink" href="#requirements-and-their-tests" title="Permanent link">&para;</a></h2>
+<p><strong>Requirements traced to host tests; not verified on hardware; not certified.</strong></p>
+<p><a href="../requirements.yml"><code>docs/requirements.yml</code></a> lists what the driver promises, one testable statement per entry with its
+source. Each entry is approved or proposed; the page says how many are approved. A test names the requirements it
+verifies in one comment line above it, and the code of a safety requirement names it too:</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">// Verifies: REQ-SE05X-016</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">TEST_CASE</span><span class="p">(</span><span class="s">"Integrity: the floor cannot be lowered by delete and re-create"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span></code></pre></div>
+<p><a href="../verification/">Verification</a> and the promises on <a href="../contract/">Contract</a> are generated from the two. After a change,
+run the generator from a <a href="https://github.com/kokeb-labs/ci-tools/blob/main/docs/ru-traceability.md">ci-tools</a> checkout:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python3<span class="w"> </span>../ci-tools/tools/traceability/traceability.py<span class="w"> </span>write
+</span></code></pre></div>
+<p>When a requirement changes its meaning, raise its <code>version</code>; every tag must then name the new one, so each test is
+looked at again. Results never go into the repository: the <code>Traceability</code> job reads them from the host tests of the
+same run and keeps the matrix, per compiler, in the run's <code>traceability</code> artifact. The hardware column says "not run".
+For now the job only reports: a finding is a warning.</p>
 <h2 id="the-model-stands-alone">The model stands alone<a class="headerlink" href="#the-model-stands-alone" title="Permanent link">&para;</a></h2>
-<p>The chip model in <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/tests/model/model_if.hpp"><code>tests/model/</code></a> is written from the documents, not from the driver:
+<p>The chip model in <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/tests/model/model_if.hpp"><code>tests/model/</code></a> is written from the documents, not from the driver:
 a chain <code>T1Target</code> -&gt; <code>ScpTarget</code> -&gt; <code>ChipModel</code> implements <code>ApduHandler</code>, with knobs for the open questions
 (<code>crc_swapped</code>, <code>gp_flavour</code>, <code>throttle_enabled</code>, <code>throttle_after</code>). It includes no driver header other than the
 frozen interface, so a wrong constant in the driver is caught by the model and the reverse. A behaviour found on
@@ -1433,39 +1523,118 @@ hardware becomes a fault in the model first, then a fix.</p>
 <h2 id="fuzz-tests">Fuzz tests<a class="headerlink" href="#fuzz-tests" title="Permanent link">&para;</a></h2>
 <p>Everything the driver reads comes from the chip over the bus. The fuzz targets corrupt what the chip sends and check
 the promises after every
-call: a failed call returns a defined <code>Error</code>, nothing is sent before <code>Open()</code>, a secret is never logged. Ten targets
-run: <code>fuzz_apdu_response</code>, <code>fuzz_atr_cip</code>, <code>fuzz_contract_stub</code> (the shared byte parsers), <code>fuzz_device_sequence</code>,
-<code>fuzz_hrot_sequence</code>, <code>fuzz_pki_der</code>, <code>fuzz_pki_x509</code>, <code>fuzz_policy_parse</code>, <code>fuzz_scp03_unwrap</code> and <code>fuzz_t1_frame</code>.
-Each target also builds without libFuzzer as a replay and CTest runs its corpus.</p>
+call: a failed call returns a defined <code>Error</code>, nothing is sent before <code>Open()</code>, a secret is never logged. Thirteen
+targets run, in two groups:</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fuzz_t1_frame</code>, <code>fuzz_atr_cip</code></td>
+<td>T=1 blocks, the ATR and the CIP</td>
+</tr>
+<tr>
+<td><code>fuzz_apdu_response</code>, <code>fuzz_apdu_replies</code>, <code>fuzz_contract_stub</code></td>
+<td>Status words, TLVs and the decoder of every command</td>
+</tr>
+<tr>
+<td><code>fuzz_card_answers</code></td>
+<td>The card manager, personalisation and ECKey answers, and DER signatures</td>
+</tr>
+<tr>
+<td><code>fuzz_handshakes</code></td>
+<td>One answer of a genuine SCP03, AESKey or UserID handshake replaced</td>
+</tr>
+<tr>
+<td><code>fuzz_scp03_unwrap</code>, <code>fuzz_policy_parse</code></td>
+<td>Secured answers; policies read back from the chip</td>
+</tr>
+<tr>
+<td><code>fuzz_pki_der</code>, <code>fuzz_pki_x509</code></td>
+<td>DER and certificates</td>
+</tr>
+<tr>
+<td><code>fuzz_device_sequence</code>, <code>fuzz_hrot_sequence</code></td>
+<td>Calls in any order against the chip model</td>
+</tr>
+</tbody>
+</table>
+<p>Each target also builds without libFuzzer as a replay and CTest runs its corpus.</p>
 <h2 id="mutation">Mutation<a class="headerlink" href="#mutation" title="Permanent link">&para;</a></h2>
-<p><code>tools/mutants/mutants.py</code> applies one-edit mutants to a copy of <code>inc/</code>, <code>src/</code> and <code>tests/</code>, builds the host tests
-with irreversible operations off and on, and runs them. Every mutant must be killed: by a failing test or a
-<code>static_assert</code>. The unedited tree is built and run first; if it fails, the run stops, because a failing test would
-otherwise count as a kill.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DSE05X_BUILD_TESTS<span class="o">=</span>ON<span class="w">            </span><span class="c1"># generates se05x_version.h</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">SE05X_GENERATED</span><span class="o">=</span>build/se05x_generated<span class="w"> </span>tools/mutants/mutants.py<span class="w"> </span>--jobs<span class="w"> </span><span class="m">8</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>tools/mutants/mutants.py<span class="w"> </span>--list<span class="w">                        </span><span class="c1"># the catalogue, active and pending</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>tools/mutants/mutants.py<span class="w"> </span>--selftest<span class="w">                    </span><span class="c1"># every pattern of every catalogue is in its file</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">SE05X_GENERATED</span><span class="o">=</span>build/se05x_generated<span class="w"> </span>tools/mutants/mutants.py<span class="w"> </span>--all<span class="w">   </span><span class="c1"># the full lists of every area</span>
+<p>A mutant is the driver with one edit. It is killed when a test fails or a <code>static_assert</code> fires; a mutant that
+survives shows something no test checks. Two sets are run:</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Mutants</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guards</td>
+<td>Written by hand in <code>tools/mutants/*.txt</code>, one file per area; <code>core.txt</code> has one per guard of a safety rule</td>
+<td>Every one is killed</td>
+</tr>
+<tr>
+<td>Operators</td>
+<td>Generated from every line of <code>inc/</code> and <code>src/</code>, about 8000; a push to <code>main</code> runs a fixed sample of 200</td>
+<td>At least 90 % killed; at least 80 % of the mutants in the lines of a pull request</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>Mutation</code> job builds each mutant with the real CMake project and runs every CTest. A pull request mutates only
+the lines it changes. The job configures with <code>-DSE05X_TEST_WERROR=OFF</code>: many edits leave a variable unused, and as an
+error that warning would stop the build before any test could judge the mutant.</p>
+<p><code>tools/mutants/mutants.py</code> runs the same files without CMake, on the unit tests only:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DSE05X_BUILD_TESTS<span class="o">=</span>ON<span class="w">            </span><span class="c1"># generates se05x_version.h</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>tools/mutants/mutants.py<span class="w"> </span>--selftest<span class="w">                    </span><span class="c1"># every edit still matches the code</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nv">SE05X_GENERATED</span><span class="o">=</span>build/se05x_generated<span class="w"> </span>tools/mutants/mutants.py<span class="w"> </span>--jobs<span class="w"> </span><span class="m">4</span><span class="w">          </span><span class="c1"># core.txt</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nv">SE05X_GENERATED</span><span class="o">=</span>build/se05x_generated<span class="w"> </span>tools/mutants/mutants.py<span class="w"> </span>--all<span class="w"> </span>--list<span class="w">      </span><span class="c1"># every mutant</span>
 </span></code></pre></div>
-<p>The script holds a core set per area; the full lists are <code>tools/mutants/transport.txt</code>, <code>apdu.txt</code>, <code>channels.txt</code>,
-<code>device.txt</code>, <code>hrot.txt</code> (the facade, the irreversible plans and the verified attested read) and <code>pki.txt</code> (the optional
-PKI layer); <code>--catalogue FILE</code> runs one, <code>--all</code> every one. No entry is pending: every layer is built. Mutants build
-with the library's bounds checks, so an out-of-range access traps, and a run that hangs past ten minutes counts as a
-kill.</p>
 <p>Policy:</p>
 <ul>
-<li>Every comparison, counter, constant and status-word mapping that guards a safety rule (S-01 to S-17) has a mutant:
-  the CRC polynomial and order, N(S), the chaining bit, the WTX and retry caps, the single-flight and empty-write
-  guards, the MAC, receipt, freshness and echoed-command compares, the SCP03 counter, the JOS.2 padding, the wipes,
-  the timestamp order, the policy rules, the capability gate, the role check, the throughput rung and the budget, the
-  confirmation compare and the plan check.</li>
-<li>A surviving mutant is a finding: it is closed by a test, never by deleting the mutant.</li>
-<li>An equivalent mutant (another guard covers the same case) is listed with its reason and not run.</li>
-<li>Mutants of a layer still being built are pending entries with their owner; the release gate (<code>--strict</code>) fails
-  while any is left (none is left).</li>
-<li>The run is per file and part of the first-push evidence; it is not a CI job (it builds the tests once per mutant).</li>
+<li>Every comparison, counter, constant and status-word mapping that guards a safety rule (S-01 to S-17) has a mutant.</li>
+<li>A survivor is closed by a test that checks the behaviour, never by deleting the mutant.</li>
+<li>A mutant that cannot change what a caller sees is equivalent and is not run. The reason is in its <code>=</code> line, or in
+  <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/tools/mutants/equivalent.yml"><code>tools/mutants/equivalent.yml</code></a> for a generated one.</li>
 </ul>
+<p>Result: every guard is killed. Of the 219 sampled generated mutants that compile and are not equivalent, 211 are killed
+(96 %). That sample has guided the tests; 131 of them scored 88 % before any test was written for their survivors, and
+that is the better estimate for the mutants never run.</p>
+<p>These generated mutants survive and are accepted. They change something a caller can see, so they count against the
+score:</p>
+<table>
+<thead>
+<tr>
+<th>Mutant</th>
+<th>Why no test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Detail::step</code> numbers in <code>device_core</code>, <code>device_crypto</code>, <code>eckey</code> and <code>irreversible</code></td>
+<td>A hint for the log reader; the numbers are not part of the API, and a test would only repeat the source</td>
+</tr>
+<tr>
+<td><code>scp03.ipp</code>, <code>validParams</code>: credential id 1 refused like id 0</td>
+<td>Id 0 is refused by a second check as well; no host uses id 1</td>
+</tr>
+<tr>
+<td><code>t1.ipp</code>, <code>flushStale</code>: the flavour of the second stale frame</td>
+<td>Needs two unread answers of two protocol flavours in one chip</td>
+</tr>
+<tr>
+<td><code>apdu_base.hpp</code>, <code>ValidI2cmCommands</code>: a WRITE item without data as the last item</td>
+<td>AN12543 does not say whether it is allowed</td>
+</tr>
+</tbody>
+</table>
 <h2 id="misra-c2023">MISRA C++:2023<a class="headerlink" href="#misra-c2023" title="Permanent link">&para;</a></h2>
 <p>The CI job <code>MISRA</code> analyses every translation unit against the handbook's compliance matrix at the <code>high</code> level;
 <code>tools/misra_lint.py</code> checks the defect classes earlier scans found, in the preflight. A guideline the code cannot
@@ -1494,7 +1663,7 @@ records live in this section.</p>
 <h2 id="quality-gates">Quality gates<a class="headerlink" href="#quality-gates" title="Permanent link">&para;</a></h2>
 <p>The <code>Host quality</code> job measures the library code, <code>inc/</code> and <code>src/</code> only (tests and examples are left out), and
 fails when a value is over the limits of this repository's assurance level, <code>high</code> (set in
-<a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/.kokeb/handbook.yml"><code>.kokeb/handbook.yml</code></a>, defined by the handbook's ADR-0020):</p>
+<a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/.kokeb/handbook.yml"><code>.kokeb/handbook.yml</code></a>, defined by the handbook's ADR-0020):</p>
 <table>
 <thead>
 <tr>
@@ -1547,23 +1716,66 @@ fails when a value is over the limits of this repository's assurance level, <cod
 </tbody>
 </table>
 <p>The reports are in the run's <code>host-quality-reports</code> artifact and its step summary. To run the gates locally:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Coverage (GCC 14 or later), then the complexity limits</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-cov<span class="w"> </span>-DCMAKE_CXX_COMPILER<span class="o">=</span>g++-14<span class="w"> </span>-DSE05X_BUILD_TESTS<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>-DCMAKE_CXX_FLAGS<span class="o">=</span><span class="s2">"--coverage -O0 -fcondition-coverage"</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-cov<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-cov
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>gcovr<span class="w"> </span>--root<span class="w"> </span>.<span class="w"> </span>--filter<span class="w"> </span>inc/<span class="w"> </span>--filter<span class="w"> </span>src/<span class="w"> </span>--merge-lines<span class="w"> </span>--exclude-unreachable-branches<span class="w"> </span>--txt<span class="w"> </span>build-cov
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>lizard<span class="w"> </span>-m<span class="w"> </span>-C<span class="w"> </span><span class="m">15</span><span class="w"> </span>-L<span class="w"> </span><span class="m">60</span><span class="w"> </span>-a<span class="w"> </span><span class="m">6</span><span class="w"> </span>inc<span class="w"> </span>src
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># Sanitizers (Clang)</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-san<span class="w"> </span>-DCMAKE_CXX_COMPILER<span class="o">=</span>clang++<span class="w"> </span>-DSE05X_BUILD_TESTS<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">  </span>-DCMAKE_CXX_FLAGS<span class="o">=</span><span class="s2">"-fsanitize=address,undefined -fno-sanitize-recover=all -O1 -g"</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-san<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-san<span class="w"> </span>--output-on-failure
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Coverage (GCC 14 or later), then the complexity limits</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-cov<span class="w"> </span>-DCMAKE_CXX_COMPILER<span class="o">=</span>g++-14<span class="w"> </span>-DSE05X_BUILD_TESTS<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>-DCMAKE_CXX_FLAGS<span class="o">=</span><span class="s2">"--coverage -O0 -fcondition-coverage"</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-cov<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-cov
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>gcovr<span class="w"> </span>--root<span class="w"> </span>.<span class="w"> </span>--filter<span class="w"> </span>inc/<span class="w"> </span>--filter<span class="w"> </span>src/<span class="w"> </span>--merge-lines<span class="w"> </span>--exclude-unreachable-branches<span class="w"> </span>--txt<span class="w"> </span>build-cov
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>lizard<span class="w"> </span>-m<span class="w"> </span>-C<span class="w"> </span><span class="m">15</span><span class="w"> </span>-L<span class="w"> </span><span class="m">60</span><span class="w"> </span>-a<span class="w"> </span><span class="m">6</span><span class="w"> </span>inc<span class="w"> </span>src
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="c1"># Sanitizers (Clang)</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-san<span class="w"> </span>-DCMAKE_CXX_COMPILER<span class="o">=</span>clang++<span class="w"> </span>-DSE05X_BUILD_TESTS<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">  </span>-DCMAKE_CXX_FLAGS<span class="o">=</span><span class="s2">"-fsanitize=address,undefined -fno-sanitize-recover=all -O1 -g"</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-san<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-san<span class="w"> </span>--output-on-failure
 </span></code></pre></div>
 <p>The fuzz gate runs locally as shown in <a href="#fuzz-tests">Fuzz tests</a>.</p>
-<p>clang-tidy 20 (<a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/_config/.clang-tidy"><code>_config/.clang-tidy</code></a>: bugprone, CERT, clang-analyzer,
+<h3 id="what-the-tests-do-not-reach">What the tests do not reach<a class="headerlink" href="#what-the-tests-do-not-reach" title="Permanent link">&para;</a></h3>
+<p>Measured with GCC 15: 98.3 % of lines, 94.3 % of branches, 94.5 % of MC/DC conditions. These decisions
+have an outcome that no caller and no answer of a chip can produce. They stay in the code as a second line of defence:</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Why the other outcome cannot happen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The applet 3.x and 6.x branches of the facade's policies (<code>KeyPolicyFor</code>, the data and counter policies), and their <code>!policy.ok()</code></td>
+<td><code>admit()</code> and <code>CheckPlan()</code> refuse every chip that is not applet 7.x before a policy is built</td>
+</tr>
+<tr>
+<td>The constant bound of a loop over data whose size an earlier check limits, such as <code>(i &lt; kMaxEntries)</code> next to <code>(i &lt; count)</code></td>
+<td>The data ends first; the constant is there so that every loop has a visible bound</td>
+</tr>
+<tr>
+<td><code>SplitResponse</code> failing, and a status word shorter than two bytes, above the link</td>
+<td>The T=1 link refuses an answer under two bytes</td>
+</tr>
+<tr>
+<td>The AES key schedule failing in <code>ReferenceCrypto</code></td>
+<td><code>ImportKey</code> accepts only keys of 16 or 32 bytes</td>
+</tr>
+<tr>
+<td>In P-256: a nonce whose point is at infinity, <code>r</code> or <code>s</code> equal to zero, the next nonce after it</td>
+<td>About one signature in 2^128</td>
+</tr>
+<tr>
+<td>The SCP03 counter at its last value, inside a session</td>
+<td>The 2^32 commands are far past the chip's limit of 1,000,000; <code>NextCounter</code> itself is tested at the limit</td>
+</tr>
+</tbody>
+</table>
+<p>The other open conditions are not claimed to be unreachable. Most are single fields of a compound check on a malformed
+reply, certificate or key whose other fields are tested, and failures of the bus at one exact step of a recovery.</p>
+<p><code>tests/device_fault_sweeps.cpp</code> is its own program: it fails each frame, command and crypto call of whole jobs in turn,
+and the reference AES then runs so often that one program with every test would overflow gcov's line counters. The test
+harness evaluates each check at run time: GCC folds a <code>constexpr</code> call with constant arguments, and the code it
+computed that way would count as never run.</p>
+<p>clang-tidy 20 (<a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/_config/.clang-tidy"><code>_config/.clang-tidy</code></a>: bugprone, CERT, clang-analyzer,
 cppcoreguidelines, modernize, performance, portability and readability, each disabled check with its reason) and
 cppcheck (strict) run in the <code>C++ lint</code> and <code>Repository checks</code> jobs and fail on any finding.</p>
-<p>The <code>MISRA</code> job (<a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/.github/workflows/ci-misra.yml"><code>ci-misra.yml</code></a>) runs the shared <code>ru-misra</code> workflow of
+<p>The <code>MISRA</code> job (<a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/.github/workflows/ci-misra.yml"><code>ci-misra.yml</code></a>) runs the shared <code>ru-misra</code> workflow of
 ci-tools at level <code>high</code>: it traces a host build and the Cortex-M build (<code>se05x_optimised_build</code>) of every
 translation unit, checks them against MISRA C++:2023 and the handbook's C++20 profile (the CodeQL coding-standards
 and profile packs, plus the validated clang-tidy and cppcheck checks), and reports each finding against the
@@ -1640,12 +1852,12 @@ PyYAML is missing), lints <code>tests/install_consumer/main.cpp</code> with clan
 by its own CMake project, so it is not in the host build's compilation database), and checks the first-push gitlink:
 after <code>git add -A</code>, <code>examples/esp32/scripts</code> must be a gitlink (mode 160000).</p>
 <h2 id="documentation-snippets">Documentation snippets<a class="headerlink" href="#documentation-snippets" title="Permanent link">&para;</a></h2>
-<p>Every C++ block on this site is included from <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/tests/docs/my_port.hpp"><code>tests/docs/</code></a>, which the host build
+<p>Every C++ block on this site is included from <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/tests/docs/my_port.hpp"><code>tests/docs/</code></a>, which the host build
 compiles (target <code>se05x_doc_snippets</code>) with the driver instantiated over the documented port. A change to
 the API that breaks a page breaks the build first. The README's example is a generated copy of the same file;
 <code>kokeb-docs check</code> fails when it drifts.</p>
 <h2 id="ci-workflows">CI workflows<a class="headerlink" href="#ci-workflows" title="Permanent link">&para;</a></h2>
-<p>Everything runs from <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/.github/workflows/ci.yml"><code>ci.yml</code></a>, which calls one workflow file per check and ends in
+<p>Everything runs from <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/.github/workflows/ci.yml"><code>ci.yml</code></a>, which calls one workflow file per check and ends in
 the <code>CI gate</code> job, the single required check (<code>CI gate / gate</code>).</p>
 <table>
 <thead>
@@ -1658,6 +1870,10 @@ the <code>CI gate</code> job, the single required check (<code>CI gate / gate</c
 <tr>
 <td>Host tests</td>
 <td>GCC, then Clang (one job), build and run every test above, then build and run <code>examples/host</code> on its own</td>
+</tr>
+<tr>
+<td>Traceability</td>
+<td>Every requirement and the results of its tests in this run (reports only)</td>
 </tr>
 <tr>
 <td>Host quality</td>
@@ -1752,13 +1968,13 @@ chip without a bench record (<a href="../safety/">Safety rules</a>).</p>
         
         
           
-          <a href="../diagrams/" class="md-footer__link md-footer__link--next" aria-label="Next: Figures">
+          <a href="../verification/" class="md-footer__link md-footer__link--next" aria-label="Next: Verification">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Figures
+                Verification
               </div>
             </div>
             <div class="md-footer__button md-icon">

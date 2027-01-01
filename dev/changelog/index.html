@@ -772,6 +772,8 @@
         
       
         
+      
+        
           
         
       
@@ -963,6 +965,34 @@
     
   
     Testing and CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
   
 
     
@@ -1321,14 +1351,30 @@ affected API.</p>
   APDUs beyond a facade call's admitted cost, counted in <code>Used()</code>; <code>Store</code> sends no clean-up delete after
   <code>ThroughputLimited</code>. Claim C8, S-17 and the cost table say so, and a test pins the bound. Ambiguity A36 (attested
   read of an object above the 500-byte chunk limit), with a bench step.</li>
-<li>Facade refusals on older applets and short reads: the documents say applet 3.x and 6.x (every facade call
+<li>
+<p>Facade refusals on older applets and short reads: the documents say applet 3.x and 6.x (every facade call
   returns <code>Unsupported</code> there after its argument checks; claim C13), with the model profile <code>se051_v6</code>, a test of
   every facade call on both generations and a test that the argument checks run first; <code>Attest</code> and <code>Load</code> are
   tested against a value cut short under a valid signature (model knob <code>read_truncate</code>), and the store-marker check
-  directly, including a signed size above the 256-byte buffer.</li>
+  directly, including a signed size above the 256-byte buffer.</p>
+</li>
+<li>
+<p>Requirements: <code>docs/requirements.yml</code> lists 25 proposed requirements, each traced to host tests; the <code>Traceability</code> job
+  reports them and <code>docs/verification.md</code> is generated from them.</p>
+</li>
+<li>Fuzz targets <code>fuzz_apdu_replies</code> (the decoder of every command), <code>fuzz_card_answers</code> (card manager, personalisation,
+  ECKey, DER signatures) and <code>fuzz_handshakes</code> (SCP03, AESKey and UserID handshakes).</li>
+<li>Tests: a fault at every frame, command and crypto call of whole jobs (<code>se05x_fault_sweeps</code>); forged T=1 blocks with a
+  valid CRC; refused arguments and damaged replies of every command; damaged certificates; an entropy source stuck at
+  one value; the last accepted and first refused value of every printed limit; every row of the wire tables; the policy
+  of every facade key use. <code>docs/testing.md</code> lists what the tests do not reach, and why.</li>
+<li><code>SE05X_TEST_WERROR</code> (default on): warnings as errors in the host tests.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>Mutation testing is a gate: every guard in <code>tools/mutants</code> is killed, or marked equivalent with its reason, and at
+  least 90 % of a fixed sample of the mutants generated from the code. A pull request runs the mutants on the lines it
+  changes. The core set moved from <code>mutants.py</code> to <code>tools/mutants/core.txt</code>, so CI runs it too.</li>
 <li>The ESP32 examples build with espidf-tools v1.1.0, which takes ESP-IDF v5.5.7 (Mbed TLS 3.6.8 security fixes) instead
   of the moving <code>release/v5.5</code>.</li>
 <li>Documentation: a product that uses the PSA crypto port needs MbedTLS 3.6.8 or later (ESP-IDF v5.5.7 or later on the
@@ -1344,6 +1390,14 @@ affected API.</p>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>A failed decode no longer leaves unchecked data with the caller: an AEAD answer whose output did not fit had already
+  copied the tag, and an attested read whose signature did not fit had already copied the object's data.</li>
+<li><code>fuzz_apdu_response</code> decoded nothing: it did not include the codecs, so every decoder was a stub.</li>
+<li>The mutation job counted 45 mutants as broken: 40 stopped at an unused-variable warning, 2 did not compile for
+  another reason and 3 no longer matched the code.</li>
+<li>Two tests, that personalisation writes, module deletion and PUT KEY are never sent, were in no test program: the one
+  built with <code>SE05X_ENABLE_IRREVERSIBLE</code> left their file out.</li>
+<li>The test harness let the compiler evaluate <code>constexpr</code> calls with constant arguments, so they counted as never run.</li>
 <li>A host test read the command count in the same call that sent a command, so its result depended on the order
   in which the compiler evaluated arguments.</li>
 <li>Test code no longer passes a null pointer with a length of zero to <code>memcpy</code> or <code>memcmp</code> (<code>tests/model/bytes.hpp</code>).</li>

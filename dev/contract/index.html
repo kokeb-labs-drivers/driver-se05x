@@ -911,6 +911,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#details-of-the-promises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Details of the promises
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#depends-on" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1220,6 +1231,8 @@
         
       
         
+      
+        
           
         
       
@@ -1304,6 +1317,17 @@
     <span class="md-ellipsis">
       
         Promises
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#details-of-the-promises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Details of the promises
       
     </span>
   </a>
@@ -1441,6 +1465,84 @@ this page states only what is specific to it. A change to anything here is a bre
 <strong>Breaking</strong> in the <a href="../changelog/">changelog</a>. The public headers in <code>inc/</code> are frozen: a change to a signature updates
 the compile-only contract test (<code>tests/test_contract.cpp</code>) in the same change.</p>
 <h2 id="promises">Promises<a class="headerlink" href="#promises" title="Permanent link">&para;</a></h2>
+<p>Each promise is a requirement with the tests that verify it: <a href="../verification/">Verification</a>. Each security claim of
+the guides has its condition and its limit on <a href="../claims/">Claims and their limits</a>.</p>
+<!-- requirements: promises -->
+
+<p><strong>Start and recovery</strong></p>
+<ul>
+<li>Before <code>Open()</code> succeeds and after <code>Close()</code>, every call that needs the chip returns <code>NotInitialized</code> and sends
+  nothing. (<a href="../verification/#req-se05x-001">REQ-SE05X-001</a>)</li>
+<li><code>Open()</code> refuses an invalid configuration before any bus access, and leaves the device closed when the chip is
+  absent, has no IoT applet, or reports an applet and a card identification that do not belong together.
+  (<a href="../verification/#req-se05x-002">REQ-SE05X-002</a>)</li>
+<li>Every wait and every retry ends: at the command's timeout, at <code>frame_retries</code>, or at <code>wtx_limit</code>, whatever the
+  chip sends. (<a href="../verification/#req-se05x-003">REQ-SE05X-003</a>)</li>
+<li>Status word 0x66A6 (throughput limit) resets the chip once and returns <code>ThroughputLimited</code>. The command is not
+  sent again. (<a href="../verification/#req-se05x-004">REQ-SE05X-004</a>)</li>
+</ul>
+<p><strong>Commands and answers</strong></p>
+<ul>
+<li>A command the chip, its applet version, its lock state or its enabled features do not allow is refused before
+  anything is sent. (<a href="../verification/#req-se05x-005">REQ-SE05X-005</a>)</li>
+<li>Each command has the bytes the applet specification and NXP's own middleware give for the same arguments.
+  (<a href="../verification/#req-se05x-006">REQ-SE05X-006</a>)</li>
+<li>A T=1 block that is damaged, cut short, from another address or out of sequence is never used as an answer.
+  (<a href="../verification/#req-se05x-007">REQ-SE05X-007</a>)</li>
+<li>An answer with a missing, extra or wrongly sized field is an error, and no byte is read or written outside the
+  answer and the caller's buffer. (<a href="../verification/#req-se05x-008">REQ-SE05X-008</a>)</li>
+</ul>
+<p><strong>Secure channels</strong></p>
+<ul>
+<li>Once platform SCP03 has been open, no applet command is sent in the clear until <code>Close()</code>. A lost channel needs
+  <code>Recover()</code> or <code>Open()</code>. (<a href="../verification/#req-se05x-009">REQ-SE05X-009</a>)</li>
+<li>On a channel with R-MAC, an answer that is not the chip's own answer to that command is refused with
+  <code>SecureChannelError</code>, and the channel closes. The one exception is the plain 9000 that ends a session on
+  <code>DeleteAll</code>, accepted once. (<a href="../verification/#req-se05x-010">REQ-SE05X-010</a>)</li>
+<li>An SCP03, AESKey or ECKey handshake with a wrong key, cryptogram or receipt leaves no session open and no session
+  key in the crypto port. (<a href="../verification/#req-se05x-011">REQ-SE05X-011</a>)</li>
+<li><code>BeginEcKeySession()</code> opens only with the chip's ECKA public key that an attested read has verified since
+  <code>Open()</code>. (<a href="../verification/#req-se05x-012">REQ-SE05X-012</a>)</li>
+<li>A UserID credential without an attempt limit is refused before anything is sent, and the host stops trying a
+  credential after its own limit of failures in a row. (<a href="../verification/#req-se05x-013">REQ-SE05X-013</a>)</li>
+</ul>
+<p><strong>Keys, attestation and storage</strong></p>
+<ul>
+<li>The facade uses keys and counters only when the chip's answers are authenticated, and moves data the caller marks
+  secret only when the traffic is also encrypted both ways. Otherwise it returns <code>PolicyDenied</code> and sends nothing.
+  <code>Attest()</code> is the exception: it checks the chip's own signature. (<a href="../verification/#req-se05x-014">REQ-SE05X-014</a>)</li>
+<li>An attested read is accepted only when the signature, the host's nonce or the echoed command, the chip's identity
+  and a later timestamp all match. (<a href="../verification/#req-se05x-015">REQ-SE05X-015</a>)</li>
+<li>A counter made by <code>CreateCounter()</code> cannot be lowered, deleted or created again with a lower value, except by a
+  factory reset. (<a href="../verification/#req-se05x-016">REQ-SE05X-016</a>)</li>
+<li>The facade adopts an existing object only when its class, origin, lifetime and policy are exactly what the facade
+  would have created. (<a href="../verification/#req-se05x-017">REQ-SE05X-017</a>)</li>
+<li>Data whose store was cut short is never returned as a value. (<a href="../verification/#req-se05x-018">REQ-SE05X-018</a>)</li>
+<li>A peer key or trust anchor that is not a point on P-256 is refused before anything is sent.
+  (<a href="../verification/#req-se05x-019">REQ-SE05X-019</a>)</li>
+<li>On a chip with a throughput limit, a facade call starts only when its worst-case number of APDUs still fits;
+  otherwise it returns <code>ThroughputLimited</code> and sends nothing. (<a href="../verification/#req-se05x-020">REQ-SE05X-020</a>)</li>
+<li>A policy that makes a private key readable, contradicts itself, or uses a rule the applet or object class does not
+  have is refused on the host. (<a href="../verification/#req-se05x-021">REQ-SE05X-021</a>)</li>
+</ul>
+<p><strong>What cannot be undone</strong></p>
+<ul>
+<li>An irreversible command is sent only in a build with <code>SE05X_ENABLE_IRREVERSIBLE</code>, with the confirmation of that
+  operation and in a session of the role it needs. (<a href="../verification/#req-se05x-022">REQ-SE05X-022</a>)</li>
+<li>Key and secret buffers of the driver are overwritten when they are released, and no log line holds their content.
+  (<a href="../verification/#req-se05x-023">REQ-SE05X-023</a>)</li>
+</ul>
+<p><strong>Certificates</strong></p>
+<ul>
+<li><code>VerifyChain()</code> accepts a chain only when every signature, name, validity period, CA flag, path length and key
+  usage holds up to one of the caller's trust anchors, and every certificate is DER without an unknown critical
+  extension. (<a href="../verification/#req-se05x-024">REQ-SE05X-024</a>)</li>
+<li><code>pki::StoreCertificate()</code> never overwrites an object, refuses a policy that lets anyone else change it, and
+  succeeds only when the certificate reads back the same. (<a href="../verification/#req-se05x-025">REQ-SE05X-025</a>)</li>
+</ul>
+<!-- /requirements -->
+
+<h2 id="details-of-the-promises">Details of the promises<a class="headerlink" href="#details-of-the-promises" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>Device::Open()</code> is the only way to start the driver. It waits for the chip, reads the ATR or CIP, resynchronises
   the T=1 link, selects the applet, reads the version and fills <code>Capabilities</code>. On any failure the device stays

@@ -1389,6 +1389,8 @@
         
       
         
+      
+        
           
         
       
@@ -1549,7 +1551,7 @@
 
 
 <h1 id="porting-to-esp-idf">Porting to ESP-IDF<a class="headerlink" href="#porting-to-esp-idf" title="Permanent link">&para;</a></h1>
-<p>The ESP-IDF ports in <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/examples/esp32/main/esp32_se05x_port.hpp"><code>examples/esp32/main/esp32_se05x_port.hpp</code></a> use the
+<p>The ESP-IDF ports in <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/examples/esp32/main/esp32_se05x_port.hpp"><code>examples/esp32/main/esp32_se05x_port.hpp</code></a> use the
 <code>i2c_master</code> driver for the bus, <code>esp_timer</code> for the clock and a GPIO for the reset port. This page says what each
 port must do for the SE05x and why. For another platform read <a href="../porting/">Porting</a> first.</p>
 <!-- generated: datasheet-refs -->
@@ -1650,7 +1652,7 @@ switched. On the vendor development kit ENA and the reset line reach the Arduino
 (AN13539 p. 15).</p>
 <h2 id="crypto-port">Crypto port<a class="headerlink" href="#crypto-port" title="Permanent link">&para;</a></h2>
 <p>Bind the crypto port to mbedTLS or PSA on the target, never to the driver's <code>ReferenceCrypto</code> in a product: the
-optional <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/754cf861bce78b399c9e9f478beca11da1cbbf5f/examples/psa/se05x_psa_crypto.hpp"><code>examples/psa/se05x_psa_crypto.hpp</code></a> does it over PSA Crypto, which
+optional <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/1389de0c7573ff45a0fee3d0274e23e29bc473ef/examples/psa/se05x_psa_crypto.hpp"><code>examples/psa/se05x_psa_crypto.hpp</code></a> does it over PSA Crypto, which
 the ESP-IDF mbedtls component provides (<code>se05x_hrot_example</code> uses it; add <code>mbedtls</code> to the component's <code>REQUIRES</code>).
 Use a release with MbedTLS 3.6.8 or later: on the v5.5 line that is ESP-IDF v5.5.7 or later.
 Keep the platform SCP03 keys in NVS encryption or a key store and give the driver only <code>KeyRef</code> handles. Never
