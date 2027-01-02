@@ -1083,7 +1083,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-rc3---2027-01-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.1.0-rc.3] - 2027-01-01
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.0-rc.3] - 2027-01-01">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1110,6 +1121,56 @@
         
           <li class="md-nav__item">
   <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-rc2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.1.0-rc.2]
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.0-rc.2]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -1203,7 +1264,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-rc3---2027-01-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.1.0-rc.3] - 2027-01-01
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.0-rc.3] - 2027-01-01">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1230,6 +1302,56 @@
         
           <li class="md-nav__item">
   <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-rc2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.1.0-rc.2]
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.0-rc.2]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -1273,7 +1395,49 @@
 <p>What changed in each release of the driver. Entries under <strong>Breaking</strong> need source changes in code that used the
 affected API.</p>
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="010-rc3---2027-01-01">[0.1.0-rc.3] - 2027-01-01<a class="headerlink" href="#010-rc3---2027-01-01" title="Permanent link">&para;</a></h2>
+<p>Release candidate. Hardware level H0: tested against a model of the chip written from the datasheet; <strong>not
+hardware-verified</strong>. Nothing new was verified on hardware since v0.1.0-rc.2: it has not been run on a chip. The
+requirements in <code>docs/requirements.yml</code> are proposed, not approved.</p>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Requirements: <code>docs/requirements.yml</code> lists 25 proposed requirements, each traced to host tests; the <code>Traceability</code> job
+  reports them and <code>docs/verification.md</code> is generated from them.</li>
+<li>Fuzz targets <code>fuzz_apdu_replies</code> (the decoder of every command), <code>fuzz_card_answers</code> (card manager, personalisation,
+  ECKey, DER signatures) and <code>fuzz_handshakes</code> (SCP03, AESKey and UserID handshakes).</li>
+<li>Tests: a fault at every frame, command and crypto call of whole jobs (<code>se05x_fault_sweeps</code>); forged T=1 blocks with a
+  valid CRC; refused arguments and damaged replies of every command; damaged certificates; an entropy source stuck at
+  one value; the last accepted and first refused value of every printed limit; every row of the wire tables; the policy
+  of every facade key use. <code>docs/testing.md</code> lists what the tests do not reach, and why.</li>
+<li><code>SE05X_TEST_WERROR</code> (default on): warnings as errors in the host tests.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Mutation testing is a gate: every guard in <code>tools/mutants</code> is killed, or marked equivalent with its reason, and at
+  least 90 % of a fixed sample of the mutants generated from the code. A pull request runs the mutants on the lines it
+  changes. The core set moved from <code>mutants.py</code> to <code>tools/mutants/core.txt</code>, so CI runs it too.</li>
+<li>The ESP32 examples build with espidf-tools v1.1.0, which takes ESP-IDF v5.5.7 (Mbed TLS 3.6.8 security fixes) instead
+  of the moving <code>release/v5.5</code>.</li>
+<li>Documentation: a product that uses the PSA crypto port needs MbedTLS 3.6.8 or later (ESP-IDF v5.5.7 or later on the
+  v5.5 line); earlier 3.6 releases have security advisories that 3.6.8 fixes.</li>
+<li><strong>plan-driver skill: the driver stands on its own.</strong> The plan no longer surveys kb-core or proposes
+  concepts to it; section 5 lists what the driver asks of its own port and board instead.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A failed decode no longer leaves unchecked data with the caller: an AEAD answer whose output did not fit had already
+  copied the tag, and an attested read whose signature did not fit had already copied the object's data.</li>
+<li><code>fuzz_apdu_response</code> decoded nothing: it did not include the codecs, so every decoder was a stub.</li>
+<li>The mutation job counted 45 mutants as broken: 40 stopped at an unused-variable warning, 2 did not compile for
+  another reason and 3 no longer matched the code.</li>
+<li>Two tests, that personalisation writes, module deletion and PUT KEY are never sent, were in no test program: the one
+  built with <code>SE05X_ENABLE_IRREVERSIBLE</code> left their file out.</li>
+<li>The test harness let the compiler evaluate <code>constexpr</code> calls with constant arguments, so they counted as never run.</li>
+</ul>
+<h2 id="010-rc2">[0.1.0-rc.2]<a class="headerlink" href="#010-rc2" title="Permanent link">&para;</a></h2>
+<p>Tagged without a changelog section of its own; these entries, written down when v0.1.0-rc.3 was prepared, are those
+that the changelog of v0.1.0-rc.2 already listed, including what v0.1.0-rc.1 contained.</p>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The public headers (types, error model, ports, T=1 link, APDU and TLV, SCP03, ECKey, GP,
   capability gate, objects and generation-typed policies, attestation, perso, 105 device commands, the HRoT facade,
@@ -1302,20 +1466,16 @@ affected API.</p>
   platform SCP03 (<code>se05x_device_stage.hpp</code>) and never falls back to the plain link once platform SCP03 was open.</li>
 <li><code>Device::SetPlatformKeys()</code>, <code>Device::ReadEckaPublicKey()</code>, <code>AuthRole::Restrict</code>, <code>TlsPrfArgs::role</code> (the TLS
   server role of <code>TLSPerformPRF</code>), <code>kMaxPlainCommandApdu</code>.</li>
-<li>
-<p>The independent chip model <code>tests/model/chip_model.hpp</code> (profiles SE050, SE050E, SE051, SE052F) and the bench
+<li>The independent chip model <code>tests/model/chip_model.hpp</code> (profiles SE050, SE050E, SE051, SE052F) and the bench
   <code>tests/model/chip_bench.hpp</code>; device tests, the flag-on executable <code>se05x_device_irreversible_on</code>, the sequence
-  fuzzer <code>fuzz_device_sequence</code> and the mutation catalogue <code>tools/mutants/device.txt</code>.</p>
-</li>
-<li>
-<p>The root-of-trust facade <code>hrot::Device&lt;P&gt;</code>: typed slots per kind, keys typed by use, <code>Provision&lt;U&gt;()</code>, <code>Find&lt;U&gt;()</code>,
+  fuzzer <code>fuzz_device_sequence</code> and the mutation catalogue <code>tools/mutants/device.txt</code>.</li>
+<li>The root-of-trust facade <code>hrot::Device&lt;P&gt;</code>: typed slots per kind, keys typed by use, <code>Provision&lt;U&gt;()</code>, <code>Find&lt;U&gt;()</code>,
   <code>GetPublicKey()</code>, <code>Sign()</code>, <code>TlsSign()</code>, <code>VerifySignature()</code> (fails closed), <code>Agree()</code>, <code>ImportPublicKey()</code>,
   <code>Attest()</code> returning <code>Verified&lt;AttestedValue&gt;</code>, stored data and certificates, monotonic counters with
   <code>CheckFloor()</code> and <code>RaiseCounterTo()</code>, <code>Random()</code>, the APDU budget (S-17) with <code>SetWindowCount()</code>; every key,
   counter and secret-data call needs secure messaging. Compile-fail tests for each foot-gun (wrong slot kind, wrong
   key use, a forged key or verified value, an out-of-range slot, a generated verification key, a confirmation of
-  another operation).</p>
-</li>
+  another operation).</li>
 <li><code>irreversible::Operations&lt;P&gt;</code>: plans and <code>Apply()</code> for the persistent lock, the platform SCP03 requirement, the
   applet features, <code>DeleteAll</code>, the object-creation restriction, an immutable object and a finite authentication
   object; the four operations this version cannot do are refused at the plan.</li>
@@ -1351,36 +1511,14 @@ affected API.</p>
   APDUs beyond a facade call's admitted cost, counted in <code>Used()</code>; <code>Store</code> sends no clean-up delete after
   <code>ThroughputLimited</code>. Claim C8, S-17 and the cost table say so, and a test pins the bound. Ambiguity A36 (attested
   read of an object above the 500-byte chunk limit), with a bench step.</li>
-<li>
-<p>Facade refusals on older applets and short reads: the documents say applet 3.x and 6.x (every facade call
+<li>Facade refusals on older applets and short reads: the documents say applet 3.x and 6.x (every facade call
   returns <code>Unsupported</code> there after its argument checks; claim C13), with the model profile <code>se051_v6</code>, a test of
   every facade call on both generations and a test that the argument checks run first; <code>Attest</code> and <code>Load</code> are
   tested against a value cut short under a valid signature (model knob <code>read_truncate</code>), and the store-marker check
-  directly, including a signed size above the 256-byte buffer.</p>
-</li>
-<li>
-<p>Requirements: <code>docs/requirements.yml</code> lists 25 proposed requirements, each traced to host tests; the <code>Traceability</code> job
-  reports them and <code>docs/verification.md</code> is generated from them.</p>
-</li>
-<li>Fuzz targets <code>fuzz_apdu_replies</code> (the decoder of every command), <code>fuzz_card_answers</code> (card manager, personalisation,
-  ECKey, DER signatures) and <code>fuzz_handshakes</code> (SCP03, AESKey and UserID handshakes).</li>
-<li>Tests: a fault at every frame, command and crypto call of whole jobs (<code>se05x_fault_sweeps</code>); forged T=1 blocks with a
-  valid CRC; refused arguments and damaged replies of every command; damaged certificates; an entropy source stuck at
-  one value; the last accepted and first refused value of every printed limit; every row of the wire tables; the policy
-  of every facade key use. <code>docs/testing.md</code> lists what the tests do not reach, and why.</li>
-<li><code>SE05X_TEST_WERROR</code> (default on): warnings as errors in the host tests.</li>
+  directly, including a signed size above the 256-byte buffer.</li>
 </ul>
-<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Mutation testing is a gate: every guard in <code>tools/mutants</code> is killed, or marked equivalent with its reason, and at
-  least 90 % of a fixed sample of the mutants generated from the code. A pull request runs the mutants on the lines it
-  changes. The core set moved from <code>mutants.py</code> to <code>tools/mutants/core.txt</code>, so CI runs it too.</li>
-<li>The ESP32 examples build with espidf-tools v1.1.0, which takes ESP-IDF v5.5.7 (Mbed TLS 3.6.8 security fixes) instead
-  of the moving <code>release/v5.5</code>.</li>
-<li>Documentation: a product that uses the PSA crypto port needs MbedTLS 3.6.8 or later (ESP-IDF v5.5.7 or later on the
-  v5.5 line); earlier 3.6 releases have security advisories that 3.6.8 fixes.</li>
-<li><strong>plan-driver skill: the driver stands on its own.</strong> The plan no longer surveys kb-core or proposes
-  concepts to it; section 5 lists what the driver asks of its own port and board instead.</li>
 <li>Each command codec is a struct in <code>se05x::codecs</code>, selected by an overload <code>codecs::CodecFor(CommandTag&lt;C&gt;)</code>;
   <code>Codec&lt;C&gt;</code> keeps its interface, and its only specialisation is in <code>se05x_codec.hpp</code> (MISRA C++:2023 Rule 6.2.3).
   A two- or three-argument <code>Decode</code> that does not fill its reply takes it by <code>const</code> reference.</li>
@@ -1388,16 +1526,8 @@ affected API.</p>
 <li>The facade's key and slot parameters name <code>Key&lt;U&gt;</code> and <code>SlotOf&lt;K&gt;</code>; the aliases (<code>SignKey</code>, <code>DataSlot</code>, ...)
   stay for callers.</li>
 </ul>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
-<li>A failed decode no longer leaves unchecked data with the caller: an AEAD answer whose output did not fit had already
-  copied the tag, and an attested read whose signature did not fit had already copied the object's data.</li>
-<li><code>fuzz_apdu_response</code> decoded nothing: it did not include the codecs, so every decoder was a stub.</li>
-<li>The mutation job counted 45 mutants as broken: 40 stopped at an unused-variable warning, 2 did not compile for
-  another reason and 3 no longer matched the code.</li>
-<li>Two tests, that personalisation writes, module deletion and PUT KEY are never sent, were in no test program: the one
-  built with <code>SE05X_ENABLE_IRREVERSIBLE</code> left their file out.</li>
-<li>The test harness let the compiler evaluate <code>constexpr</code> calls with constant arguments, so they counted as never run.</li>
 <li>A host test read the command count in the same call that sent a command, so its result depended on the order
   in which the compiler evaluated arguments.</li>
 <li>Test code no longer passes a null pointer with a length of zero to <code>memcpy</code> or <code>memcmp</code> (<code>tests/model/bytes.hpp</code>).</li>
