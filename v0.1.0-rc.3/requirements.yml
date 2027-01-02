@@ -1,0 +1,295 @@
+---
+# What this driver promises, one testable statement per entry. Written by hand; everything else is generated from it:
+# docs/verification.md and the promises of docs/contract.md (ci-tools tools/traceability, docs/testing.md).
+#
+# - Tests carry the ids: // Verifies: REQ-SE05X-010 above a TEST_CASE; safety requirements also need
+#   // Implements: REQ-SE05X-010 in inc/ or src/.
+# - When the meaning of an entry changes, raise its version. Every tag must then name it (REQ-SE05X-010@2), so each
+#   test is looked at again. An id is never reused: a dropped entry stays, with status superseded.
+# - status: only the owner sets approved, together with approval.by and approval.date.
+# - safety: true when a failure can expose a secret, accept data nobody vouched for, or change the chip for good.
+#
+# Specifications: NXP AN12543 (IoT applet 7.x), AN12413 (applet 3.x), UM11225 (T=1 over I2C); GlobalPlatform
+# GPC_SPE_014 (SCP03) and GPC_SPE_172 (APDU transport over I2C). Rules S-nn: docs/safety.md.
+schema: kokeb.requirements/1
+component: SE05X
+approval:
+  by: null
+  date: null
+
+requirements:
+  # --- Start and recovery ---
+  - id: REQ-SE05X-001
+    version: 1
+    topic: Start and recovery
+    text: >-
+      Before `Open()` succeeds and after `Close()`, every call that needs the chip returns `NotInitialized` and sends
+      nothing.
+    source: Design decision (Kokeb Labs driver standard)
+    safety: false
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-002
+    version: 1
+    topic: Start and recovery
+    text: >-
+      `Open()` refuses an invalid configuration before any bus access, and leaves the device closed when the chip is
+      absent, has no IoT applet, or reports an applet and a card identification that do not belong together.
+    source: "AN12436 Table 2 and AN12973 Table 4 (OEF ids); AN12543 4.20.1; design decision"
+    safety: true
+    failure: Keys are used in a chip that is not the one the driver was written for.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-003
+    version: 1
+    topic: Start and recovery
+    text: >-
+      Every wait and every retry ends: at the command's timeout, at `frame_retries`, or at `wtx_limit`, whatever the
+      chip sends.
+    source: "UM11225 (WTX, BWT); design decision (limits)"
+    safety: false
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-004
+    version: 1
+    topic: Start and recovery
+    text: >-
+      Status word 0x66A6 (throughput limit) resets the chip once and returns `ThroughputLimited`. The command is not
+      sent again.
+    source: "AN13030 2.12, p. 10 (SW 66A6); S-17"
+    safety: true
+    failure: A command that may already have run is run twice, or the chip is driven deeper into its limit.
+    verify: [test]
+    status: proposed
+
+  # --- Commands and answers ---
+  - id: REQ-SE05X-005
+    version: 1
+    topic: Commands and answers
+    text: >-
+      A command the chip, its applet version, its lock state or its enabled features do not allow is refused before
+      anything is sent.
+    source: "AN12543 and AN12413 (commands and AppletConfig); AN12436 Table 2; AN12543 3.13.2"
+    safety: false
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-006
+    version: 1
+    topic: Commands and answers
+    text: Each command has the bytes the applet specification and NXP's own middleware give for the same arguments.
+    source: "AN12543 chapter 4; AN12413 chapter 4; recorded middleware output (tests/vectors)"
+    safety: false
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-007
+    version: 1
+    topic: Commands and answers
+    text: >-
+      A T=1 block that is damaged, cut short, from another address or out of sequence is never used as an answer.
+    source: "UM11225; GPC_SPE_172"
+    safety: true
+    failure: A corrupted answer is used as a key, a counter or a result.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-008
+    version: 1
+    topic: Commands and answers
+    text: >-
+      An answer with a missing, extra or wrongly sized field is an error, and no byte is read or written outside the
+      answer and the caller's buffer.
+    source: "AN12543 chapter 4 (response tables); design decision"
+    safety: true
+    failure: A malformed answer is used as a value, or overwrites memory.
+    verify: [test]
+    status: proposed
+
+  # --- Secure channels ---
+  - id: REQ-SE05X-009
+    version: 1
+    topic: Secure channels
+    text: >-
+      Once platform SCP03 has been open, no applet command is sent in the clear until `Close()`. A lost channel needs
+      `Recover()` or `Open()`.
+    source: "AN12543 3.5 (platform SCP03); S-11 to S-13"
+    safety: true
+    failure: Secrets or unprotected commands go over the bus after a fault or an attack.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-010
+    version: 1
+    topic: Secure channels
+    text: >-
+      On a channel with R-MAC, an answer that is not the chip's own answer to that command is refused with
+      `SecureChannelError`, and the channel closes. The one exception is the plain 9000 that ends a session on
+      `DeleteAll`, accepted once.
+    source: "GPC_SPE_014 (R-MAC)"
+    safety: true
+    failure: An answer forged on the bus is taken as the chip's.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-011
+    version: 1
+    topic: Secure channels
+    text: >-
+      An SCP03, AESKey or ECKey handshake with a wrong key, cryptogram or receipt leaves no session open and no session
+      key in the crypto port.
+    source: "GPC_SPE_014; AN12543 3.6.3.2 and 3.6.3.3, pp. 33-34"
+    safety: true
+    failure: The driver talks to an impostor chip, or keeps keys of a failed session.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-012
+    version: 1
+    topic: Secure channels
+    text: >-
+      `BeginEcKeySession()` opens only with the chip's ECKA public key that an attested read has verified since `Open()`.
+    source: "AN12543 3.6.3.3, pp. 33-34; design decision"
+    safety: true
+    failure: The session is opened with an attacker's key.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-013
+    version: 1
+    topic: Secure channels
+    text: >-
+      A UserID credential without an attempt limit is refused before anything is sent, and the host stops trying a
+      credential after its own limit of failures in a row.
+    source: "AN12543 4.7.1.5, Table 120; S-14"
+    safety: true
+    failure: A secret can be guessed without limit, or the host locks the credential.
+    verify: [test]
+    status: proposed
+
+  # --- Keys, attestation and storage ---
+  - id: REQ-SE05X-014
+    version: 1
+    topic: Keys, attestation and storage
+    text: >-
+      The facade uses keys and counters only when the chip's answers are authenticated, and moves data the caller marks
+      secret only when the traffic is also encrypted both ways. Otherwise it returns `PolicyDenied` and sends nothing.
+      `Attest()` is the exception: it checks the chip's own signature.
+    source: S-14
+    safety: true
+    failure: A forged answer is trusted, or a secret is readable on the bus.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-015
+    version: 1
+    topic: Keys, attestation and storage
+    text: >-
+      An attested read is accepted only when the signature, the host's nonce or the echoed command, the chip's identity
+      and a later timestamp all match.
+    source: "AN12543 3.2.7.2, p. 19, and 3.9, p. 42; S-09"
+    safety: true
+    failure: A forged, replayed or foreign attestation is accepted.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-016
+    version: 1
+    topic: Keys, attestation and storage
+    text: >-
+      A counter made by `CreateCounter()` cannot be lowered, deleted or created again with a lower value, except by a
+      factory reset.
+    source: "AN12543 4.7.1.6 and 3.2.1.7, p. 7; design decision"
+    safety: true
+    failure: An old, vulnerable image passes the anti-rollback check.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-017
+    version: 1
+    topic: Keys, attestation and storage
+    text: >-
+      The facade adopts an existing object only when its class, origin, lifetime and policy are exactly what the facade
+      would have created.
+    source: "AN12543 3.2.4, Tables 3 and 4; design decision"
+    safety: true
+    failure: A key planted or exported by someone else is used as the device's own.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-018
+    version: 1
+    topic: Keys, attestation and storage
+    text: Data whose store was cut short is never returned as a value.
+    source: Design decision
+    safety: true
+    failure: Half a certificate or secret is used as a whole one.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-019
+    version: 1
+    topic: Keys, attestation and storage
+    text: A peer key or trust anchor that is not a point on P-256 is refused before anything is sent.
+    source: SEC 1 (public key validation)
+    safety: true
+    failure: An invalid point leaks the private key or breaks the shared secret.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-020
+    version: 1
+    topic: Keys, attestation and storage
+    text: >-
+      On a chip with a throughput limit, a facade call starts only when its worst-case number of APDUs still fits;
+      otherwise it returns `ThroughputLimited` and sends nothing.
+    source: "AN13904, p. 28 (one million APDUs in 34 days); S-17"
+    safety: true
+    failure: The chip blocks in the middle of an operation, for the rest of its window.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-021
+    version: 1
+    topic: Keys, attestation and storage
+    text: >-
+      A policy that makes a private key readable, contradicts itself, or uses a rule the applet or object class does not
+      have is refused on the host.
+    source: "AN12543 3.7 and Tables 15, 63; AN12413 Tables 11, 50; S-03"
+    safety: true
+    failure: A key is stored with fewer protections than the caller asked for.
+    verify: [test]
+    status: proposed
+
+  # --- What cannot be undone ---
+  - id: REQ-SE05X-022
+    version: 1
+    topic: What cannot be undone
+    text: >-
+      An irreversible command is sent only in a build with `SE05X_ENABLE_IRREVERSIBLE`, with the confirmation of that
+      operation and in a session of the role it needs.
+    source: S-10
+    safety: true
+    failure: The chip is locked, restricted or wiped by mistake.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-023
+    version: 1
+    topic: What cannot be undone
+    text: Key and secret buffers of the driver are overwritten when they are released, and no log line holds their content.
+    source: S-01 to S-08
+    safety: true
+    failure: A key can be read from memory or from a log.
+    verify: [test]
+    status: proposed
+
+  # --- Certificates (optional PKI layer) ---
+  - id: REQ-SE05X-024
+    version: 1
+    topic: Certificates
+    text: >-
+      `VerifyChain()` accepts a chain only when every signature, name, validity period, CA flag, path length and key
+      usage holds up to one of the caller's trust anchors, and every certificate is DER without an unknown critical
+      extension.
+    source: "RFC 5280 (path validation, critical extensions); X.690 (DER)"
+    safety: true
+    failure: A forged, expired or misused certificate is trusted.
+    verify: [test]
+    status: proposed
+  - id: REQ-SE05X-025
+    version: 1
+    topic: Certificates
+    text: >-
+      `pki::StoreCertificate()` never overwrites an object, refuses a policy that lets anyone else change it, and
+      succeeds only when the certificate reads back the same.
+    source: Design decision
+    safety: true
+    failure: The device's certificate is replaced, or is stored damaged.
+    verify: [test]
+    status: proposed

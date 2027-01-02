@@ -1,0 +1,2795 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++20 driver and hardware root-of-trust facade for the NXP EdgeLock SE050, SE051 and SE052 secure elements over I2C (T=1, GlobalPlatform SCP03, IoT applet), with the transport, crypto and timing behind ports.">
+      
+      
+      
+        <link rel="canonical" href="https://kokeb-labs-drivers.github.io/driver-se05x/latest/verification/">
+      
+      
+        <link rel="prev" href="../testing/">
+      
+      
+        <link rel="next" href="../diagrams/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/kokeb/favicon-2.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Verification - SE05X Driver</title>
+      
+    
+    
+  
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M0%208a8%208%200%201%201%2016%200A8%208%200%200%201%200%208m8-6.5a6.5%206.5%200%201%200%200%2013%206.5%206.5%200%200%200%200-13M6.5%207.75A.75.75%200%200%201%207.25%207h1a.75.75%200%200%201%20.75.75v2.75h.25a.75.75%200%200%201%200%201.5h-2a.75.75%200%200%201%200-1.5h.25v-2h-.25a.75.75%200%200%201-.75-.75M8%206a1%201%200%201%201%200-2%201%201%200%200%201%200%202%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%201.5c-2.363%200-4%201.69-4%203.75%200%20.984.424%201.625.984%202.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621%201.49a.75.75%200%200%201-1.484.211c-.04-.282-.163-.547-.37-.847a9%209%200%200%200-.542-.68q-.126-.149-.268-.32C3.201%207.75%202.5%206.766%202.5%205.25%202.5%202.31%204.863%200%208%200s5.5%202.31%205.5%205.25c0%201.516-.701%202.5-1.328%203.259q-.142.172-.268.319c-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751%200%200%201-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848q.113-.133.213-.253c.561-.679.985-1.32.985-2.304%200-2.06-1.637-3.75-4-3.75M5.75%2012h4.5a.75.75%200%200%201%200%201.5h-4.5a.75.75%200%200%201%200-1.5M6%2015.25a.75.75%200%200%201%20.75-.75h2.5a.75.75%200%200%201%200%201.5h-2.5a.75.75%200%200%201-.75-.75%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M6.457%201.047c.659-1.234%202.427-1.234%203.086%200l6.082%2011.378A1.75%201.75%200%200%201%2014.082%2015H1.918a1.75%201.75%200%200%201-1.543-2.575Zm1.763.707a.25.25%200%200%200-.44%200L1.698%2013.132a.25.25%200%200%200%20.22.368h12.164a.25.25%200%200%200%20.22-.368Zm.53%203.996v2.5a.75.75%200%200%201-1.5%200v-2.5a.75.75%200%200%201%201.5%200M9%2011a1%201%200%201%201-2%200%201%201%200%200%201%202%200%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M9.504.43a1.516%201.516%200%200%201%202.437%201.713L10.415%205.5h2.123c1.57%200%202.346%201.909%201.22%203.004l-7.34%207.142a1.25%201.25%200%200%201-.871.354h-.302a1.25%201.25%200%200%201-1.157-1.723L5.633%2010.5H3.462c-1.57%200-2.346-1.909-1.22-3.004zm1.047%201.074L3.286%208.571A.25.25%200%200%200%203.462%209H6.75a.75.75%200%200%201%20.694%201.034l-1.713%204.188%206.982-6.793A.25.25%200%200%200%2012.538%207H9.25a.75.75%200%200%201-.683-1.06l2.008-4.418.003-.006-.004-.009-.006-.006-.008-.001q-.005%200-.009.004%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5%205.782V2.5h-.25a.75.75%200%200%201%200-1.5h6.5a.75.75%200%200%201%200%201.5H11v3.282l3.666%205.76C15.619%2013.04%2014.543%2015%2012.767%2015H3.233c-1.776%200-2.852-1.96-1.899-3.458Zm-2.4%206.565a.75.75%200%200%200%20.633%201.153h9.534a.75.75%200%200%200%20.633-1.153L12.225%2010.5h-8.45ZM9.5%202.5h-3V6c0%20.143-.04.283-.117.403L4.73%209h6.54L9.617%206.403A.75.75%200%200%201%209.5%206Z%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M1.75%202.5h10.5a.75.75%200%200%201%200%201.5H1.75a.75.75%200%200%201%200-1.5m4%205h8.5a.75.75%200%200%201%200%201.5h-8.5a.75.75%200%200%201%200-1.5m0%205h8.5a.75.75%200%200%201%200%201.5h-8.5a.75.75%200%200%201%200-1.5M2.5%207.75v6a.75.75%200%200%201-1.5%200v-6a.75.75%200%200%201%201.5%200%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+  <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
+  <link rel="stylesheet" href="../assets/kokeb/brand-2.css">
+
+    
+      
+    
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/kb-sans-400.woff2">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="../assets/kokeb/fonts-2.css">
+  <noscript><link rel="stylesheet" href="../assets/kokeb/fonts-2.css"></noscript>
+
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kokeb Labs">
+  <meta property="og:title" content="Verification - SE05X Driver">
+  <meta property="og:description" content="C++20 driver and hardware root-of-trust facade for the NXP EdgeLock SE050, SE051 and SE052 secure elements over I2C (T=1, GlobalPlatform SCP03, IoT applet), with the transport, crypto and timing behind ports.">
+  <meta property="og:url" content="https://kokeb-labs-drivers.github.io/driver-se05x/latest/verification/">
+  <meta name="twitter:card" content="summary">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#verification" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  You are reading the documentation of an older version.
+  <a href="https://kokeb-labs-drivers.github.io/driver-se05x/"><strong>Go to the latest version.</strong></a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("..",location),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="SE05X Driver" class="md-header__button md-logo" aria-label="SE05X Driver" data-md-component="logo">
+      
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 28 476 476" aria-hidden="true" focusable="false" class="kb-mark"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#E8B84A"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#F0CB6E"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          
+          <a class="kb-org" href="https://kokeb-labs.github.io/" title="All Kokeb Labs documentation">Kokeb Labs</a>
+          <span class="kb-org__sep" aria-hidden="true">/</span>
+          <span class="md-ellipsis">
+            SE05X Driver
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Verification
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Follow the system theme"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Follow the system theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kokeb-labs-drivers/driver-se05x" title="Go to repository" class="md-source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kokeb-labs-drivers/driver-se05x
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../jobs/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Hardware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../security-model/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../tasks/secret-storage/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../status-words/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SE05X Driver" class="md-nav__button md-logo" aria-label="SE05X Driver" data-md-component="logo">
+      
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 28 476 476" aria-hidden="true" focusable="false" class="kb-mark"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#E8B84A"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#F0CB6E"/></svg>
+
+    </a>
+    SE05X Driver
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kokeb-labs-drivers/driver-se05x" title="Go to repository" class="md-source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kokeb-labs-drivers/driver-se05x
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../jobs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../hardware/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../security-model/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../tasks/secret-storage/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../diagrams/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors and status words
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasheet map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start and recovery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Start and recovery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-001
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-002
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-003
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-004" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-004
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-and-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands and answers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commands and answers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-005" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-005
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-006" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-006
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-007" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-007
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-008" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-008
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secure-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secure channels
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Secure channels">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-009" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-009
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-010
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-011
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-012" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-012
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-013" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-013
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keys-attestation-and-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys, attestation and storage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Keys, attestation and storage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-014" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-014
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-015
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-016" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-016
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-017" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-017
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-018" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-018
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-019" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-019
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-020" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-020
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-021" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-021
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-cannot-be-undone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What cannot be undone
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What cannot be undone">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-022" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-022
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-023" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-023
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#certificates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Certificates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Certificates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-024" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-024
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-025" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-025
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../repo-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start and recovery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Start and recovery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-001
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-002
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-003
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-004" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-004
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-and-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands and answers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commands and answers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-005" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-005
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-006" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-006
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-007" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-007
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-008" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-008
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secure-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secure channels
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Secure channels">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-009" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-009
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-010
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-011
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-012" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-012
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-013" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-013
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keys-attestation-and-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys, attestation and storage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Keys, attestation and storage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-014" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-014
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-015
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-016" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-016
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-017" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-017
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-018" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-018
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-019" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-019
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-020" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-020
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-021" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-021
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-cannot-be-undone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What cannot be undone
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What cannot be undone">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-022" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-022
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-023" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-023
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#certificates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Certificates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Certificates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-024" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-024
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#req-se05x-025" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REQ-SE05X-025
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/kokeb-labs-drivers/driver-se05x/edit/main/docs/verification.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h1>
+<p><strong>Requirements traced to host tests; not verified on hardware; not certified.</strong></p>
+<p>Each requirement of this component, and the host tests that verify it. This page shows the links
+only. The results are in the <code>traceability</code> artifact of each CI run, read from that run.</p>
+<p>This page is generated from <code>docs/requirements.yml</code> and the tags in the tests; do not edit it.</p>
+<table>
+<thead>
+<tr>
+<th>Count</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Approved by a person</td>
+<td>0 of 25</td>
+</tr>
+<tr>
+<td>Safety requirements</td>
+<td>21</td>
+</tr>
+<tr>
+<td>With at least one linked test</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Verified on hardware</td>
+<td>0 of 25 (not run)</td>
+</tr>
+</tbody>
+</table>
+<p>A link is a claim that the test proves the requirement; a reviewer decides whether it does. The host
+tests run against a model written from the datasheet, so a pass says nothing about a real chip.</p>
+<h2 id="matrix">Matrix<a class="headerlink" href="#matrix" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Linked tests</th>
+<th>Hardware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#req-se05x-001">REQ-SE05X-001</a></td>
+<td>4</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-002">REQ-SE05X-002</a></td>
+<td>6</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-003">REQ-SE05X-003</a></td>
+<td>9</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-004">REQ-SE05X-004</a></td>
+<td>5</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-005">REQ-SE05X-005</a></td>
+<td>10</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-006">REQ-SE05X-006</a></td>
+<td>3</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-007">REQ-SE05X-007</a></td>
+<td>9</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-008">REQ-SE05X-008</a></td>
+<td>20</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-009">REQ-SE05X-009</a></td>
+<td>3</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-010">REQ-SE05X-010</a></td>
+<td>8</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-011">REQ-SE05X-011</a></td>
+<td>11</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-012">REQ-SE05X-012</a></td>
+<td>3</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-013">REQ-SE05X-013</a></td>
+<td>5</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-014">REQ-SE05X-014</a></td>
+<td>5</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-015">REQ-SE05X-015</a></td>
+<td>6</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-016">REQ-SE05X-016</a></td>
+<td>4</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-017">REQ-SE05X-017</a></td>
+<td>3</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-018">REQ-SE05X-018</a></td>
+<td>6</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-019">REQ-SE05X-019</a></td>
+<td>3</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-020">REQ-SE05X-020</a></td>
+<td>6</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-021">REQ-SE05X-021</a></td>
+<td>12</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-022">REQ-SE05X-022</a></td>
+<td>13</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-023">REQ-SE05X-023</a></td>
+<td>4</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-024">REQ-SE05X-024</a></td>
+<td>13</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><a href="#req-se05x-025">REQ-SE05X-025</a></td>
+<td>3</td>
+<td>not run</td>
+</tr>
+</tbody>
+</table>
+<h2 id="start-and-recovery">Start and recovery<a class="headerlink" href="#start-and-recovery" title="Permanent link">&para;</a></h2>
+<h3 id="req-se05x-001">REQ-SE05X-001<a class="headerlink" href="#req-se05x-001" title="Permanent link">&para;</a></h3>
+<p>Before <code>Open()</code> succeeds and after <code>Close()</code>, every call that needs the chip returns <code>NotInitialized</code> and sends
+nothing.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> Design decision (Kokeb Labs driver standard)</li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Before Open and after Close every command call returns NotInitialized, silently (<code>tests/test_t1_link.cpp</code>)</li>
+<li>Device: Close ends the link from every state and the device can open again (<code>tests/test_device_open.cpp</code>)</li>
+<li>Device: nothing is sent before Open, and every call refuses with NotInitialized (<code>tests/test_device_open.cpp</code>)</li>
+<li>Facade: a closed device refuses every call and sends nothing (<code>tests/test_hrot_keys.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-002">REQ-SE05X-002<a class="headerlink" href="#req-se05x-002" title="Permanent link">&para;</a></h3>
+<p><code>Open()</code> refuses an invalid configuration before any bus access, and leaves the device closed when the chip is
+absent, has no IoT applet, or reports an applet and a card identification that do not belong together.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN12436 Table 2 and AN12973 Table 4 (OEF ids); AN12543 4.20.1; design decision</li>
+<li><strong>Safety requirement.</strong> If it fails: Keys are used in a chip that is not the one the driver was written for.</li>
+<li><strong>Code:</strong> <code>src/se05x_device_core.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Derive refuses an unknown applet, a wrong ext length and a contradicting OEF id (<code>tests/test_gate.cpp</code>)</li>
+<li>Device: an OEF id of another generation is DeviceIdMismatch and the link is closed (<code>tests/test_device_open.cpp</code>)</li>
+<li>Device: an invalid configuration is refused before any I/O (<code>tests/test_device_open.cpp</code>)</li>
+<li>Device: no IoT applet answering the select is Counterfeit (<code>tests/test_device_open.cpp</code>)</li>
+<li>Open with a bad configuration or a failing bus port sends nothing (<code>tests/test_t1_link.cpp</code>)</li>
+<li>With nobody on the bus the Device stays closed and refuses commands (<code>tests/test_contract.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-003">REQ-SE05X-003<a class="headerlink" href="#req-se05x-003" title="Permanent link">&para;</a></h3>
+<p>Every wait and every retry ends: at the command's timeout, at <code>frame_retries</code>, or at <code>wtx_limit</code>, whatever the chip
+sends.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> UM11225 (WTX, BWT); design decision (limits)</li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>A chip that never answers the handshake: Timeout, closed, bounded (<code>tests/test_t1_link.cpp</code>)</li>
+<li>No block wait runs past the command deadline (<code>tests/test_t1_faults.cpp</code>)</li>
+<li>No chip at the address: Nack within the budget; a frozen clock still ends (<code>tests/test_t1_link.cpp</code>)</li>
+<li>One WTX grants at most 30 s, and the WTX of one command at most 180 s in all (<code>tests/test_t1_link.cpp</code>)</li>
+<li>Retry budget: frame_retries NAKs are sent, one more error climbs to RESYNC (<code>tests/test_t1_faults.cpp</code>)</li>
+<li>Sweep: a bus that sticks for good at any frame ends in an error, never in a hang (<code>tests/device_fault_sweeps.cpp</code>)</li>
+<li>Sweep: whichever frame is damaged or lost, the device works again after Close (<code>tests/device_fault_sweeps.cpp</code>)</li>
+<li>The WTX limit bounds a WTX storm (<code>tests/test_t1_link.cpp</code>)</li>
+<li>WTX budget: over wtx_limit is Timeout, and the next command resynchronises first (<code>tests/test_t1_link.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-004">REQ-SE05X-004<a class="headerlink" href="#req-se05x-004" title="Permanent link">&para;</a></h3>
+<p>Status word 0x66A6 (throughput limit) resets the chip once and returns <code>ThroughputLimited</code>. The command is not sent
+again.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN13030 2.12, p. 10 (SW 66A6); S-17</li>
+<li><strong>Safety requirement.</strong> If it fails: A command that may already have run is run twice, or the chip is driven
+  deeper into its limit.</li>
+<li><strong>Code:</strong> <code>src/se05x_device_core.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Recovery: 0x66A6 to the select after the reset leaves NeedsReopen, no second reset
+  (<code>tests/test_device_recovery.cpp</code>)</li>
+<li>Recovery: SW 0x66A6 resets the chip once, reselects, drops the session, no repeat
+  (<code>tests/test_device_recovery.cpp</code>)</li>
+<li>Recovery: in the GP flavour the 0x66A6 reset goes through the reset port (<code>tests/test_device_recovery.cpp</code>)</li>
+<li>Sweep: the throughput limit at any APDU is reported, and the device works again (<code>tests/device_fault_sweeps.cpp</code>)</li>
+<li>Throughput limit, NXP flavour: SW 0x66A6 passes through, the chip reset rung clears it
+  (<code>tests/test_t1_faults.cpp</code>)</li>
+</ul>
+<h2 id="commands-and-answers">Commands and answers<a class="headerlink" href="#commands-and-answers" title="Permanent link">&para;</a></h2>
+<h3 id="req-se05x-005">REQ-SE05X-005<a class="headerlink" href="#req-se05x-005" title="Permanent link">&para;</a></h3>
+<p>A command the chip, its applet version, its lock state or its enabled features do not allow is refused before
+anything is sent.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN12543 and AN12413 (commands and AppletConfig); AN12436 Table 2; AN12543 3.13.2</li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Applet 7.x needs the extended feature bit as well as AppletConfig (<code>tests/test_gate.cpp</code>)</li>
+<li>Check: held commands, a locked applet, a required platform SCP, non-commands (<code>tests/test_gate.cpp</code>)</li>
+<li>CurveAllowed and SymmKeyAllowed follow the features (<code>tests/test_gate.cpp</code>)</li>
+<li>Device: Open on SE052F reads a 4-byte free memory and refuses EdDSA before sending (<code>tests/test_device_open.cpp</code>)</li>
+<li>Device: the curve gate refuses a curve the chip lacks before sending (<code>tests/test_device_open.cpp</code>)</li>
+<li>Limits: on applet 7.x an operation needs both its config bit and its feature bit (<code>tests/test_limits.cpp</code>)</li>
+<li>One algorithm in AppletConfig opens its own commands and no other (<code>tests/test_gate.cpp</code>)</li>
+<li>Recovery: the lifecycle state read at Open gates commands while locked (<code>tests/test_device_recovery.cpp</code>)</li>
+<li>SE050A (3.x ECC): EdDSA, ECDAA, X25519, the ECKA key; no RSA, AEAD or DESFire (<code>tests/test_gate.cpp</code>)</li>
+<li>SE052F: no EdDSA, Montgomery, DES, ECDAA or DESFire whatever AppletConfig says (<code>tests/test_gate.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-006">REQ-SE05X-006<a class="headerlink" href="#req-se05x-006" title="Permanent link">&para;</a></h3>
+<p>Each command has the bytes the applet specification and NXP's own middleware give for the same arguments.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN12543 chapter 4; AN12413 chapter 4; recorded middleware output (tests/vectors)</li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Applet 3.x: every recorded command, header and body byte for byte (<code>tests/test_apdu_oracle_vectors.cpp</code>)</li>
+<li>Applet 7.2: every recorded command, header and body byte for byte (<code>tests/test_apdu_oracle_vectors.cpp</code>)</li>
+<li>Every middleware builder: same header, the codec's tags in the middleware's order (<code>tests/test_apdu_oracle.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-007">REQ-SE05X-007<a class="headerlink" href="#req-se05x-007" title="Permanent link">&para;</a></h3>
+<p>A T=1 block that is damaged, cut short, from another address or out of sequence is never used as an answer.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> UM11225; GPC_SPE_172</li>
+<li><strong>Safety requirement.</strong> If it fails: A corrupted answer is used as a key, a counter or a result.</li>
+<li><strong>Code:</strong> <code>src/se05x_t1.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>A block longer than the host's IFS is refused, as GPC_SPE_172 section 4.2.3 says (<code>tests/test_t1_faults.cpp</code>)</li>
+<li>A block with a wrong NAD under a valid CRC is refused and asked for again (<code>tests/test_t1_faults.cpp</code>)</li>
+<li>A read that returns fewer bytes than asked is a frame error, not data (<code>tests/test_t1_faults.cpp</code>)</li>
+<li>A repeated chained block (a lost acknowledgement) is not taken twice (<code>tests/test_t1_faults.cpp</code>)</li>
+<li>A reserved PCB bit with a valid CRC is refused and the block asked for again (<code>tests/test_t1_faults.cpp</code>)</li>
+<li>A valid block of the wrong kind in place of any frame never becomes an answer (<code>tests/test_t1_faults.cpp</code>)</li>
+<li>One fault on any frame of a chained exchange is mended by the retries (<code>tests/test_t1_faults.cpp</code>)</li>
+<li>Random faults over many commands keep every invariant (<code>tests/test_t1_faults.cpp</code>)</li>
+<li>fuzz_t1_frame_corpus (<code>tests/fuzz/fuzz_t1_frame.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-008">REQ-SE05X-008<a class="headerlink" href="#req-se05x-008" title="Permanent link">&para;</a></h3>
+<p>An answer with a missing, extra or wrongly sized field is an error, and no byte is read or written outside the
+answer and the caller's buffer.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN12543 chapter 4 (response tables); design decision</li>
+<li><strong>Safety requirement.</strong> If it fails: A malformed answer is used as a value, or overwrites memory.</li>
+<li><strong>Code:</strong> <code>inc/se05x_apdu.hpp</code>, <code>src/se05x_hrot.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>A parameter block too short for its fields is refused, not skipped (<code>tests/test_t1_codec.cpp</code>)</li>
+<li>An AEAD answer with too much output leaves no tag and no length behind (<code>tests/test_apdu_replies.cpp</code>)</li>
+<li>An answer bigger than the buffer: BufferTooSmall, zeroed, and the link stays in step (<code>tests/test_t1_link.cpp</code>)</li>
+<li>An attested answer with a buffer too small leaves no unverified data behind (<code>tests/test_apdu_replies.cpp</code>)</li>
+<li>An attribute block with the longest policy is taken, one byte more is refused (<code>tests/test_apdu_replies.cpp</code>)</li>
+<li>Card manager: malformed and refused answers (<code>tests/test_perso.cpp</code>)</li>
+<li>Damaged replies: identity, management and object information (<code>tests/test_apdu_replies.cpp</code>)</li>
+<li>Damaged replies: signatures, secrets and crypto results (<code>tests/test_apdu_replies.cpp</code>)</li>
+<li>Every command: an empty answer where none is due, and junk in neither form (<code>tests/test_apdu_replies.cpp</code>)</li>
+<li>Guards: a counter that is not 4 bytes wide is FrameError, never a floor (<code>tests/test_hrot_guards.cpp</code>)</li>
+<li>Guards: a short Load chunk fails and the output is wiped (<code>tests/test_hrot_guards.cpp</code>)</li>
+<li>One field of the wrong length is enough to refuse a reply (<code>tests/test_apdu_replies.cpp</code>)</li>
+<li>PERSO: malformed answers are FrameError (<code>tests/test_perso.cpp</code>)</li>
+<li>ParseAtr refuses every truncation and a trailing byte (<code>tests/test_t1_codec.cpp</code>)</li>
+<li>ParseCip refuses truncations, a trailing byte and bad field values (<code>tests/test_t1_codec.cpp</code>)</li>
+<li>TlvReader refuses a value that runs past the buffer and does not consume it (<code>tests/test_apdu_tlv.cpp</code>)</li>
+<li>fuzz_apdu_replies_corpus (<code>tests/fuzz/fuzz_apdu_replies.cpp</code>)</li>
+<li>fuzz_apdu_response_corpus (<code>tests/fuzz/fuzz_apdu_response.cpp</code>)</li>
+<li>fuzz_atr_cip_corpus (<code>tests/fuzz/fuzz_atr_cip.cpp</code>)</li>
+<li>fuzz_card_answers_corpus (<code>tests/fuzz/fuzz_card_answers.cpp</code>)</li>
+</ul>
+<h2 id="secure-channels">Secure channels<a class="headerlink" href="#secure-channels" title="Permanent link">&para;</a></h2>
+<h3 id="req-se05x-009">REQ-SE05X-009<a class="headerlink" href="#req-se05x-009" title="Permanent link">&para;</a></h3>
+<p>Once platform SCP03 has been open, no applet command is sent in the clear until <code>Close()</code>. A lost channel needs
+<code>Recover()</code> or <code>Open()</code>.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN12543 3.5 (platform SCP03); S-11 to S-13</li>
+<li><strong>Safety requirement.</strong> If it fails: Secrets or unprotected commands go over the bus after a fault or an attack.</li>
+<li><strong>Code:</strong> <code>src/se05x_device_core.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Recovery: platform SCP03 lost is never replaced by the plain link (<code>tests/test_device_recovery.cpp</code>)</li>
+<li>Recovery: under platform SCP03 the 0x66A6 ladder opens platform SCP03 again (<code>tests/test_device_recovery.cpp</code>)</li>
+<li>Sessions: the applet stage never sends in the clear once platform SCP03 is required
+  (<code>tests/test_device_sessions.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-010">REQ-SE05X-010<a class="headerlink" href="#req-se05x-010" title="Permanent link">&para;</a></h3>
+<p>On a channel with R-MAC, an answer that is not the chip's own answer to that command is refused with
+<code>SecureChannelError</code>, and the channel closes. The one exception is the plain 9000 that ends a session on
+<code>DeleteAll</code>, accepted once.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> GPC_SPE_014 (R-MAC)</li>
+<li><strong>Safety requirement.</strong> If it fails: An answer forged on the bus is taken as the chip's.</li>
+<li><strong>Code:</strong> <code>src/se05x_scp03.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>A bare 9000 is accepted once after ExpectSessionEnd, never on a later answer (<code>tests/test_scp03.cpp</code>)</li>
+<li>An error status word with bytes in front of it is refused (no R-MAC on errors) (<code>tests/test_scp03_tamper.cpp</code>)</li>
+<li>Every flipped byte of a C-MAC + R-MAC response is caught, short answers included (<code>tests/test_scp03_tamper.cpp</code>)</li>
+<li>Every flipped byte of a Full response is SecureChannelError and closes the channel (<code>tests/test_scp03_tamper.cpp</code>)</li>
+<li>Short, empty and truncated responses are refused (<code>tests/test_scp03_tamper.cpp</code>)</li>
+<li>The secure messaging engine works to its last buffer byte and refuses one less (<code>tests/test_scp03.cpp</code>)</li>
+<li>Under the session a tampered response closes it; a lost close is reported (<code>tests/test_eckey.cpp</code>)</li>
+<li>fuzz_scp03_unwrap_corpus (<code>tests/fuzz/fuzz_scp03_unwrap.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-011">REQ-SE05X-011<a class="headerlink" href="#req-se05x-011" title="Permanent link">&para;</a></h3>
+<p>An SCP03, AESKey or ECKey handshake with a wrong key, cryptogram or receipt leaves no session open and no session
+key in the crypto port.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> GPC_SPE_014; AN12543 3.6.3.2 and 3.6.3.3, pp. 33-34</li>
+<li><strong>Safety requirement.</strong> If it fails: The driver talks to an impostor chip, or keeps keys of a failed session.</li>
+<li><strong>Code:</strong> <code>src/se05x_eckey.ipp</code>, <code>src/se05x_scp03.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>A bad card cryptogram is SecureChannelError; the host stops after the limit (<code>tests/test_scp03_tamper.cpp</code>)</li>
+<li>A failure at each handshake step leaves no channel and no session key (<code>tests/test_scp03_tamper.cpp</code>)</li>
+<li>A lost answer at each handshake step leaves no session and no key (<code>tests/test_eckey.cpp</code>)</li>
+<li>A wrong receipt is SecureChannelError, counted; skipping the check opens (A15 knob) (<code>tests/test_eckey.cpp</code>)</li>
+<li>A wrong static key fails EXTERNAL AUTHENTICATE or the card cryptogram, counted (<code>tests/test_scp03_tamper.cpp</code>)</li>
+<li>Device ECKey: whichever crypto call fails, no session opens and no key is left (<code>tests/device_eckey_on.cpp</code>)</li>
+<li>Device ECKey: whichever frame of the handshake is lost for good, no session opens (<code>tests/device_eckey_on.cpp</code>)</li>
+<li>Every flipped byte of the chip's authentication answer fails the handshake (<code>tests/test_eckey.cpp</code>)</li>
+<li>Sessions: a wrong AESKey is refused, the applet is selected again, nothing half open
+  (<code>tests/test_device_sessions.cpp</code>)</li>
+<li>Sweep: whichever crypto call fails, the job fails and every session key is released
+  (<code>tests/device_fault_sweeps.cpp</code>)</li>
+<li>fuzz_handshakes_corpus (<code>tests/fuzz/fuzz_handshakes.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-012">REQ-SE05X-012<a class="headerlink" href="#req-se05x-012" title="Permanent link">&para;</a></h3>
+<p><code>BeginEcKeySession()</code> opens only with the chip's ECKA public key that an attested read has verified since <code>Open()</code>.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN12543 3.6.3.3, pp. 33-34; design decision</li>
+<li><strong>Safety requirement.</strong> If it fails: The session is opened with an attacker's key.</li>
+<li><strong>Code:</strong> <code>src/se05x_device_crypto.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Sessions: ECKey needs the ECKA key verified by an attested read in this open (<code>tests/test_device_sessions.cpp</code>)</li>
+<li>Sessions: an ECKA key signed by another attestation key is AttestationInvalid (<code>tests/test_device_sessions.cpp</code>)</li>
+<li>Sessions: an attested ECKA key that is no uncompressed point is refused (<code>tests/test_device_sessions.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-013">REQ-SE05X-013<a class="headerlink" href="#req-se05x-013" title="Permanent link">&para;</a></h3>
+<p>A UserID credential without an attempt limit is refused before anything is sent, and the host stops trying a
+credential after its own limit of failures in a row.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN12543 4.7.1.5, Table 120; S-14</li>
+<li><strong>Safety requirement.</strong> If it fails: A secret can be guessed without limit, or the host locks the credential.</li>
+<li><strong>Code:</strong> <code>inc/se05x_secret.hpp</code>, <code>src/se05x_scp03.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>AttemptLimiter counts failures in a row and a success starts again (<code>tests/test_scp_secret.cpp</code>)</li>
+<li>Sessions: a UserID object with an infinite counter is refused before sending (S-14)
+  (<code>tests/test_device_sessions.cpp</code>)</li>
+<li>Sessions: a wrong UserID value is AuthFailed, reselected, then locked on the host
+  (<code>tests/test_device_sessions.cpp</code>)</li>
+<li>UserID session: wrong values are counted and the host stops at its limit (<code>tests/test_scp03_tamper.cpp</code>)</li>
+<li>UserID: an infinite attempt counter is refused in every generation (S-14) (<code>tests/test_scp_secret.cpp</code>)</li>
+</ul>
+<h2 id="keys-attestation-and-storage">Keys, attestation and storage<a class="headerlink" href="#keys-attestation-and-storage" title="Permanent link">&para;</a></h2>
+<h3 id="req-se05x-014">REQ-SE05X-014<a class="headerlink" href="#req-se05x-014" title="Permanent link">&para;</a></h3>
+<p>The facade uses keys and counters only when the chip's answers are authenticated, and moves data the caller marks
+secret only when the traffic is also encrypted both ways. Otherwise it returns <code>PolicyDenied</code> and sends nothing.
+<code>Attest()</code> is the exception: it checks the chip's own signature.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> S-14</li>
+<li><strong>Safety requirement.</strong> If it fails: A forged answer is trusted, or a secret is readable on the bus.</li>
+<li><strong>Code:</strong> <code>src/se05x_hrot.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Facade: a UserID session alone is no secure messaging (S-14) (<code>tests/test_hrot_keys.cpp</code>)</li>
+<li>Facade: without secure messaging keys and counters are refused, nothing is sent (<code>tests/test_hrot_keys.cpp</code>)</li>
+<li>Guards: Sign and RaiseCounterTo need authenticated answers; nothing is sent (<code>tests/test_hrot_guards.cpp</code>)</li>
+<li>Integrity: C-MAC and R-MAC admits keys and counters, not secrets (<code>tests/test_hrot_integrity.cpp</code>)</li>
+<li>Integrity: platform SCP03 at C-MAC only answers nothing the facade trusts (<code>tests/test_hrot_integrity.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-015">REQ-SE05X-015<a class="headerlink" href="#req-se05x-015" title="Permanent link">&para;</a></h3>
+<p>An attested read is accepted only when the signature, the host's nonce or the echoed command, the chip's identity
+and a later timestamp all match.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN12543 3.2.7.2, p. 19, and 3.9, p. 42; S-09</li>
+<li><strong>Safety requirement.</strong> If it fails: A forged, replayed or foreign attestation is accepted.</li>
+<li><strong>Code:</strong> <code>src/se05x_attest.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Facade: Attest refuses a wrong trusted key and another chip's identity (<code>tests/test_hrot_keys.cpp</code>)</li>
+<li>Facade: a replayed attested answer is refused (host nonce, strict timestamp order) (<code>tests/test_hrot_keys.cpp</code>)</li>
+<li>Format 1: the echo must equal the nonce; the signature covers the values (<code>tests/test_attest.cpp</code>)</li>
+<li>Format 2 refuses a changed command, data, timestamp order or echoed command (<code>tests/test_attest.cpp</code>)</li>
+<li>Integrity: an attested answer older than the last accepted is refused across a reopen
+  (<code>tests/test_hrot_integrity.cpp</code>)</li>
+<li>Timestamps compare most significant byte first and allow equality (<code>tests/test_attest.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-016">REQ-SE05X-016<a class="headerlink" href="#req-se05x-016" title="Permanent link">&para;</a></h3>
+<p>A counter made by <code>CreateCounter()</code> cannot be lowered, deleted or created again with a lower value, except by a
+factory reset.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN12543 4.7.1.6 and 3.2.1.7, p. 7; design decision</li>
+<li><strong>Safety requirement.</strong> If it fails: An old, vulnerable image passes the anti-rollback check.</li>
+<li><strong>Code:</strong> <code>src/se05x_hrot.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Counters: a version at or above the floor passes, one below it fails closed (<code>tests/test_hrot_storage.cpp</code>)</li>
+<li>Counters: create, increment, raise in one APDU, never lower (<code>tests/test_hrot_storage.cpp</code>)</li>
+<li>Integrity: a counter policy grants no delete, a key policy no write or delete (<code>tests/test_hrot_integrity.cpp</code>)</li>
+<li>Integrity: the floor cannot be lowered by delete and re-create (<code>tests/test_hrot_integrity.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-017">REQ-SE05X-017<a class="headerlink" href="#req-se05x-017" title="Permanent link">&para;</a></h3>
+<p>The facade adopts an existing object only when its class, origin, lifetime and policy are exactly what the facade
+would have created.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN12543 3.2.4, Tables 3 and 4; design decision</li>
+<li><strong>Safety requirement.</strong> If it fails: A key planted or exported by someone else is used as the device's own.</li>
+<li><strong>Code:</strong> <code>src/se05x_hrot.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Integrity: Find and CreateCounter adopt only what the facade could have made (<code>tests/test_hrot_integrity.cpp</code>)</li>
+<li>Integrity: a failed ReadType or a failed raise ends adoption with the error (<code>tests/test_hrot_integrity.cpp</code>)</li>
+<li>Integrity: the adoption check compares class, origin, policy and lifetime each on its own
+  (<code>tests/test_hrot_integrity.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-018">REQ-SE05X-018<a class="headerlink" href="#req-se05x-018" title="Permanent link">&para;</a></h3>
+<p>Data whose store was cut short is never returned as a value.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> Design decision</li>
+<li><strong>Safety requirement.</strong> If it fails: Half a certificate or secret is used as a whole one.</li>
+<li><strong>Code:</strong> <code>src/se05x_hrot.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Integrity: Load and Attest refuse an object without its completion marker (<code>tests/test_hrot_integrity.cpp</code>)</li>
+<li>Integrity: a store cut short before its completion marker is never read back as data
+  (<code>tests/test_hrot_integrity.cpp</code>)</li>
+<li>Integrity: a store that fails after the create leaves no partial object (<code>tests/test_hrot_integrity.cpp</code>)</li>
+<li>Integrity: a store whose first chunk created the object and then failed leaves nothing
+  (<code>tests/test_hrot_integrity.cpp</code>)</li>
+<li>Integrity: a value cut short under a valid signature is refused by Attest and Load
+  (<code>tests/test_hrot_integrity.cpp</code>)</li>
+<li>Sweep: whichever command of a facade call the chip refuses, the call reports it (<code>tests/device_fault_sweeps.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-019">REQ-SE05X-019<a class="headerlink" href="#req-se05x-019" title="Permanent link">&para;</a></h3>
+<p>A peer key or trust anchor that is not a point on P-256 is refused before anything is sent.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> SEC 1 (public key validation)</li>
+<li><strong>Safety requirement.</strong> If it fails: An invalid point leaks the private key or breaks the shared secret.</li>
+<li><strong>Code:</strong> <code>src/se05x_hrot.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Guards: a coordinate at or above p is refused although it satisfies the equation mod p
+  (<code>tests/test_hrot_guards.cpp</code>)</li>
+<li>Guards: a peer or trust anchor that is not on P-256 is refused before sending (<code>tests/test_hrot_guards.cpp</code>)</li>
+<li>Guards: a peer point that is not uncompressed is refused before sending (<code>tests/test_hrot_guards.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-020">REQ-SE05X-020<a class="headerlink" href="#req-se05x-020" title="Permanent link">&para;</a></h3>
+<p>On a chip with a throughput limit, a facade call starts only when its worst-case number of APDUs still fits;
+otherwise it returns <code>ThroughputLimited</code> and sends nothing.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN13904, p. 28 (one million APDUs in 34 days); S-17</li>
+<li><strong>Safety requirement.</strong> If it fails: The chip blocks in the middle of an operation, for the rest of its window.</li>
+<li><strong>Code:</strong> <code>src/se05x_hrot.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Budget: a call past the window's ceiling is refused before anything is sent (<code>tests/test_hrot_storage.cpp</code>)</li>
+<li>Budget: a multi-APDU call is refused whole, not cut short (<code>tests/test_hrot_storage.cpp</code>)</li>
+<li>Budget: counts every APDU; the limit applies on the SE052F only (<code>tests/test_hrot_storage.cpp</code>)</li>
+<li>Guards: every facade path stays within its admitted cost at the budget's edge (<code>tests/test_hrot_guards.cpp</code>)</li>
+<li>Guards: the key, erase and counter calls are refused one APDU short of their cost (<code>tests/test_hrot_guards.cpp</code>)</li>
+<li>Integrity: the budget keeps the APDUs sent before a reopen (<code>tests/test_hrot_integrity.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-021">REQ-SE05X-021<a class="headerlink" href="#req-se05x-021" title="Permanent link">&para;</a></h3>
+<p>A policy that makes a private key readable, contradicts itself, or uses a rule the applet or object class does not
+have is refused on the host.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> AN12543 3.7 and Tables 15, 63; AN12413 Tables 11, 50; S-03</li>
+<li><strong>Safety requirement.</strong> If it fails: A key is stored with fewer protections than the caller asked for.</li>
+<li><strong>Code:</strong> <code>inc/se05x_policy.hpp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>A policy over the chip's 255 bytes is refused, not cut short (<code>tests/test_policy.cpp</code>)</li>
+<li>Applet 3.x rule table per class (AN12413 Table 11) (<code>tests/test_policy.cpp</code>)</li>
+<li>Applet 7.x rule table per class (AN12543 Table 15) (<code>tests/test_policy.cpp</code>)</li>
+<li>Chip rules: unique authentication objects, at most 8 policies, no extension rules (<code>tests/test_policy.cpp</code>)</li>
+<li>Device: a policy built for applet 3.x is refused on a 7.x chip before sending (<code>tests/test_device_open.cpp</code>)</li>
+<li>Integrity: a facade key can do what its use names and nothing else (<code>tests/test_hrot_integrity.cpp</code>)</li>
+<li>Limits: a policy that contradicts itself is refused, whatever the profile (<code>tests/test_limits.cpp</code>)</li>
+<li>Limits: a private key is never readable; extensions come with their rule (<code>tests/test_limits.cpp</code>)</li>
+<li>Limits: the strict profile wants the lifecycle forbidden, SCP03 on and no export (<code>tests/test_limits.cpp</code>)</li>
+<li>Open needs a reason; contradictions and private reads are refused in any profile (<code>tests/test_policy.cpp</code>)</li>
+<li>Strict needs explicit write, delete and generate refusals, and secure messaging (<code>tests/test_policy.cpp</code>)</li>
+<li>compile_fail_policy_rule_invalid_for_class (<code>tests/compile_fail/policy_rule_invalid_for_class.cpp</code>)</li>
+</ul>
+<h2 id="what-cannot-be-undone">What cannot be undone<a class="headerlink" href="#what-cannot-be-undone" title="Permanent link">&para;</a></h2>
+<h3 id="req-se05x-022">REQ-SE05X-022<a class="headerlink" href="#req-se05x-022" title="Permanent link">&para;</a></h3>
+<p>An irreversible command is sent only in a build with <code>SE05X_ENABLE_IRREVERSIBLE</code>, with the confirmation of that
+operation and in a session of the role it needs.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> S-10</li>
+<li><strong>Safety requirement.</strong> If it fails: The chip is locked, restricted or wiped by mistake.</li>
+<li><strong>Code:</strong> <code>src/se05x_device_objects.ipp</code>, <code>src/se05x_irreversible.ipp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>Confirmation binds to one operation and its phrase (<code>tests/test_contract.cpp</code>)</li>
+<li>Irreversible, flag off: no plan exists, the chip is never touched (<code>tests/test_irreversible.cpp</code>)</li>
+<li>Irreversible: Apply refuses an unprepared plan, a wrong phrase and a foreign plan (<code>tests/test_irreversible.cpp</code>)</li>
+<li>Irreversible: a plan needs the role of its command and an open device (<code>tests/test_irreversible.cpp</code>)</li>
+<li>Irreversible: a wrong confirmation and a wrong role send nothing (<code>tests/test_device_lifecycle.cpp</code>)</li>
+<li>PERSO writes and module deletion are never sent, even confirmed (<code>tests/test_perso.cpp</code>)</li>
+<li>PUT KEY is never sent: confirmed it is Unsupported, unconfirmed refused (<code>tests/test_perso.cpp</code>)</li>
+<li>Tables: exactly the five commands that cannot be undone are marked irreversible (<code>tests/test_wire_tables.cpp</code>)</li>
+<li>With the flag on, an irreversible call without a valid confirmation is refused (<code>tests/test_contract.cpp</code>)</li>
+<li>compile_fail_confirmation_wrong_operation (<code>tests/compile_fail/confirmation_wrong_operation.cpp</code>)</li>
+<li>compile_fail_execute_irreversible_command (<code>tests/compile_fail/execute_irreversible_command.cpp</code>)</li>
+<li>compile_fail_irreversible_apply_wrong_confirmation
+  (<code>tests/compile_fail/irreversible_apply_wrong_confirmation.cpp</code>)</li>
+<li>compile_fail_irreversible_flag_off (<code>tests/compile_fail/irreversible_flag_off.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-023">REQ-SE05X-023<a class="headerlink" href="#req-se05x-023" title="Permanent link">&para;</a></h3>
+<p>Key and secret buffers of the driver are overwritten when they are released, and no log line holds their content.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> S-01 to S-08</li>
+<li><strong>Safety requirement.</strong> If it fails: A key can be read from memory or from a log.</li>
+<li><strong>Code:</strong> <code>inc/se05x_secret.hpp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>ReleaseKey and the destructor leave no key byte in the port's memory (S-01) (<code>tests/test_scp_crypto.cpp</code>)</li>
+<li>SecretBuffer wipes on Reserve, on Wipe and on destruction (<code>tests/test_scp_secret.cpp</code>)</li>
+<li>Transient bus errors are retried; the log gets records without payload (<code>tests/test_t1_faults.cpp</code>)</li>
+<li>Zeroize clears every byte, and an empty span is fine (<code>tests/test_scp_secret.cpp</code>)</li>
+</ul>
+<h2 id="certificates">Certificates<a class="headerlink" href="#certificates" title="Permanent link">&para;</a></h2>
+<h3 id="req-se05x-024">REQ-SE05X-024<a class="headerlink" href="#req-se05x-024" title="Permanent link">&para;</a></h3>
+<p><code>VerifyChain()</code> accepts a chain only when every signature, name, validity period, CA flag, path length and key usage
+holds up to one of the caller's trust anchors, and every certificate is DER without an unknown critical extension.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> RFC 5280 (path validation, critical extensions); X.690 (DER)</li>
+<li><strong>Safety requirement.</strong> If it fails: A forged, expired or misused certificate is trusted.</li>
+<li><strong>Code:</strong> <code>inc/se05x_pki_verify.hpp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>PKI X.509: an unknown critical extension is refused, never ignored (<code>tests/test_pki_x509.cpp</code>)</li>
+<li>PKI X.509: trailing and missing bytes are refused (<code>tests/test_pki_x509.cpp</code>)</li>
+<li>PKI damage: a certificate with one signed byte changed never verifies (<code>tests/test_pki_damage.cpp</code>)</li>
+<li>PKI verifier: a valid signature with another key type or one length off is refused (<code>tests/test_pki_csr.cpp</code>)</li>
+<li>PKI verify: a certificate the parser refuses stops the chain (<code>tests/test_pki_verify.cpp</code>)</li>
+<li>PKI verify: a changed signature or a changed TBS fails the signature check (<code>tests/test_pki_verify.cpp</code>)</li>
+<li>PKI verify: an issuer must be a CA with keyCertSign (<code>tests/test_pki_verify.cpp</code>)</li>
+<li>PKI verify: names chain byte for byte; no anchor for the top issuer (<code>tests/test_pki_verify.cpp</code>)</li>
+<li>PKI verify: pathLenConstraint and the anchor's path length (<code>tests/test_pki_verify.cpp</code>)</li>
+<li>PKI verify: the end entity: required key usage, CA as leaf (<code>tests/test_pki_verify.cpp</code>)</li>
+<li>PKI verify: trust anchors come from CA certificates only (<code>tests/test_pki_verify.cpp</code>)</li>
+<li>PKI verify: validity includes both ends; outside it is NotYetValid or Expired (<code>tests/test_pki_verify.cpp</code>)</li>
+<li>fuzz_pki_x509_corpus (<code>tests/fuzz/fuzz_pki_x509.cpp</code>)</li>
+</ul>
+<h3 id="req-se05x-025">REQ-SE05X-025<a class="headerlink" href="#req-se05x-025" title="Permanent link">&para;</a></h3>
+<p><code>pki::StoreCertificate()</code> never overwrites an object, refuses a policy that lets anyone else change it, and succeeds
+only when the certificate reads back the same.</p>
+<ul>
+<li><strong>Status:</strong> proposed, version 1</li>
+<li><strong>Source:</strong> Design decision</li>
+<li><strong>Safety requirement.</strong> If it fails: The device's certificate is replaced, or is stored damaged.</li>
+<li><strong>Code:</strong> <code>inc/se05x_pki_device.hpp</code></li>
+</ul>
+<p>Tests:</p>
+<ul>
+<li>PKI store: a policy that lets anyone change the certificate is refused, nothing sent (<code>tests/test_pki_device.cpp</code>)</li>
+<li>PKI store: an existing object is never overwritten (<code>tests/test_pki_device.cpp</code>)</li>
+<li>PKI store: the read-back comparison: other bytes, fewer bytes, a failed read (<code>tests/test_pki_device.cpp</code>)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../testing/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Testing and CI">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Testing and CI
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../diagrams/" class="md-footer__link md-footer__link--next" aria-label="Next: Figures">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Figures
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+<div class="md-copyright kb-footer">
+  <nav class="kb-footer__links" aria-label="Kokeb Labs">
+    <a href="https://kokeb-labs.github.io/">Kokeb Labs docs</a>
+    <a href="https://github.com/kokeb-labs-drivers">GitHub organisation</a>
+    
+      <a href="https://github.com/kokeb-labs-drivers/driver-se05x">Source</a>
+      <a href="https://github.com/kokeb-labs-drivers/driver-se05x/issues">Report an issue</a>
+      <a href="https://github.com/kokeb-labs-drivers/driver-se05x/blob/main/LICENSE">License</a>
+    
+  </nav>
+  
+    <div class="md-copyright__highlight">Copyright (c) 2026 Kokeb Labs</div>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/kokeb-labs-drivers" target="_blank" rel="noopener" title="Kokeb Labs on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.prune", "navigation.top", "navigation.footer", "navigation.tracking", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.action.edit", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
+    
+    
+  
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    <script defer src="../assets/kokeb/kb-learn.js"></script><script>
+    (function () {
+      function fix() {
+        var buttons = document.querySelectorAll(".md-version__current");
+        for (var i = 0; i < buttons.length; i++) {
+          var b = buttons[i], text = (b.textContent || "").replace(/\s+/g, " ").trim();
+          var label = b.getAttribute("aria-label") || "";
+          if (text && label.toLowerCase().indexOf(text.toLowerCase()) === -1) {
+            b.setAttribute("aria-label", text + ", " + label);
+          }
+        }
+      }
+      fix();
+      if (window.MutationObserver) {
+        new MutationObserver(fix).observe(document.body, {childList: true, subtree: true});
+      }
+    })();
+  </script><script>
+    (function () {
+      function name(wrap) {
+        var el = wrap, text = "";
+        while (el && !text) {
+          var prev = el.previousElementSibling;
+          while (prev && !/^H[1-6]$/.test(prev.tagName)) { prev = prev.previousElementSibling; }
+          if (prev) { text = (prev.textContent || "").replace(/[\u00b6#]/g, "").replace(/\s+/g, " ").trim(); }
+          el = prev ? null : el.parentElement;
+          if (el && el.classList && el.classList.contains("md-content__inner")) { el = null; }
+        }
+        return (text ? text + ": table" : "Table") + ", scrolls sideways";
+      }
+      function more(w) {
+        var rest = w.scrollWidth - w.clientWidth, left = Math.abs(w.scrollLeft);
+        w.classList.toggle("kb-more-left", rest > 1 && left > 1);
+        w.classList.toggle("kb-more-right", rest > 1 && left < rest - 1);
+      }
+      function scrollable() {
+        var wraps = document.querySelectorAll(".md-typeset__scrollwrap");
+        for (var i = 0; i < wraps.length; i++) {
+          var w = wraps[i];
+          if (w.scrollWidth > w.clientWidth + 1) {
+            w.setAttribute("tabindex", "0");
+            w.setAttribute("role", "region");
+            if (!w.getAttribute("aria-label")) { w.setAttribute("aria-label", name(w)); }
+          } else if (w.getAttribute("role") === "region") {
+            w.removeAttribute("tabindex");
+            w.removeAttribute("role");
+            w.removeAttribute("aria-label");
+          }
+          more(w);
+        }
+      }
+      var timer = 0;
+      function later() { clearTimeout(timer); timer = setTimeout(scrollable, 50); }
+      scrollable();
+      window.addEventListener("resize", later);
+      window.addEventListener("load", later);
+      document.addEventListener("scroll", function (e) {
+        var w = e.target;
+        if (w.classList && w.classList.contains("md-typeset__scrollwrap")) { more(w); }
+      }, {capture: true, passive: true});
+      if (window.MutationObserver) {
+        new MutationObserver(later).observe(document.body, {childList: true, subtree: true});
+      }
+    })();
+  </script>
+
+  </body>
+</html>
